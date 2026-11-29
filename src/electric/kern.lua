@@ -1315,7 +1315,7 @@ function K.zeichne(w)
   w.nZiele = 0
   if W < 300 or H < 150 then                    -- zu klein für Tachos und Felder: nur Name und Flugzeit
     local a = w.akt
-    Z.text(L, W / 2, H * 0.32, tostring(w.name), 16, Z.C.grau, CENTERED, W - 8)
+    Z.text(L, W / 2, H * 0.32, tostring(w.name), 16, Z.C.neben, CENTERED, W - 8)
     Z.text(L, W / 2, H * 0.68, Z.zeit(a and a[2] or 0), 34, Z.C.weiss, CENTERED, W - 8, true)
     return
   end
@@ -1354,7 +1354,7 @@ function K.zeichne(w)
   elseif warte or (w.seite == 1 and not w.studioFertig and J and J.stufe and J.stufe >= 2 and kommtAnsicht(J, W, H)) then
     -- Studio-Datei gefunden und sie hat eine Ansicht für genau diese Fenstergrösse: nicht kurz das Standardlayout
     -- zeigen. Ohne passende Ansicht gilt Format 2, 7.1 (eingebaute Belegung, solange die Prüfung läuft).
-    Z.text(L, W / 2, H / 2, w.T.studioLaedt, 20, Z.C.grau, CENTERED, W - 16)
+    Z.text(L, W / 2, H / 2, w.T.studioLaedt, 20, Z.C.neben, CENTERED, W - 16)
   elseif S then
     S.zeichne(w, L, Z)
   end

@@ -4,6 +4,7 @@
 
 Alle Änderungen stehen in [CHANGELOG.md](../../CHANGELOG.md). Versionen:
 
+- 0.11.3 (29.11.2026): light theme contrast (labels, text on colours) / Kontrast im hellen Design (Beschriftungen, Schrift auf Farben)
 - 0.11.2 (29.11.2026): Studio places with own background readable in light theme / Plätze mit eigenem Hintergrund im hellen Design lesbar
 - 0.11.1 (29.11.2026): Studio colours readable in light theme / Studio-Farben im hellen Design lesbar
 - 0.11.0 (29.11.2026): light/dark theme like the radio / Design hell oder dunkel wie der Sender

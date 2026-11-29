@@ -3,6 +3,18 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.11.3 (29 Nov 2026, pre-release)
+
+- Light theme, better contrast (common rules for all Lua scripts): labels and small text (flight details, list header,
+  «… done», hints) use a new role with R(84, 94, 108) instead of the pale grey; grey is only used for «no value».
+  Text on coloured areas: white on red and blue, dark on orange, yellow and green (header on warning now dark text).
+- Dark theme unchanged (same images). Drawing +2 instructions (header on alarm).
+
+Deutsch: Im hellen Design besserer Kontrast: Beschriftungen und Nebentext (Flugdetails, Listenkopf, «… fertig»,
+Hinweise) mit einer eigenen Rolle R(84, 94, 108) statt des blassen Grau; Grau nur noch für «kein Wert». Schrift auf
+Farbflächen: auf Rot und Blau weiss, auf Orange, Gelb und Grün dunkel (Kopfzeile bei Warnung jetzt dunkle Schrift).
+Dunkel unverändert.
+
 ## 0.11.2 (29 Nov 2026, pre-release)
 
 - Light theme, Studio places with their own background (common rule for all Lua scripts): all text colours of such a

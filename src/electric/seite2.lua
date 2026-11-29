@@ -34,21 +34,21 @@ function S.zeichne(w, L, Z)
     for i, d in ipairs(D) do
       local cx = g + 14 * s + ((i - 1) % 2) * (bl / 2)
       local cy = y0 + 40 * s + ((i - 1) // 2) * zh
-      Z.text(L, cx, cy + zh * 0.28, d[1], 12, C.grau, LEFT, bl / 2 - 18 * s)
+      Z.text(L, cx, cy + zh * 0.28, d[1], 12, C.neben, LEFT, bl / 2 - 18 * s)
       Z.wert(L, cx, cy + zh * 0.66, d[2], 22, C.weiss, LEFT, bl / 2 - 18 * s, true)
     end
   else
-    Z.text(L, g + bl / 2, y0 + h / 2, #e > 0 and T.antippen or T.keineFluege, 16, C.grau, CENTERED, bl - 20 * s)
+    Z.text(L, g + bl / 2, y0 + h / 2, #e > 0 and T.antippen or T.keineFluege, 16, C.neben, CENTERED, bl - 20 * s)
   end
 
   -- rechts: Liste
   local xl = 2 * g + bl
   Z.text(L, xl + 14 * s, y0 + 20 * s, T.flugListe, 17, C.gelb, LEFT, bl * 0.5, true)
-  Z.text(L, xl + bl - 12 * s, y0 + 20 * s, string.format(T.fertig, tostring(#w.liste)), 13, C.grau, RIGHT, bl * 0.4)
+  Z.text(L, xl + bl - 12 * s, y0 + 20 * s, string.format(T.fertig, tostring(#w.liste)), 13, C.neben, RIGHT, bl * 0.4)
   local sp = { xl + 14 * s, xl + bl * 0.50, xl + bl * 0.74, xl + bl - 12 * s }
   local yk = y0 + max(42 * s, 33)
   local kopf = { T.nr, T.dauer, "mAh", T.maxM }
-  for i = 1, 4 do Z.text(L, sp[i], yk, kopf[i], 12, C.grau, i == 1 and LEFT or RIGHT) end
+  for i = 1, 4 do Z.text(L, sp[i], yk, kopf[i], 12, C.neben, i == 1 and LEFT or RIGHT) end
   local yl = y0 + max(52 * s, 41)
   Z.rechteck(xl + 10 * s, yl, bl - 20 * s, 1, C.linie)
   local ys = yl + 4 * s
@@ -57,7 +57,7 @@ function S.zeichne(w, L, Z)
   local rh = platz / sicht
   w.sicht = sicht
   if #e == 0 then
-    Z.text(L, xl + bl / 2, y0 + h / 2, T.keineFluege, 18, C.grau, CENTERED, bl - 20 * s)
+    Z.text(L, xl + bl / 2, y0 + h / 2, T.keineFluege, 18, C.neben, CENTERED, bl - 20 * s)
   end
   w.oben = max(0, min(w.oben or 0, max(0, #e - sicht)))
   for k = 1, sicht do

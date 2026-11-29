@@ -47,7 +47,7 @@ If you choose the layout with top and bottom bars (chapter 3), Electric notices 
 
 - **Cells 2 and receiver battery 2:** A second cell sensor (different physical ID) is found as «Cells 2». «in series»: both belong to the same pack (lowest cell of both; total voltage = sum of the cells if no voltage sensor is assigned). «own battery»: own cell count, battery type and limits (battery 2 and cell battery 2, warning and alarm each; by default as battery 1), warning «Cell voltage battery 2», «Battery 2» in percent with announcement. Below 0.5 V a sensor counts as «no battery». «Receiver battery 2» (RxBatt 2) uses the BEC limits and «Warning! Receiver battery 2».
 
-- **Instruction limit:** With full load (40 sensors, both bands, battery 2, active alarms) drawing counts 10,177–10,389 and a search step 5,119 instructions on the Mac, slightly above the own limit (0.9.0: 10,098–10,310 and 5,105). With the Studio test files drawing reaches up to 12,085 (0.9.0: 12,083). The transmitter test with this load is still pending.
+- **Instruction limit:** With full load (40 sensors, both bands, battery 2, active alarms) drawing counts 10,179–10,391 and a search step 5,119 instructions on the Mac, slightly above the own limit (0.9.0: 10,098–10,310 and 5,105). With the Studio test files drawing reaches up to 12,085 (0.9.0: 12,083). The transmitter test with this load is still pending.
 
 ## 7. Operation
 

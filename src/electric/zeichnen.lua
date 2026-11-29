@@ -8,8 +8,10 @@ local SCHRIFT   -- vorhandene Schriften mit gemessener Höhe, klein nach gross
 
 -- Farben wie Heli RF: grün = gut, orange = Warnung, rot = Alarm, blau = Hinweis, grau = kein Wert.
 -- 0.11.0: zwei Tabellen mit denselben Schlüsseln, nach Rolle (Dunkel = wie bisher, Hell = gemeinsame Tabelle aller Luas):
---   weiss = Haupttext und Markierung (im Hellen dunkel), auf = Schrift auf farbiger Fläche (bleibt weiss),
---   dunkel = Schrift auf Orange/Gelb (bleibt schwarz), spur = leere Balken- und Bogenfläche,
+--   weiss = Haupttext und Markierung (im Hellen dunkel), auf = Schrift auf Rot und Blau (bleibt weiss),
+--   aufOrange = Schrift auf der orangen Kopfzeile (0.11.3: Dunkel weiss wie bisher, Hell dunkel),
+--   dunkel = Schrift auf Orange, Gelb und Grün (gefüllte Knöpfe und Pillen gibt es nur in Grün; Hell 24,29,36), spur = leere Balken- und Bogenfläche,
+--   neben = Beschriftung und Nebentext (0.11.3; dunkel = bisheriges grau, grau nur noch für «kein Wert»),
 --   grundHinweis = Fläche hinter dem Studio-Hinweis in der Kopfzeile, abdunkeln = Abdunkeln hinter Rückfragen.
 Z.hell = false
 Z.gen = 1       -- 0.11.1: Zähler der Designwechsel; Studio-Farben gelten für t.g == Z.gen
@@ -22,7 +24,8 @@ local function tabelle(hell)
       weiss = R(24, 29, 36), titel = R(84, 94, 108), grau = R(150, 160, 172), dunkelgrau = R(84, 94, 108),
       spur = R(228, 233, 239), gelb = R(190, 140, 0), hblau = R(29, 98, 216), blau = R(29, 98, 216),
       orange = R(214, 118, 0), rot = R(212, 36, 36), gruen = R(22, 150, 70), akzent = R(84, 94, 108),
-      dunkel = R(0, 0, 0), wahl = R(219, 231, 250), auf = R(255, 255, 255), grundHinweis = R(253, 238, 205),
+      dunkel = R(24, 29, 36), wahl = R(219, 231, 250), auf = R(255, 255, 255), grundHinweis = R(253, 238, 205),
+      neben = R(84, 94, 108), aufOrange = R(24, 29, 36),
       abdunkeln = R(24, 29, 36, 0.35),
     }
   else
@@ -32,6 +35,7 @@ local function tabelle(hell)
       spur = R(38, 82, 150), gelb = R(245, 197, 24), hblau = R(168, 212, 242), blau = R(64, 150, 240),
       orange = R(242, 140, 30), rot = R(239, 60, 60), gruen = R(64, 220, 110), akzent = R(190, 204, 226),
       dunkel = R(0, 0, 0), wahl = R(42, 62, 102), auf = R(255, 255, 255), grundHinweis = R(0, 0, 0),
+      neben = R(150, 164, 190), aufOrange = R(255, 255, 255),
       abdunkeln = R(0, 0, 0, 0.6),
     }
   end
@@ -330,7 +334,7 @@ function Z.kopf(w, L)
   local v, c, T = w.v, w.cfg, w.T
   local grund = w.stufe == 2 and C.rot or (w.stufe == 1 and C.orange or C.bg)
   Z.rechteck(0, 0, W, kh, grund)
-  local kt = grund ~= C.bg and C.auf or C.weiss   -- 0.11.0: Schrift auf orange/rotem Grund bleibt weiss
+  local kt = grund == C.bg and C.weiss or (grund == C.rot and C.auf or C.aufOrange)   -- 0.11.3: auf Rot weiss, auf Orange (Hell) dunkel
   local a = w.akt
   local zx, x
   if L.kompakt then
@@ -381,7 +385,7 @@ function Z.senderakku(L, v, grund, x, kh)
   end
   local voll = v.sender and max(0, min(1, (v.sender - lo) / (hi - lo))) or 0
   local fa = (v.sender == nil) and C.grau or (voll > 0.25 and C.gruen or C.rot)
-  if grund ~= C.bg and fa == C.rot then fa = C.auf end
+  if grund ~= C.bg and fa == C.rot then fa = grund == C.rot and C.auf or C.aufOrange end
   Z.rund(x - bb, kh / 2 - bh / 2 + 3 * s, bb, bh - 3 * s, 3 * s, fa)
   Z.rund(x - bb + 2 * s, kh / 2 - bh / 2 + 5 * s, bb - 4 * s, bh - 7 * s, 2 * s, C.bg)
   Z.rechteck(x - bb / 2 - 5 * s, kh / 2 - bh / 2, 10 * s, 4 * s, fa)

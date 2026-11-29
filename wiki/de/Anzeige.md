@@ -45,7 +45,7 @@ Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 3), merkt Electric das s
 
 - **Zellen 2 und Empfänger-Akku 2:** Ein zweiter Zellensensor (andere Physical ID) wird als «Zellen 2» gefunden. «in Serie»: beide gehören zum selben Akku (tiefste Zelle aus beiden; Gesamtspannung = Summe der Zellen, wenn kein Spannungssensor zugewiesen ist). «eigener Akku»: eigene Zellenzahl, Akkuart und Grenzen (Akku 2 und Zelle Akku 2, je Warnung und Alarm; ab Werk wie Akku 1), Warnung «Zellenspannung Akku 2», «Akku 2» in Prozent mit Ansage. Unter 0,5 V gilt ein Sensor als «kein Akku». «Empfänger-Akku 2» (RxBatt 2) hat die Grenzen des BEC und die Ansage «Achtung! Empfängerakku 2».
 
-- **Befehlsgrenze:** Mit voller Belegung (40 Sensoren, beide Bänder, Akku 2, aktive Alarme) liegt das Zeichnen nach Mac-Zählung bei 10 177–10 389 und ein Suchschritt bei 5 119 Befehlen, knapp über der eigenen Grenze (0.9.0: 10 098–10 310 und 5 105). Mit den Studio-Prüfdateien liegt das Zeichnen bei bis zu 12 085 (0.9.0: 12 083). Der Sendertest mit dieser Belegung steht noch aus.
+- **Befehlsgrenze:** Mit voller Belegung (40 Sensoren, beide Bänder, Akku 2, aktive Alarme) liegt das Zeichnen nach Mac-Zählung bei 10 179–10 391 und ein Suchschritt bei 5 119 Befehlen, knapp über der eigenen Grenze (0.9.0: 10 098–10 310 und 5 105). Mit den Studio-Prüfdateien liegt das Zeichnen bei bis zu 12 085 (0.9.0: 12 083). Der Sendertest mit dieser Belegung steht noch aus.
 
 ## 7. Bedienen
 

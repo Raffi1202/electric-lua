@@ -26,6 +26,7 @@ Display, menu and voice are in German and English.
 - **Sensors** are assigned automatically on first start. What you choose by hand stays.
 - **Lua-Studio:** a settings file per model from the PC app Lua-Studio designs the display freely (boxes with number,
   gauge, bar, graph or status, own colours; symbols removed from 0.8.0) and sets settings and limits. Without this file everything works as before.
+- **New in 0.11.0:** light or dark like the radio (System › General), or fixed in the menu (Display › Theme).
 - **New in 0.10.2:** «Reverse throttle» for throttle reversed (full throttle = stick back): display and flight detection follow it.
 - **New in 0.10.0:** flight mode in the header, both receiver bands (RSSI/VFR 2.4 and 900, RX VFR), cells 2 and receiver battery 2.
 - **New in 0.9.0:** one layout for all models: `Standard.electric.lua` applies to every model without its own file.
@@ -39,7 +40,7 @@ follows. Use at your own risk. License: GPL-3.0, see below.
 
 ## Quick start
 
-1. Download `Electric-0.10.2.zip` from the latest **release**.
+1. Download `Electric-0.11.0.zip` from the latest **release**.
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or with bars) › tap the field › widget **Electric**.

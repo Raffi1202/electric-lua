@@ -81,6 +81,7 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 | Grosses Feld (links) | Gas % | Das grosse Feld unten links; in der Kompaktansicht das erste der acht Felder. Nach dem Update von 0.1.x steht hier, was vorher in Feld 7 stand, falls das Fliegerbild aus war. |
 | Tacho Strom / Drehzahl / Temp. bis | 120 A / 12000 / 100 °C | Endwert des Bogens. |
 | Anzeige | Sprache / Language | wie der Sender | Deutsch oder Englisch für Anzeige, Menü und Ansagen. Das Menü wechselt beim nächsten Öffnen. |
+| Anzeige | Design | Wie Funke | «Wie Funke» folgt dem Design des Senders (System › Allgemein › Design: Hell / Dunkel), der Wechsel wirkt nach etwa 1 s. «Hell» oder «Dunkel» gilt fest, egal wie der Sender steht. |
 
 ---
 [← Start](../Home.md) | [Zurück](Installation.md) | [Weiter →](Anzeige.md)

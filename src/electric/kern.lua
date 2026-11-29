@@ -1219,6 +1219,16 @@ function K.wecke(w)
   if now - w.tB >= DT_BILD then
     w.tB = now
     if Z == nil then Z = lade("zeichnen.lua") end
+    if now - (w.tDesign or -10) >= 1 then            -- 0.11.0: Design (1 Wie Funke, 2 Hell, 3 Dunkel), höchstens 1× pro s
+      w.tDesign = now
+      local d, hell = w.cfg and w.cfg.design or 1, false
+      if d == 2 then hell = true
+      elseif d == 1 and lcd.darkMode then
+        local ok, dm = pcall(lcd.darkMode)
+        hell = ok and dm == false
+      end
+      Z.design(hell)
+    end
     if SEITE[w.seite] == nil then
       for i = 1, SEITEN do SEITE[i] = nil end
       collectgarbage()

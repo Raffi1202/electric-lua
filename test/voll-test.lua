@@ -49,7 +49,9 @@ storage = { read = function() return nil end, write = function() end }
 local masken = {}
 local CF = coroutine.running              -- C-Funktion, nimmt beliebige Argumente an
 local GROESSE = function() return 70, 14 end
-lcd = { getWindowSize = function() return W, H end, isVisible = function() return true end, invalidate = CF,
+-- 0.11.0: DESIGN=hell misst mit der Funke auf Hell (lcd.darkMode() = false), sonst Dunkel
+lcd = { darkMode = function() return os.getenv("DESIGN") ~= "hell" end,
+  getWindowSize = function() return W, H end, isVisible = function() return true end, invalidate = CF,
   RGB = math.max, getTextSize = GROESSE, color = CF, font = CF, drawText = CF, drawLine = CF, drawRectangle = CF,
   drawFilledRectangle = CF, drawFilledCircle = CF, drawAnnulusSector = CF, drawMask = CF,
   loadMask = function(p) masken[#masken + 1] = p return { p = p } end }

@@ -3,6 +3,21 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.11.0 (29 Nov 2026, pre-release)
+
+- **Light or dark theme:** new setting **Theme** (menu › Display; Lua-Studio key `design`): «Like radio» (default),
+  «Light», «Dark». «Like radio» follows the radio theme (System › General) within about 1 s, also while running.
+- Two colour tables with the same keys, by role. Dark is unchanged. Light uses a light background, white tiles and dark
+  text; green, orange, red, blue and grey keep their meaning. Text on coloured areas (header on warning/alarm, blue hint)
+  stays white, text on filled buttons and pills stays black.
+- Stored in the data file. Update from 0.10.2 keeps all settings, «Theme» is then «Like radio». Widget memory unchanged.
+- Instruction count with full load +4 (drawing 10,177–10,389, search step 5,117), the same in light and dark.
+
+Deutsch: Neue Einstellung **Design** (Menü › Anzeige; Lua-Studio-Schlüssel `design`): «Wie Funke» (ab Werk), «Hell»,
+«Dunkel». «Wie Funke» folgt dem Design des Senders (System › Allgemein › Design) nach etwa 1 s, auch im Betrieb.
+Dunkel bleibt wie bisher; Hell mit hellem Grund, weissen Kacheln und dunkler Schrift, die Farben behalten ihre
+Bedeutung. Update von 0.10.2 behält alle Einstellungen, «Design» steht danach auf «Wie Funke».
+
 ## 0.10.2 (24 Nov 2026, pre-release)
 
 - New setting **Reverse throttle** (menu › Flight, below «Throttle channel»; Lua-Studio key `gas_inv`), yes/no, off by

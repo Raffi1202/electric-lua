@@ -82,6 +82,7 @@ Open the menu: Model › Screens › select the screen › tap the widget. Every
 | Large field (left) | Throttle % | The large field at the bottom left; in the compact view the first of the eight fields. After an update from 0.1.x it shows what was in field 7, if the plane picture was off. |
 | Current / RPM / Temp. gauge up to | 120 A / 12000 / 100 °C | End value of the arc. |
 | Display | Sprache / Language | as the radio | German or English for display, menu and announcements. The menu changes the next time it is opened. |
+| Display | Theme | Like radio | «Like radio» follows the radio theme (System › General, light or dark), a change shows after about 1 s. «Light» or «Dark» applies regardless of the radio. |
 
 ---
 [← Home](../Home.md) | [Previous](Installation.md) | [Next →](Display.md)

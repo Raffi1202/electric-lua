@@ -115,8 +115,9 @@ if arg[2] then
     end
   end
   pruef(falsch == 0, "Update von der Vorversion: " .. falsch .. " Einstellungen anders")
-  pruef(wn.cfg.gasInv == false, "Update von der Vorversion: Gas umkehren nicht aus")
-  print("Update von der Vorversion: " .. n .. " Einstellungen geändert geschrieben, " .. falsch .. " anders gelesen, gasInv=" .. tostring(wn.cfg.gasInv))
+  if not FA.feld("gasInv") then pruef(wn.cfg.gasInv == false, "Update von der Vorversion: Gas umkehren nicht aus") end
+  pruef(wn.cfg.design == 1, "Update von der Vorversion: Design nicht «Wie Funke»")
+  print("Update von der Vorversion: " .. n .. " Einstellungen geändert geschrieben, " .. falsch .. " anders gelesen, gasInv=" .. tostring(wn.cfg.gasInv) .. ", design=" .. tostring(wn.cfg.design))
   wn.cfg.gasInv = true
   pruef(F.schreibeDatei(wn), "Datei mit gasInv nicht geschrieben")
   pruef(DATEI:find("\ngasInv=1\n") ~= nil, "gasInv=1 fehlt in der Datei")

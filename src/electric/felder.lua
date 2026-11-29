@@ -153,6 +153,8 @@ M.gruppen = {
     { "sprache", "w", "Sprache / Language", 0,
       { { { "wie der Sender", "as the radio" }, 0 }, { "Deutsch", 1 }, { "English", 2 } } },
     { "phase", "b", { "Flugphase anzeigen", "Show flight mode" }, true },   -- 0.10.0 (Issue #1), Datendatei
+    { "design", "w", { "Design", "Theme" }, 1,   -- 0.11.0: hell/dunkel, Datendatei
+      { { { "Wie Funke", "Like radio" }, 1 }, { { "Hell", "Light" }, 2 }, { { "Dunkel", "Dark" }, 3 } } },
   } },
 }
 
@@ -198,6 +200,7 @@ M.folge = {
   "zellen2", "bec2", "z2modus", "zellenzahl2",
   "akkuart2", "akku2W", "akku2A", "zelle2W", "zelle2A",   -- 0.10.1: Akku 2, Datendatei (Werk = Akku 1)
   "gasInv",   -- 0.10.2: Gas umkehren, Datendatei (Werk aus)
+  "design",   -- 0.11.0: Design Wie Funke / Hell / Dunkel, Datendatei (Werk Wie Funke)
 }
 
 -- Speicherformat der Quellen im Widget-Speicher: Nummer -> Zahl der Quellen in diesem Format.

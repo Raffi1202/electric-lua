@@ -3,6 +3,17 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.11.2 (29 Nov 2026, pre-release)
+
+- Light theme, Studio places with their own background (common rule for all Lua scripts): all text colours of such a
+  place stay as set in the Studio file; if the background is dark, title, small text and default value colour of that
+  place use the dark table. Colours are only adapted on places that sit on the theme's tile. Dark theme unchanged.
+- Drawing with a Studio file +32 instructions (about 2 per place), without Studio file unchanged.
+
+Deutsch: Im hellen Design behalten Plätze mit eigenem Hintergrund aus der Studio-Datei alle Schriftfarben; ist der
+Hintergrund dunkel, zeichnen Titel, Nebentext und Grundfarbe des Werts mit der dunklen Tabelle. Umgerechnet wird nur
+auf Plätzen auf der Kachel des Designs. Dunkel unverändert.
+
 ## 0.11.1 (29 Nov 2026, pre-release)
 
 - Light theme: colours from the Studio file are adapted so that nothing is invisible (e.g. white from the Lua-Studio

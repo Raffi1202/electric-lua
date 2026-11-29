@@ -13,7 +13,7 @@ local SCHRIFT   -- vorhandene Schriften mit gemessener Höhe, klein nach gross
 --   grundHinweis = Fläche hinter dem Studio-Hinweis in der Kopfzeile, abdunkeln = Abdunkeln hinter Rückfragen.
 Z.hell = false
 Z.gen = 1       -- 0.11.1: Zähler der Designwechsel; Studio-Farben gelten für t.g == Z.gen
-local function farben(hell)
+local function tabelle(hell)
   local R = lcd.RGB
   local t
   if hell then
@@ -35,6 +35,13 @@ local function farben(hell)
       abdunkeln = R(0, 0, 0, 0.6),
     }
   end
+  return t
+end
+-- 0.11.2: Z.CD = dunkle Tabelle als eigene Tabelle, immer vorhanden: Plätze mit eigenem dunklem Hintergrund zeichnen
+-- auch im hellen Design damit (Titel, Nebentext, Grundfarbe des Werts)
+local function farben(hell)
+  local t = tabelle(hell)
+  if not Z.CD then Z.CD = tabelle(false) end
   if Z.C then for k, v in pairs(t) do Z.C[k] = v end else Z.C = t end   -- gleiche Tabelle behalten (Verweise bleiben)
 end
 
@@ -51,10 +58,11 @@ end
 -- 0.11.1: Farbe {r, g, b} aus der Studio-Datei für das aktuelle Design, Ergebnis in t.c (gültig für t.g == Z.gen).
 -- Gemeinsame Regel aller Luas, nur im hellen Design: L = (0,299 R + 0,587 G + 0,114 B) / 255; fast weiss oder grau
 -- (L >= 0,85 und max - min <= 24) wird Text R(24, 29, 36), sonst ab L >= 0,6 derselbe Farbton auf L = 0,45 abgedunkelt.
--- Dunklere Farben bleiben. grund = true (Hintergrund eines Platzes): unverändert. Nur im wakeup aufrufen, nie im paint.
-function Z.studioFarbe(t, grund)
+-- Dunklere Farben bleiben. roh = true: unverändert (0.11.2: Hintergrund eines Platzes und alle Schriftfarben eines
+-- Platzes mit eigenem Hintergrund). Nur im wakeup aufrufen, nie im paint.
+function Z.studioFarbe(t, roh)
   local r, g, b = t[1], t[2], t[3]
-  if Z.hell and not grund then
+  if Z.hell and not roh then
     local l = (0.299 * r + 0.587 * g + 0.114 * b) / 255
     if l >= 0.85 and max(r, g, b) - min(r, g, b) <= 24 then r, g, b = 24, 29, 36
     elseif l >= 0.6 then

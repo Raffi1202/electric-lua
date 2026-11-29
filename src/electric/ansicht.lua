@@ -38,8 +38,8 @@ local function farbeVon(q, st, x, C)
   return rgb(q.farbe, C.hblau)
 end
 
-local function kachel(Z, L, q, st)
-  local C, s = Z.C, L.s
+local function kachel(Z, L, q, st, C)             -- 0.11.2: C = Tabelle des Platzes (zeichnePlatz wählt sie einmal)
+  local s = L.s
   local rand = st == 2 and rgb(q.farbeAlarm, C.rot) or C.rand
   local r = floor(6 * s)
   Z.rund(q.x, q.y, q.b, q.h, r, rand)
@@ -66,7 +66,7 @@ local function imTitel(titel, eh)
 end
 
 local function zeichnePlatz(w, L, Z, q, ST, i)
-  local C = Z.C
+  local C = q.dg and Z.CD or Z.C                   -- 0.11.2: eigener dunkler Hintergrund im Hellen: dunkle Tabelle
   -- 0.7.3: die reservierte Flüge-Taste im Vollbild 800 × 480 (x 8–240, y 432–472) überdeckt keinen Platz: Platz kürzen
   if L.W == 800 and L.H == 480 and q.x < 240 and q.y + q.h > 428 and q.x + q.b > 8 then
     local k = q.kurzQ
@@ -86,12 +86,12 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     q = k
   end
   local x0, y0, b, h = q.x, q.y, q.b, q.h
-  if q.art == "leer" then kachel(Z, L, q, nil) return end
+  if q.art == "leer" then kachel(Z, L, q, nil, C) return end
   local x, eh, dez, name = ST.wert(w, q.w, q.art, q.s, w.sp)
   local u = q.art == "lua" and ST.WERTE[q.s].u
   local st = u and w.st[u] or w.studio.st[q.w]
   local fg = farbeVon(q, st, x, C)
-  kachel(Z, L, q, st)
+  kachel(Z, L, q, st, C)
   local titel = q.titel or name
   local th = min(18, max(9, h * 0.2))                   -- Titelhöhe in Pixeln
   local pad = max(4, floor(6 * L.s))

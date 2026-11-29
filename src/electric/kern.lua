@@ -1132,9 +1132,17 @@ local function studioFarben(w)
   while j.i < #pl and n < 2 do
     j.i, n = j.i + 1, n + 1
     local q = pl[j.i]
-    for _, k in ipairs(FARB_FELDER) do if q[k] then Z.studioFarbe(q[k]) end end
-    if q.hintergrund then Z.studioFarbe(q.hintergrund, true) end
-    if q.stufen then for _, s in ipairs(q.stufen) do if s.farbe then Z.studioFarbe(s.farbe) end end end
+    -- 0.11.2 (gemeinsame Regel): Platz mit eigenem Hintergrund behält seine Schriftfarben; ist der Hintergrund dunkel
+    -- (L < 0,5), zeichnet er im hellen Design mit der dunklen Tabelle (q.dg, ansicht.lua). Umgerechnet wird nur auf
+    -- Plätzen auf der Kachel des Designs.
+    local hg = q.hintergrund
+    for _, k in ipairs(FARB_FELDER) do if q[k] then Z.studioFarbe(q[k], hg ~= nil) end end
+    if q.stufen then for _, s in ipairs(q.stufen) do if s.farbe then Z.studioFarbe(s.farbe, hg ~= nil) end end end
+    q.dg = nil
+    if hg then
+      Z.studioFarbe(hg, true)
+      if Z.hell and (0.299 * hg[1] + 0.587 * hg[2] + 0.114 * hg[3]) / 255 < 0.5 then q.dg = true end
+    end
   end
   if j.i < #pl then return end
   local liste = w.sym and w.sym.dekoListe and A.roh and w.sym.dekoListe(A.roh)

@@ -4,6 +4,7 @@
 
 All changes are listed in [CHANGELOG.md](../../CHANGELOG.md). Versions:
 
+- 0.11.2 (29.11.2026): Studio places with own background readable in light theme / Plätze mit eigenem Hintergrund im hellen Design lesbar
 - 0.11.1 (29.11.2026): Studio colours readable in light theme / Studio-Farben im hellen Design lesbar
 - 0.11.0 (29.11.2026): light/dark theme like the radio / Design hell oder dunkel wie der Sender
 - 0.10.2 (24.11.2026): reverse throttle (throttle reversed, full throttle = stick back) / Gas umkehren (Gas Reverse, Vollgas = Knüppel hinten)

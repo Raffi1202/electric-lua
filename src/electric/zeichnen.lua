@@ -12,6 +12,7 @@ local SCHRIFT   -- vorhandene Schriften mit gemessener Höhe, klein nach gross
 --   dunkel = Schrift auf Orange/Gelb (bleibt schwarz), spur = leere Balken- und Bogenfläche,
 --   grundHinweis = Fläche hinter dem Studio-Hinweis in der Kopfzeile, abdunkeln = Abdunkeln hinter Rückfragen.
 Z.hell = false
+Z.gen = 1       -- 0.11.1: Zähler der Designwechsel; Studio-Farben gelten für t.g == Z.gen
 local function farben(hell)
   local R = lcd.RGB
   local t
@@ -42,8 +43,27 @@ function Z.design(hell)
   hell = hell == true
   if Z.C and Z.hell == hell then return false end
   Z.hell = hell
+  Z.gen = Z.gen + 1
   farben(hell)
   return true
+end
+
+-- 0.11.1: Farbe {r, g, b} aus der Studio-Datei für das aktuelle Design, Ergebnis in t.c (gültig für t.g == Z.gen).
+-- Gemeinsame Regel aller Luas, nur im hellen Design: L = (0,299 R + 0,587 G + 0,114 B) / 255; fast weiss oder grau
+-- (L >= 0,85 und max - min <= 24) wird Text R(24, 29, 36), sonst ab L >= 0,6 derselbe Farbton auf L = 0,45 abgedunkelt.
+-- Dunklere Farben bleiben. grund = true (Hintergrund eines Platzes): unverändert. Nur im wakeup aufrufen, nie im paint.
+function Z.studioFarbe(t, grund)
+  local r, g, b = t[1], t[2], t[3]
+  if Z.hell and not grund then
+    local l = (0.299 * r + 0.587 * g + 0.114 * b) / 255
+    if l >= 0.85 and max(r, g, b) - min(r, g, b) <= 24 then r, g, b = 24, 29, 36
+    elseif l >= 0.6 then
+      local k = 0.45 / l
+      r, g, b = floor(r * k + 0.5), floor(g * k + 0.5), floor(b * k + 0.5)
+    end
+  end
+  t.c, t.g = lcd.RGB(r, g, b), Z.gen
+  return t.c
 end
 
 local function schriften()

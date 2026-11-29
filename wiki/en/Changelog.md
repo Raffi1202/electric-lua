@@ -4,6 +4,7 @@
 
 All changes are listed in [CHANGELOG.md](../../CHANGELOG.md). Versions:
 
+- 0.11.1 (29.11.2026): Studio colours readable in light theme / Studio-Farben im hellen Design lesbar
 - 0.11.0 (29.11.2026): light/dark theme like the radio / Design hell oder dunkel wie der Sender
 - 0.10.2 (24.11.2026): reverse throttle (throttle reversed, full throttle = stick back) / Gas umkehren (Gas Reverse, Vollgas = Knüppel hinten)
 - 0.10.1 (23.11.2026): battery 2 own limits, no alarm without 2nd battery/band, fewer receiver messages / Akku 2 eigene Grenzen, kein Alarm ohne 2. Akku/Band, weniger Empfangsmeldungen

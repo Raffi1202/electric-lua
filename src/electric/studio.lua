@@ -818,6 +818,7 @@ function M.anwenden(w, J, F)
   end
   for key in pairs(schl) do S.offen[#S.offen + 1] = key end
   w.studio = S
+  w.farbNeu = true                                 -- 0.11.1: Farben der Plätze für das Design umrechnen (kern.lua)
 end
 
 -- ===== 0.7.0: Liste für das Menü «Studio-Layout» (nur beim Öffnen des Menüs, R2.4) =====

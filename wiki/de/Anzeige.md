@@ -39,13 +39,13 @@ Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 3), merkt Electric das s
 ### Flugphase, zwei Empfangsbänder, zweiter Akku (ab 0.10.0)
 
 - **Flugphase:** Hat das Modell mehrere Flugphasen, steht der Name der aktiven Phase klein unter dem Modellnamen (Kompaktansicht: rechts neben der Flugzeit). Ethos sagt einem Lua nicht, wie viele Phasen es gibt; die Zeile erscheint darum, sobald das Modell einmal in einer anderen als der ersten Phase war, und wird pro Modell gemerkt. Menü: «Flugphase anzeigen».
-- **Design (ab 0.11.0):** Steht der Sender auf Hell (System › Allgemein › Design), zeichnet Electric hell mit dunkler Schrift, nach etwa 1 s auch im Betrieb. Unter Anzeige › Design lässt sich «Hell» oder «Dunkel» fest wählen. Die Farben behalten ihre Bedeutung.
+- **Design (ab 0.11.0):** Steht der Sender auf Hell (System › Allgemein › Design), zeichnet Electric hell mit dunkler Schrift, nach etwa 1 s auch im Betrieb. Unter Anzeige › Design lässt sich «Hell» oder «Dunkel» fest wählen. Die Farben behalten ihre Bedeutung. Farben aus einer Studio-Datei passt Electric im hellen Design an: fast Weiss oder Grau wird dunkle Schrift, helle Farben werden abgedunkelt (ab 0.11.1).
 
 - **Zwei Empfangsbänder:** Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel zeigt gross das bessere Band, darunter «VFR 2.4 x% 900 y%» (ohne VFR: RSSI in dB). Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm nur auf RX VFR (Grenze «RX VFR Alarm unter»), ohne RX VFR auf das bessere Band. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.
 
 - **Zellen 2 und Empfänger-Akku 2:** Ein zweiter Zellensensor (andere Physical ID) wird als «Zellen 2» gefunden. «in Serie»: beide gehören zum selben Akku (tiefste Zelle aus beiden; Gesamtspannung = Summe der Zellen, wenn kein Spannungssensor zugewiesen ist). «eigener Akku»: eigene Zellenzahl, Akkuart und Grenzen (Akku 2 und Zelle Akku 2, je Warnung und Alarm; ab Werk wie Akku 1), Warnung «Zellenspannung Akku 2», «Akku 2» in Prozent mit Ansage. Unter 0,5 V gilt ein Sensor als «kein Akku». «Empfänger-Akku 2» (RxBatt 2) hat die Grenzen des BEC und die Ansage «Achtung! Empfängerakku 2».
 
-- **Befehlsgrenze:** Mit voller Belegung (40 Sensoren, beide Bänder, Akku 2, aktive Alarme) liegt das Zeichnen nach Mac-Zählung bei 10 177–10 389 und ein Suchschritt bei 5 117 Befehlen, knapp über der eigenen Grenze (0.9.0: 10 098–10 310 und 5 105). Mit den Studio-Prüfdateien liegt das Zeichnen bei bis zu 12 085 (0.9.0: 12 083). Der Sendertest mit dieser Belegung steht noch aus.
+- **Befehlsgrenze:** Mit voller Belegung (40 Sensoren, beide Bänder, Akku 2, aktive Alarme) liegt das Zeichnen nach Mac-Zählung bei 10 177–10 389 und ein Suchschritt bei 5 119 Befehlen, knapp über der eigenen Grenze (0.9.0: 10 098–10 310 und 5 105). Mit den Studio-Prüfdateien liegt das Zeichnen bei bis zu 12 085 (0.9.0: 12 083). Der Sendertest mit dieser Belegung steht noch aus.
 
 ## 7. Bedienen
 

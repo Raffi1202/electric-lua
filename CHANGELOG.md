@@ -3,6 +3,20 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.11.1 (29 Nov 2026, pre-release)
+
+- Light theme: colours from the Studio file are adapted so that nothing is invisible (e.g. white from the Lua-Studio
+  template «Original» on a white tile). Common rule for all Lua scripts: almost white or grey becomes the dark text
+  colour, other light colours are darkened to the same hue; darker colours stay. Tile backgrounds from the Studio file
+  are not changed. Dark theme unchanged.
+- The colours are converted when the Studio file is loaded and when the theme changes (in wakeup, a few places per
+  call), no longer in every drawing. wakeup +2 instructions, drawing unchanged.
+
+Deutsch: Im hellen Design werden Farben aus der Studio-Datei angepasst, damit nichts unsichtbar ist (z. B. Weiss aus der
+Lua-Studio-Vorlage «Original» auf weisser Kachel). Gemeinsame Regel aller Luas: fast Weiss oder Grau wird zur dunklen
+Textfarbe, andere helle Farben werden im gleichen Farbton abgedunkelt, dunklere bleiben. Hintergründe der Plätze bleiben.
+Dunkel unverändert. Umgerechnet wird beim Laden und beim Designwechsel, nicht mehr in jedem Bild.
+
 ## 0.11.0 (29 Nov 2026, pre-release)
 
 - **Light or dark theme:** new setting **Theme** (menu › Display; Lua-Studio key `design`): «Like radio» (default),

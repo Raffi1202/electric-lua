@@ -67,6 +67,10 @@ local function farbeVon(f)
   if type(f) ~= "table" then return nil end
   local r, g, b = f[1], f[2], f[3]
   if not (ganz(r) and ganz(g) and ganz(b)) or r < 0 or r > 255 or g < 0 or g > 255 or b < 0 or b > 255 then return nil end
+  if S.farbeUmrechnen then                        -- 0.11.1 Electric: Regel für das helle Design (Z.studioFarbe)
+    local ok, c = pcall(S.farbeUmrechnen, f)
+    return ok and c or nil
+  end
   local ok, c = pcall(lcd.RGB, r, g, b)
   return ok and c or nil
 end
@@ -102,6 +106,7 @@ local function pruefeElement(e, br, ho)
   local x, y = e.x, e.y
   if not ganz(x) or not ganz(y) or x < 0 or y < 0 or x >= br or y >= ho then return nil, "x/y ausserhalb" end
   local g = { a = e.art, x = x, y = y, f = farbeVon(e.farbe) }
+  if g.f then g.fr = e.farbe end                   -- 0.11.1: Rohfarbe für den Designwechsel
   if e.art == "symbol" then return nil end        -- 0.8.0: Symbole still überlesen (kein Zähler, keine Meldung)
   local b, h = e.b, e.h
   if not ganz(b) or not ganz(h) then return nil, "b/h fehlt" end
@@ -229,6 +234,7 @@ function S.deko(a, ox, oy, standardFarbe)
 end
 
 function S.zaehler() return geladen, fehlend, verworfen end
+function S.dekoListe(a) return dekoListen[a] end   -- 0.11.1: für die Farb-Umrechnung im wakeup (kern.lua)
 
 function S.nochZuZeichnen() return wartet end
 

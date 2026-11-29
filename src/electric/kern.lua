@@ -1036,6 +1036,10 @@ local function studioWecke(w, now, nurLaden)
         local okS, SY = pcall(lade, "studio_symbole.lua")
         if okS and type(SY) == "table" then
           w.sym = SY
+          SY.farbeUmrechnen = function(t)               -- 0.11.1: Schmuckfarben nach Design (Regel in zeichnen.lua)
+            if Z and Z.studioFarbe then return Z.studioFarbe(t) end
+            return lcd.RGB(t[1], t[2], t[3])
+          end
           local okA = pcall(SY.start, J.roh)
           w.symOffen = okA
           if not okA then symFrei(w) end
@@ -1070,6 +1074,7 @@ local function studioWecke(w, now, nurLaden)
     w.skalWunsch, w.skalJob = nil, nil
     if ok and n then
       w.studio.ansichten[key] = n
+      w.farbNeu = true                               -- 0.11.1: Farben der neuen Ansicht umrechnen
       if n.dekoVon then w.skalDeko = n end
       local t = string.format(T.sAngepasst, n.von) .. (n.weg > 0 and string.format(T.sWeg, tostring(n.weg)) or "")
       local L = w.L
@@ -1107,6 +1112,42 @@ local function studioWecke(w, now, nurLaden)
       if not w.studio then STUDIO = nil collectgarbage() end   -- ohne Studio-Datei kein Speicher dafür
     end
   end
+end
+
+-- 0.11.1: Farben der Studio-Plätze und des Schmucks für das aktuelle Design im Voraus umrechnen, nie im paint
+-- (Befehlsgrenze): je Aufruf höchstens 2 Plätze bzw. 8 Schmuck-Elemente. Läuft, solange w.farbNeu gesetzt ist.
+local FARB_FELDER = { "farbe", "farbeWarn", "farbeAlarm" }
+local function studioFarben(w)
+  local st = w.studio
+  if not (st and st.ansichten and Z and Z.studioFarbe) then w.farbNeu = nil return end
+  local j = w.farbJob
+  if not j or j.gen ~= Z.gen or j.st ~= st then j = { gen = Z.gen, st = st, fertig = {} } w.farbJob = j end
+  local A = j.A
+  if not A then
+    for _, a in pairs(st.ansichten) do if not j.fertig[a] then A = a break end end
+    if not A then w.farbNeu = nil return end        -- alle Ansichten umgerechnet
+    j.A, j.i, j.d = A, 0, 0
+  end
+  local pl, n = A.plaetze or {}, 0
+  while j.i < #pl and n < 2 do
+    j.i, n = j.i + 1, n + 1
+    local q = pl[j.i]
+    for _, k in ipairs(FARB_FELDER) do if q[k] then Z.studioFarbe(q[k]) end end
+    if q.hintergrund then Z.studioFarbe(q.hintergrund, true) end
+    if q.stufen then for _, s in ipairs(q.stufen) do if s.farbe then Z.studioFarbe(s.farbe) end end end
+  end
+  if j.i < #pl then return end
+  local liste = w.sym and w.sym.dekoListe and A.roh and w.sym.dekoListe(A.roh)
+  if liste and not liste.n then
+    local m = 0
+    while j.d < #liste and m < 8 do
+      j.d, m = j.d + 1, m + 1
+      local g = liste[j.d]
+      if g.fr then g.f = Z.studioFarbe(g.fr) end
+    end
+    if j.d < #liste then return end
+  end
+  j.fertig[A], j.A = true, nil
 end
 
 function K.wecke(w)
@@ -1227,8 +1268,9 @@ function K.wecke(w)
         local ok, dm = pcall(lcd.darkMode)
         hell = ok and dm == false
       end
-      Z.design(hell)
+      if Z.design(hell) then w.farbNeu = true end    -- 0.11.1: Studio-Farben neu umrechnen
     end
+    if w.farbNeu then studioFarben(w) end
     if SEITE[w.seite] == nil then
       for i = 1, SEITEN do SEITE[i] = nil end
       collectgarbage()

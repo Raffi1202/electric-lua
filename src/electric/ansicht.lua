@@ -4,8 +4,11 @@
 local A = {}
 local floor, max, min = math.floor, math.max, math.min
 
+local GEN = nil   -- Z.gen beim Zeichnen
+-- 0.11.1: Studio-Farben rechnet kern.lua (studioFarben) im wakeup für das aktuelle Design vor; hier nur lesen.
+-- Noch nicht umgerechnet (kurz nach Laden oder Designwechsel): die eingebaute Farbe der Rolle.
 local function rgb(t, sonst)
-  if t then return lcd.RGB(t[1], t[2], t[3]) end
+  if t and t.g == GEN then return t.c end
   return sonst
 end
 
@@ -27,7 +30,10 @@ local function farbeVon(q, st, x, C)
   if q.stufen and x then
     local f = nil
     for _, s in ipairs(q.stufen) do if x >= s.ab then f = s.farbe end end
-    if f then return rgb(f) end
+    if f then
+      local c = rgb(f)
+      if c then return c end
+    end
   end
   return rgb(q.farbe, C.hblau)
 end
@@ -210,6 +216,7 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
 end
 
 function A.zeichne(w, L, Z, ans, ST)
+  GEN = Z.gen
   local SY = w.sym
   if SY then                                             -- Format 2: Schmuck nach dem Hintergrund, vor den Plätzen
     SY.bildAnfang()

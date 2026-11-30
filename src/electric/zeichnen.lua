@@ -48,6 +48,8 @@ local function tabelle(hell)
       abdunkeln = R(0, 0, 0, 0.6),
     }
   end
+  -- 0.14.0: Namen, die kopf.lua (gemeinsame Kopfleiste) erwartet
+  t.panel, t.dim, t.text, t.aufRot = t.kachel, t.neben, t.weiss, t.auf
   return t
 end
 -- 0.11.2: Z.CD = dunkle Tabelle als eigene Tabelle, immer vorhanden: Plätze mit eigenem dunklem Hintergrund zeichnen
@@ -170,27 +172,31 @@ end
 
 function Z.rechteck(x, y, b, h, farbe)
   if b < 1 or h < 1 then return end
-  lcd.color(farbe)
-  lcd.drawFilledRectangle(floor(x), floor(y), floor(b + 0.5), floor(h + 0.5))
+  local l = lcd
+  l.color(farbe)
+  l.drawFilledRectangle(floor(x), floor(y), floor(b + 0.5), floor(h + 0.5))
 end
 
 -- Rechteck mit runden Ecken (Ethos kennt keines: zwei Rechtecke und vier Kreise).
 function Z.rund(x, y, b, h, r, farbe)
   x, y, b, h, r = floor(x), floor(y), floor(b), floor(h), floor(r)
   if b < 1 or h < 1 then return end
-  lcd.color(farbe)
+  local l = lcd                                    -- 0.14.0: lokale Namen (Befehlsgrenze paint mit Kopfleiste)
+  l.color(farbe)
   if r * 2 + 1 > h then r = floor((h - 1) / 2) end
   if r * 2 + 1 > b then r = floor((b - 1) / 2) end
+  local rect = l.drawFilledRectangle
   if r < 2 then
-    lcd.drawFilledRectangle(x, y, b, h)
+    rect(x, y, b, h)
     return
   end
-  lcd.drawFilledRectangle(x + r, y, b - 2 * r, h)
-  lcd.drawFilledRectangle(x, y + r, b, h - 2 * r)
-  lcd.drawFilledCircle(x + r, y + r, r)
-  lcd.drawFilledCircle(x + b - r - 1, y + r, r)
-  lcd.drawFilledCircle(x + r, y + h - r - 1, r)
-  lcd.drawFilledCircle(x + b - r - 1, y + h - r - 1, r)
+  rect(x + r, y, b - 2 * r, h)
+  rect(x, y + r, b, h - 2 * r)
+  local k, xr, yr, x2, y2 = l.drawFilledCircle, x + r, y + r, x + b - r - 1, y + h - r - 1
+  k(xr, yr, r)
+  k(x2, yr, r)
+  k(xr, y2, r)
+  k(x2, y2, r)
 end
 
 -- Kachel wie Heli RF; randFarbe gesetzt = dicker Rahmen (Alarm)
@@ -365,76 +371,35 @@ function Z.knopf(w, L, id, x, y, b, h, t, farbe, voll, gr, textFarbe, arg)
   if id then Z.ziel(w, id, x, y, b, h, arg) end
 end
 
--- 0.13.0 (Bauart 1): Kopf im Vollbild wie Glider (zeichnen.lua Z.kopf): Statusleiste mit Pillen Zustand / Flugphase /
--- Motor / eigene Schalter, rechts Modellname, Flugzeit, Empfang und Seitenzähler, darunter die Meldezeile (Alarm rot,
--- Warnung orange, Hinweis in der Akzentfarbe) mit dem Grund im Klartext. Electric behält den Senderakku ganz rechts.
+-- 0.14.0: Kopfleiste im Vollbild = kopf.lua (gemeinsam für alle Luas, wählbar). Hier nur, was kopf.lua von
+-- zeichnen.lua erwartet (Z.pille, Z.kurz) und der Grund «Standardanzeige trotz Studio-Datei» in der Meldezeile.
 local ZUSTAND_FARBE = { ok = "gruen", warnung = "orange", alarm = "rot" }
-local function pilleB1(L, x, y, b, h, t, farbe, voll, gr, tf)
+function Z.pille(L, x, y, b, h, t, farbe, voll, gr, tf)
   local C = Z.C
   Z.rund(x, y, b, h, h / 2, farbe)
   if not voll then Z.rund(x + 2, y + 2, b - 4, h - 4, h / 2 - 2, C.kachel) end
   Z.text(L, x + b / 2, y + h / 2, t, gr, voll and (farbe == C.rot and C.auf or C.dunkel) or tf or farbe, CENTERED, b - h * 0.3)
 end
-local function kopfB1(w, L)
-  local C, s, W, T, v, c = Z.C, L.s, L.W, w.T, w.v, w.cfg
-  local sb = L.sb
-  Z.rechteck(0, 0, W, sb, C.kachel)
-  local ph = max(22, floor(28 * s))
-  local py = floor((sb - ph) / 2)
-  local gr = ph * 0.92 / (1.25 * s)
-  local ab = max(4, floor(6 * s))
-  local x = 8 * s
-  local function pille(t, farbe, voll, mind, hoechst, tf)
-    local b = max(mind or 0, Z.breite(L, t, gr) + ph * 0.8)
-    if hoechst and b > hoechst then b = hoechst end
-    pilleB1(L, x, py, b, ph, t, farbe, voll, gr, tf)
-    x = x + b + ab
-  end
-  pille(T[w.zustand] or "", C[ZUSTAND_FARBE[w.zustand] or "grau"], true, 112 * s)
-  if v.phaseName then pille(v.phaseName, C.hblau, false, nil, W * (L.klein and 0.3 or 0.24), C.weiss) end
-  if w.schalterModus then
-    if v.motorAus == false then pille(T.scharf, C.blau, true) else pille(T.motorAus, C.gruen, false) end
-  end
-  if not L.klein then
-    for i = 1, 2 do
-      local n = c["sw" .. i .. "Name"]
-      if v["sw" .. i] and type(n) == "string" and n ~= "" then pille(n, C.blau, true) end
-    end
-  end
-  local xr = W - 10 * s
-  if not L.klein then xr = Z.senderakku(L, v, C.bg, xr, sb) end
-  local a = w.akt
-  local teile = {}
-  if not L.klein then teile[#teile + 1] = tostring(w.modell or w.name) end
-  teile[#teile + 1] = Z.zeit(a and a[2] or 0)
-  if v.rssi then
-    teile[#teile + 1] = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f", v.rssi - (v.dbm and 120 or 0)) .. (v.dbm and " dBm" or " dB")
-  elseif v.lq then
-    teile[#teile + 1] = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.lq)
-  end
-  teile[#teile + 1] = (L.klein and "" or (T["seite" .. w.seite] .. " ")) .. w.seite .. "/" .. (w.seiten or 2)
-  local rest = xr - x - 6 * s
-  local rt = table.concat(teile, "    ")
-  if #teile > 3 and Z.breite(L, rt, 16) > rest then
-    table.remove(teile, 1)                         -- zu eng: Modellname weglassen
-    rt = table.concat(teile, "    ")
-  end
-  Z.text(L, xr, sb / 2, rt, 16, C.weiss, RIGHT, max(40, rest))
+local pilleB1 = Z.pille
 
-  local mt, mf, tf
-  local hw = w.sHinweis or w.kopfGrund
-  if w.stufe > 0 and w.meldText then
-    mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.auf or C.dunkel
-  elseif w.hinweis then
-    mt, mf, tf = w.hinweis, C.blau, C.dunkel
-  elseif hw then
-    mt, mf, tf = hw, C.grundHinweis, C.hinweisSchrift
-    if Z.breite(L, mt, 16) > W - 2 * L.gp - 16 * s then mt = mt:gsub(" %(.*%)$", "") end
-  end
-  if mt then
-    Z.rund(L.gp, L.top, W - 2 * L.gp, L.mh, 8 * s, mf)
-    Z.text(L, W / 2, L.top + L.mh / 2, mt, 16, tf, CENTERED, W - 2 * L.gp - 16 * s)
-  end
+-- Text auf n Bytes kürzen (UTF-8 bleibt ganz), mit Punkt
+function Z.kurz(t, n)
+  if type(t) ~= "string" or #t <= n then return t end
+  local i = n
+  while i > 0 and t:byte(i + 1) and t:byte(i + 1) >= 128 and t:byte(i + 1) < 192 do i = i - 1 end
+  local k = t:sub(1, i):gsub("[%s%-]+$", "")
+  return k .. "."
+end
+
+-- Meldezeile, wenn kopf.lua nichts zeigt (keine Warnung, kein Hinweis): Studio-Hinweis bzw. Grund der Standardanzeige
+function Z.meldungRest(w, L)
+  if (w.nAktiv or 0) > 0 or w.hinweis then return end
+  local mt = w.sHinweis or w.kopfGrund
+  if not mt then return end
+  local C, s, W = Z.C, L.s, L.W
+  if Z.breite(L, mt, 16) > W - 2 * L.gp - 16 * s then mt = mt:gsub(" %(.*%)$", "") end
+  Z.rund(L.gp, L.top, W - 2 * L.gp, L.mh, 8 * s, C.grundHinweis)
+  Z.text(L, W / 2, L.top + L.mh / 2, mt, 16, C.hinweisSchrift, CENTERED, W - 2 * L.gp - 16 * s)
 end
 
 -- 0.13.0 (Bauart 1): Kompaktleiste wie Glider (kompakt.lua leiste): links Flugzeit, rechts Empfang, dazwischen
@@ -490,28 +455,9 @@ local function leisteB1(w, L)
   end
 end
 
+-- Kompaktleiste (bleibt wie 0.13.0); im Vollbild zeichnet kern.lua die Kopfleiste mit kopf.lua
 function Z.kopf(w, L)
-  if not L.kompakt then return kopfB1(w, L) end
-  return leisteB1(w, L)
-end
-
-function Z.senderakku(L, v, grund, x, kh)
-  local C, s = Z.C, L.s
-  local bb, bh = 22 * s, 32 * s
-  local lo, hi = 6.4, 8.4
-  if system.voltageRange then
-    local okr, l, h = pcall(system.voltageRange)
-    if okr and type(l) == "number" and type(h) == "number" and h > l then lo, hi = l, h end
-  end
-  local voll = v.sender and max(0, min(1, (v.sender - lo) / (hi - lo))) or 0
-  local fa = (v.sender == nil) and C.grau or (voll > 0.25 and C.gruen or C.rot)
-  if grund ~= C.bg and fa == C.rot then fa = grund == C.rot and C.auf or C.aufOrange end
-  Z.rund(x - bb, kh / 2 - bh / 2 + 3 * s, bb, bh - 3 * s, 3 * s, fa)
-  Z.rund(x - bb + 2 * s, kh / 2 - bh / 2 + 5 * s, bb - 4 * s, bh - 7 * s, 2 * s, C.bg)
-  Z.rechteck(x - bb / 2 - 5 * s, kh / 2 - bh / 2, 10 * s, 4 * s, fa)
-  local fh = (bh - 11 * s) * voll
-  if fh >= 1 then Z.rechteck(x - bb + 4 * s, kh / 2 + bh / 2 - 4 * s - fh, bb - 8 * s, fh, fa) end
-  return x - bb - 12 * s
+  if L.kompakt then return leisteB1(w, L) end
 end
 
 -- Studio-Hinweis (Lua-Studio-Format v1): ein Band unten, 24 Pixel hoch, dunkel, über den Plätzen; danach «!» oben

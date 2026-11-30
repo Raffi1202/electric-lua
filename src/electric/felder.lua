@@ -21,6 +21,16 @@ local INHALT = {
 }
 M.INHALT = INHALT
 
+-- Kopfleiste (0.14.0): Codes wie in kopf.lua, in allen Luas gleich und nie umnummeriert. Electric hat keinen Turbinen-/
+-- Governor-Status (Code 4); eigene Pillen 10/11 = Schalter 1/2 (leuchten, solange der Schalter aktiv ist).
+local KOPF_P = { { { "aus", "off" }, 0 }, { { "Zustand", "State" }, 1 }, { { "Flugphase", "Flight mode" }, 2 },
+  { { "Motor (Schalter)", "Motor (switch)" }, 3 }, { { "Schalter 1", "Switch 1" }, 10 },
+  { { "Schalter 2", "Switch 2" }, 11 } }
+local KOPF_F = { { { "aus", "off" }, 0 }, { "VFR", 1 }, { "RSSI", 2 }, { "LQ", 3 },
+  { { "Empfängerakku", "Receiver battery" }, 4 }, { { "Senderakku", "Radio battery" }, 5 },
+  { { "Empfangsbalken", "Signal bars" }, 6 }, { { "Flugzeit", "Flight time" }, 7 }, { { "Uhrzeit", "Clock" }, 8 },
+  { { "Modellname", "Model name" }, 9 }, { { "Flugnummer", "Flight number" }, 10 } }
+
 M.gruppen = {
   { { "Sensoren", "Sensors" }, {
     { "uGes", "q", { "Gesamtspannung", "Pack voltage" } },
@@ -155,6 +165,13 @@ M.gruppen = {
     { "design", "w", { "Design", "Theme" }, 1,   -- 0.11.0: hell/dunkel, Datendatei
       { { { "Wie Funke", "Like radio" }, 1 }, { { "Hell", "Light" }, 2 }, { { "Dunkel", "Dark" }, 3 } } },
     { "phase", "b", { "Flugphase anzeigen", "Show flight mode" }, true },   -- 0.10.0 (Issue #1), Datendatei
+    -- 0.14.0 Kopfleiste (kopf.lua): links bis 3 Pillen, rechts bis 3 Felder, Seitenzähler immer; Datendatei
+    { "kp1", "w", { "Kopfleiste Pille 1", "Header pill 1" }, 1, KOPF_P },
+    { "kp2", "w", { "Kopfleiste Pille 2", "Header pill 2" }, 3, KOPF_P },
+    { "kp3", "w", { "Kopfleiste Pille 3", "Header pill 3" }, 0, KOPF_P },
+    { "kf1", "w", { "Kopfleiste Feld 1", "Header field 1" }, 1, KOPF_F },
+    { "kf2", "w", { "Kopfleiste Feld 2", "Header field 2" }, 5, KOPF_F },
+    { "kf3", "w", { "Kopfleiste Feld 3", "Header field 3" }, 0, KOPF_F },
   } },
 }
 
@@ -201,6 +218,7 @@ M.folge = {
   "akkuart2", "akku2W", "akku2A", "zelle2W", "zelle2A",   -- 0.10.1: Akku 2, Datendatei (Werk = Akku 1)
   "gasInv",   -- 0.10.2: Gas umkehren, Datendatei (Werk aus)
   "design",   -- 0.11.0: Design Wie Funke / Hell / Dunkel, Datendatei (Werk Wie Funke)
+  "kp1", "kp2", "kp3", "kf1", "kf2", "kf3",   -- 0.14.0: Kopfleiste, Datendatei (FORMAT bleibt)
 }
 
 -- Speicherformat der Quellen im Widget-Speicher: Nummer -> Zahl der Quellen in diesem Format.

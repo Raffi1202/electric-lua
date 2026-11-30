@@ -113,40 +113,65 @@ local function inhalt(w, Z, n, klein)
   return nil
 end
 
-local function tacho(w, L, Z, x, y, b, h, n)
+-- 0.14.0: Inhalt der Kacheln im wakeup vorbereiten (S.vorbereiten), der paint zeichnet nur (Befehlsgrenze mit
+-- Kopfleiste). tachoK / feldK geben die fertige Tabelle für Z.ring / Z.feld zurück, false = leere Kachel.
+local function tachoK(w, Z, L, n)
   local k = inhalt(w, Z, n, L.klein)
-  if k == nil then
-    Z.kachel(L, x, y, b, h)
-    return
-  end
+  if k == nil then return false end
   if n == 9 then k.unten = k.ringUnten end
   if k.wert and k.einheit and (n == 5 or n == 6 or n == 8 or n == 9 or n == 11 or n == 12 or n == 13) then
     k.wert = k.wert:gsub("%s*[%a/]+$", "")             -- im Tacho steht die Einheit unter der Zahl
   end
   if n == 8 and w.v.leistung and w.v.leistung >= 10000 then k.einheit = "kW" end
   if n == 15 and w.v.gasP then k.wert = string.format("%.0f", w.v.gasP) end
-  Z.ring(L, x, y, b, h, k)
+  return k
 end
 
-local function feld(w, L, Z, x, y, b, h, n, gross)
-  local C, s = Z.C, L.s
+local function feldK(w, Z, L, n, gross)
+  local C = Z.C
   local k = inhalt(w, Z, n, L.klein)
-  if k == nil then
-    Z.kachel(L, x, y, b, h)
-    return
-  end
+  if k == nil then return false end
   if gross then                                          -- grosses Feld: grosse Zahl, Balken, Zusatz darunter
-    Z.feld(L, x, y, b, h, { titel = k.titel, wert = k.wert, zusatz = k.unten, zusatzFarbe = k.untenFarbe,
+    return { titel = k.titel, wert = k.wert, zusatz = k.unten, zusatzFarbe = k.untenFarbe,
       farbe = k.wertFarbe or C.weiss, st = k.st, gr = 50, balken = k.anteil or 0,
-      balkenFarbe = k.farbe })
-    return
+      balkenFarbe = k.farbe }
   end
   local zusatz = k.unten
   if n == 7 then zusatz = "mAh" end
   if n == 1 then k.wert = k.wert and (k.wert .. "  %") end
   if n == 2 or n == 3 or n == 4 then k.wert = k.wert and (k.wert .. (k.einheitKurz or (n == 4 and "  °C" or ""))) end
-  Z.feld(L, x, y, b, h, { titel = k.titel, wert = k.wert, zusatz = zusatz, zusatzFarbe = k.untenFarbe,
-    farbe = k.wertFarbe or C.weiss, st = k.st, links = k.links })
+  return { titel = k.titel, wert = k.wert, zusatz = zusatz, zusatzFarbe = k.untenFarbe,
+    farbe = k.wertFarbe or C.weiss, st = k.st, links = k.links, n = n }
+end
+
+-- Aufruf im wakeup (kern.lua, Bild-Takt): alle Plätze der Seite in w.kz (t1 … t4, fG, f1 … f6)
+function S.vorbereiten(w, Z, L)
+  local c = w.cfg
+  local kz = w.kz
+  if not kz then kz = {} w.kz = kz end
+  for i = 1, 4 do kz["t" .. i] = tachoK(w, Z, L, c["t" .. i] or 0) end
+  kz.fG = feldK(w, Z, L, c.fGross or 15, true)
+  for i = 1, 6 do kz["f" .. i] = feldK(w, Z, L, c["f" .. i] or 0) end
+end
+
+local function tacho(w, L, Z, x, y, b, h, platz)
+  local k = w.kz and w.kz[platz]
+  if not k then                                          -- leer oder noch nicht vorbereitet (erstes Bild)
+    Z.kachel(L, x, y, b, h)
+    return
+  end
+  Z.ring(L, x, y, b, h, k)
+end
+
+local function feld(w, L, Z, x, y, b, h, platz)
+  local C, s = Z.C, L.s
+  local k = w.kz and w.kz[platz]
+  if not k then
+    Z.kachel(L, x, y, b, h)
+    return
+  end
+  Z.feld(L, x, y, b, h, k)
+  local n = k.n
   if n == 7 then                                         -- Knopf «AUF 0»: fragt immer nach
     local kb, kh = max(54 * s, 46), max(20 * s, 16)
     Z.knopf(w, L, "auf0", x + 10 * s, y + h - 10 * s - kh, kb, kh, w.T.auf0, C.akzent, false, 10, C.weiss)
@@ -201,11 +226,11 @@ local function kompakt(w, L, Z)
   local frei = H - y1 - 2 * g
   local h1 = floor(frei * 0.54)
   local b1 = (W - 5 * g) / 4
-  for i = 1, 4 do tacho(w, L, Z, g + (i - 1) * (b1 + g), y1, b1, h1, c["t" .. i] or 0) end
+  for i = 1, 4 do tacho(w, L, Z, g + (i - 1) * (b1 + g), y1, b1, h1, "t" .. i) end
   local y2 = y1 + h1 + g
   local hf = (H - y2 - 2 * g) / 2
   local bf = (W - 5 * g) / 4
-  local liste = { c.fGross or 15, c.f1 or 0, c.f2 or 0, c.f3 or 0, c.f4 or 0, c.f5 or 0, c.f6 or 0 }
+  local liste = { "fG", "f1", "f2", "f3", "f4", "f5", "f6" }
   for i = 1, 8 do
     local x, y = g + ((i - 1) % 4) * (bf + g), y2 + ((i - 1) // 4) * (hf + g)
     if i == 8 then fluege(w, L, Z, x, y, bf, hf, true) else feld(w, L, Z, x, y, bf, hf, liste[i]) end
@@ -218,18 +243,18 @@ function S.zeichne(w, L, Z)
   local y1 = L.y0
   local h1 = floor(198 * s)
   local b1 = (W - 5 * g) / 4
-  for i = 1, 4 do tacho(w, L, Z, g + (i - 1) * (b1 + g), y1, b1, h1, c["t" .. i] or 0) end
+  for i = 1, 4 do tacho(w, L, Z, g + (i - 1) * (b1 + g), y1, b1, h1, "t" .. i) end
   local y2 = y1 + h1 + g
   local h2 = H - y2 - g
   local bb = floor(232 * s)
   local fh = max(floor(40 * s), L.tipp)
-  feld(w, L, Z, g, y2, bb, h2 - fh - g, c.fGross or 15, true)
+  feld(w, L, Z, g, y2, bb, h2 - fh - g, "fG")
   fluege(w, L, Z, g, H - g - fh, bb, fh, false)
   local x0 = 2 * g + bb
   local bf, hf = (W - x0 - 3 * g) / 3, (h2 - g) / 2
   for i = 1, 6 do
     local col, row = (i - 1) % 3, (i - 1) // 3
-    feld(w, L, Z, x0 + col * (bf + g), y2 + row * (hf + g), bf, hf, c["f" .. i] or 0)
+    feld(w, L, Z, x0 + col * (bf + g), y2 + row * (hf + g), bf, hf, "f" .. i)
   end
 end
 

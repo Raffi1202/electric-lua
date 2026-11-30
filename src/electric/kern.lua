@@ -4,6 +4,7 @@
 -- Absturzsicher: jeder Wert wird geprüft (nil, Text, NaN, unendlich, riesig), jede Ethos-Abfrage läuft in pcall.
 local K = {}
 local Z = nil          -- zeichnen.lua
+local KOPF = nil       -- kopf.lua (gemeinsame Kopfleiste aller Luas, 0.14.0)
 local SEITE = {}       -- geladene Seite (immer nur die sichtbare)
 local SEITEN = 2       -- Seite 1 Anzeige, Seite 2 Flugliste
 
@@ -404,6 +405,14 @@ local function lesen(w, now, dt)
     if v.rssi900 and (v.rssi == nil or v.rssi900 > v.rssi) then v.rssi = v.rssi900 end
   end
   v.vfrAlarm = v.rxvfr or ((v.vfr24 or v.vfr900) and max(v.vfr24 or -1, v.vfr900 or -1)) or nil
+  -- 0.14.0 Kopfleiste (Datenvertrag in kopf.lua): VFR = der Wert, auf den auch der Alarm schaut; Empfängerakku = BEC
+  v.vfr = v.vfrAlarm
+  v.rx = v.bec
+  v.motor = w.schalterModus and (v.motorAus == false and "laeuft" or "aus") or nil
+  w.phaseAnz = v.phaseName
+  local ak = w.akt
+  w.kopfZeit = ak and ak[2] or 0
+  w.kopfNr = ak and ak[1] or nil
   if v.rssi then                                   -- Wechsel zwischen dBm und dB: Tiefstwert neu beginnen
     if w.dbmAlt ~= nil and w.dbmAlt ~= (v.dbm == true) then v.rssiTief = nil end
     w.dbmAlt = v.dbm == true
@@ -1161,7 +1170,9 @@ local function studioListeSchritt(w)
       local n = l[i]
       if not schon[n] and n:find("%.electric%.lua$") then
         schon[n] = true
-        r[#r + 1] = { ort .. n, n, kurzOrt }
+        -- 0.14.0: Anzeigetext fürs Menü schon hier (configure < 10'000 mit voller Liste und Kopfleiste)
+        local tx = n:match("^Standard%.") and ((w.T and w.T.mLayoutStd) or "Standard") or n
+        r[#r + 1] = { ort .. n, n, kurzOrt, tx .. " (" .. kurzOrt .. ")" }
       end
     end
   end)
@@ -1343,6 +1354,17 @@ function K.wecke(w)
   if now - w.tB >= DT_BILD then
     w.tB = now
     if Z == nil then Z = lade("zeichnen.lua") end
+    if KOPF == nil then
+      KOPF = lade("kopf.lua")
+      -- Electric-eigene Pillen: Schalter 1 und 2 (Codes 10, 11), wie bis 0.13.0 nur sichtbar, solange aktiv
+      for i = 1, 2 do
+        KOPF.eigen[9 + i] = function(w, T, C, L)
+          local n = w.cfg["sw" .. i .. "Name"]
+          if L.klein or not w.v["sw" .. i] or type(n) ~= "string" or n == "" then return nil end
+          return n, C.blau, true
+        end
+      end
+    end
     if now - (w.tDesign or -10) >= 1 then            -- 0.11.0: Design (1 Wie Funke, 2 Hell, 3 Dunkel), höchstens 1× pro s
       w.tDesign = now
       local d, hell = w.cfg and w.cfg.design or 1, false
@@ -1365,6 +1387,8 @@ function K.wecke(w)
       collectgarbage()
       SEITE[w.seite] = lade("seite" .. w.seite .. ".lua")
     end
+    local SA = SEITE[w.seite]                       -- 0.14.0: Kachelinhalt hier vorbereiten, nicht im paint
+    if SA and SA.vorbereiten and w.L then SA.vorbereiten(w, Z, w.L) end
     w.blink = floor(now * 2) % 2 == 0
     w.seiten = SEITEN
     lcd.invalidate()
@@ -1441,7 +1465,12 @@ function K.zeichne(w)
   end
   -- Standardanzeige trotz Datei: Grund in der Kopfzeile (R4, A1: nie über den Plätzen)
   w.kopfGrund = (w.seite == 1 and not A and not warte and w.sGrund) or nil
-  Z.kopf(w, L)
+  if L.kompakt or KOPF == nil then Z.kopf(w, L)
+  else
+    KOPF.zeichne(w, L, Z)                          -- 0.14.0: Kopfleiste wählbar (kopf.lua)
+    KOPF.meldung(w, L, Z)
+    Z.meldungRest(w, L)
+  end
   Z.hinweis(w, L)
   Z.studioHinweis(w, L)
   if w.dialog then

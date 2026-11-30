@@ -100,10 +100,18 @@ local function lauf(datei, fenster)
   local K = assert(loadfile("kern.lua"))()
   local w = K.neu()
   K.lies(w)
+  -- 0.14.0: Kopfleiste wählbar; KOPF=zeichen oder KOPF=texte misst die teuersten Einstellungen (Pillen erzwungen)
+  local kv = ({ zeichen = { 1, 2, 3, 6, 5, 4 }, texte = { 2, 10, 11, 9, 7, 8 } })[os.getenv("KOPF") or ""]
   local maxW, maxP, absturz = 0, 0, false
   for k = 1, 220 do
     T = T + 0.2
     local nw, okW = messe(K.wecke, w)
+    if kv then                                     -- nach jedem wakeup (das Lesen der Datei setzt cfg neu)
+      local c = w.cfg
+      c.kp1, c.kp2, c.kp3, c.kf1, c.kf2, c.kf3 = kv[1], kv[2], kv[3], kv[4], kv[5], kv[6]
+      c.sw1Name, c.sw2Name = "Schlepp", "Bremse"
+      w.v.sw1, w.v.sw2, w.phaseAnz = true, true, "Thermik lang"
+    end
     local np, okP = messe(K.zeichne, w)
     if not (okW and okP) then absturz = true end
     if nw > maxW then maxW = nw end

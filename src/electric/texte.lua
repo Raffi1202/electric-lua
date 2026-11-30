@@ -7,6 +7,9 @@ local TEXT = {
   ok = { "OK", "OK" }, warnung = { "WARNUNG", "WARNING" }, alarm = { "ALARM", "ALARM" }, keine = { "KEINE DATEN", "NO DATA" },
   empfang = { "Empfang", "Link" }, seite1 = { "Werte", "Values" }, seite2 = { "Flüge", "Flights" },
   motorAus = { "MOTOR AUS", "MOTOR OFF" },
+  -- 0.14.0 Kopfleiste (kopf.lua, Pille Motor): läuft = SCHARF, aus = MOTOR AUS; K = schmales Fenster
+  motorLaeuft = { "SCHARF", "ARMED" }, motorLaeuftK = { "SCHARF", "ARMED" }, motorAusK = { "MOTOR AUS", "MOTOR OFF" },
+  motorEin = { "MOTOR EIN", "MOTOR ON" }, motorEinK = { "MOTOR EIN", "MOTOR ON" },
   -- Titel der Tachos und Felder (lang, kurz für 480 x 320)
   t1 = { "AKKU", "BATTERY" }, t2 = { "STROM", "CURRENT" }, t3 = { "DREHZAHL", "RPM" },
   t4 = { "REGLERTEMP.", "ESC TEMP" }, t5 = { "ZELLE Ø", "CELL Ø" }, t5z = { "ZELLE MIN", "CELL MIN" },

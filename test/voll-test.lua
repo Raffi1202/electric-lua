@@ -191,6 +191,38 @@ for _, f in ipairs({ { 800, 480 }, { 784, 316 }, { 472, 210 } }) do
     if np > maxB2 then maxB2 = np end
   end
 end
+-- 0.14.0 Kopfleiste (kopf.lua): paint jeder Seite MIT Kopfleiste im Vollbild, beide Designs, Werk und die teuersten
+-- Einstellungen (Zeichen, Texte, alle Pillen; Schalter-Pillen und Flugphase erzwungen). Ab 10'000 ist es ein Fehler.
+local KOPFE = {
+  { "Werk", 1, 3, 0, 1, 5, 0 },
+  { "Zeichen", 1, 2, 3, 6, 5, 4 },
+  { "Texte", 2, 10, 11, 9, 7, 8 },
+  { "gemischt", 1, 2, 3, 10, 9, 7 },
+}
+local maxK, wo = 0, ""
+for _, f in ipairs({ { 800, 480 }, { 480, 272 } }) do
+  W, H = f[1], f[2]
+  for _, d in ipairs({ 2, 3 }) do
+    c.design = d
+    for _, k in ipairs(KOPFE) do
+      c.kp1, c.kp2, c.kp3, c.kf1, c.kf2, c.kf3 = k[2], k[3], k[4], k[5], k[6], k[7]
+      c.sw1Name, c.sw2Name = "Schlepp", "Bremse"
+      for seite = 1, 2 do
+        w.seite = seite
+        for _ = 1, 12 do
+          T = T + 0.2
+          messe(reg.wakeup, w)
+          w.v.sw1, w.v.sw2, w.phaseAnz = true, true, "Thermik lang"
+          local np = messe(reg.paint, w)
+          if np > maxK then maxK, wo = np, string.format("%dx%d %s Kopf %s Seite %d", W, H, d == 2 and "hell" or "dunkel", k[1], seite) end
+        end
+      end
+    end
+  end
+end
+w.seite = 1
+messung(string.format("paint mit Kopfleiste (4 Einstellungen, hell/dunkel, Seite 1/2, 800x480/480x272): höchstens %d (%s)", maxK, wo))
+pruefe(maxK < 10000, "paint mit Kopfleiste < 10000 (" .. maxK .. ")")
 local a = {}
 for k in pairs(w.meld) do if w.meld[k].an then a[#a + 1] = k end end
 table.sort(a)

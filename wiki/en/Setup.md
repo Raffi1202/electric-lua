@@ -84,6 +84,7 @@ Open the menu: Model › Screens › select the screen › tap the widget. Every
 | Display | Sprache / Language | as the radio | German or English for display, menu and announcements. The menu changes the next time it is opened. |
 | Display | Theme | Like radio | «Like radio» follows the radio theme (System › General, light or dark), a change shows after about 1 s. «Light» or «Dark» applies regardless of the radio. |
 | Display | Show flight mode | on | On: name of the active flight mode in the top bar (compact view: right of the flight time). |
+| Display | Header pill 1–3, field 1–3 | State · Motor \| VFR · Radio battery | Choose the top bar in full screen: up to 3 pills on the left (state, flight mode, motor, switch 1/2), up to 3 fields on the right (VFR, RSSI, LQ, receiver battery, radio battery, signal bars, flight time, clock, model name, flight number); the page counter is always on the far right. |
 
 ---
 [← Home](../Home.md) | [Previous](Installation.md) | [Next →](Display.md)

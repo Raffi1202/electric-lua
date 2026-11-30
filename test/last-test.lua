@@ -89,7 +89,9 @@ for i = 1, 12 do LISTE[i] = { "SD:/scripts/studio/Modell" .. i .. ".electric.lua
 r.studioListe = function() return LISTE end
 r.studioZustand, r.studioFehler, r.lay = "geladen", 3, "SD:/scripts/studio/weg.electric.lua"
 r.suchHinweis = {}
-for _, f in ipairs(F.gruppen[1][2]) do r.suchHinweis[f[1]] = { 3, "Sensor", 0x10, 0x0210 } end
+for _, f in ipairs(F.gruppen[1][2]) do   -- 0.14.0: Menütext (5.) wie von suche.lua
+  r.suchHinweis[f[1]] = { 3, "Sensor", 0x10, 0x0210, "3 Sensoren passen, gewählt: Sensor P10/0210" }
+end
 zaehle("configure mit Laden (schlimmster Fall)", GRENZE, function()
   local F2 = assert(loadfile("felder.lua"))()
   F2.datei = F.datei
@@ -98,7 +100,10 @@ end)
 -- 0.13.0: dasselbe mit voller Studio-Liste (30.11.2026): 40 Einträge, wie sie kern.lua (studioListeSchritt) im wakeup
 -- sammelt; configure durchsucht die Ordner nicht mehr selbst
 local VOLL = {}
-for i = 1, 40 do VOLL[i] = { "SD:/scripts/studio/Modell mit langem Namen " .. i .. ".electric.lua", "Modell mit langem Namen " .. i .. ".electric.lua", "SD" } end
+for i = 1, 40 do   -- 0.14.0: Anzeigetext (4.) wie von studioListeSchritt im wakeup
+  local n = "Modell mit langem Namen " .. i .. ".electric.lua"
+  VOLL[i] = { "SD:/scripts/studio/" .. n, n, "SD", n .. " (SD)" }
+end
 r.studioListe = function() return VOLL end
 zaehle("configure mit Laden + Studio-Liste (40)", GRENZE, function()
   local F2 = assert(loadfile("felder.lua"))()

@@ -51,8 +51,11 @@ return function(w, F, fertig, suche, aktion)
     local werte, pfade = { { auto, 1 } }, { "" }
     local akt = 1
     for i, e in ipairs(l) do
-      local text = e[2] .. " (" .. e[3] .. ")"
-      if e[2]:match("^Standard%.") then text = (T.mLayoutStd or "Standard") .. " (" .. e[3] .. ")" end   -- 0.9.0
+      local text = e[4]                                  -- 0.14.0: Text vom wakeup (kern.lua studioListeSchritt)
+      if not text then
+        text = e[2] .. " (" .. e[3] .. ")"
+        if e[2]:match("^Standard%.") then text = (T.mLayoutStd or "Standard") .. " (" .. e[3] .. ")" end   -- 0.9.0
+      end
       werte[#werte + 1] = { text, i + 1 }
       pfade[i + 1] = e[1]
       if e[1] == w.lay then akt = i + 1 end
@@ -117,7 +120,9 @@ return function(w, F, fertig, suche, aktion)
     local f = zuordnung[fi]
     form.addStaticText(form.addLine(tx(f[3]), pz), nil, info(c[f[1]]))
     local h = hinweise and hinweise[f[1]]
-    if h and passt then
+    if h and h[5] then                             -- 0.14.0: Text von der Suche (suche.lua)
+      form.addStaticText(form.addLine("", pz), nil, h[5])
+    elseif h and passt then
       local gew = tostr(h[2]) .. " P" .. hx(h[3], "%02X") .. "/" .. tostr(h[4])
       form.addStaticText(form.addLine("", pz), nil, fmt(passt, tostr(h[1]), gew))
     end

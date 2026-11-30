@@ -243,7 +243,14 @@ return function(w)
           end
           if beste then
             if setze(J, c, feld, beste) and anz > 1 then
-              w.suchHinweis[feld] = { anz, beste.roh, beste.phys, hex(beste.id) }
+              local h = { anz, beste.roh, beste.phys, hex(beste.id) }
+              -- 0.14.0: Menütext schon hier (configure < 10'000 mit Kopfleiste); gleich wie menue.lua
+              local ph, passt = h[3], w.T and w.T.mPasst
+              if passt then
+                local px = (type(ph) == "number" and ph == ph and ph >= 0 and ph <= 65535) and string.format("%02X", math.floor(ph)) or "?"
+                h[5] = string.format(passt, tostring(h[1]), tostring(h[2]) .. " P" .. px .. "/" .. tostring(h[4]))
+              end
+              w.suchHinweis[feld] = h
             end
             break
           end

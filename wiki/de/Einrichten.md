@@ -83,6 +83,7 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 | Anzeige | Sprache / Language | wie der Sender | Deutsch oder Englisch für Anzeige, Menü und Ansagen. Das Menü wechselt beim nächsten Öffnen. |
 | Anzeige | Design | Wie Funke | «Wie Funke» folgt dem Design des Senders (System › Allgemein › Design: Hell / Dunkel), der Wechsel wirkt nach etwa 1 s. «Hell» oder «Dunkel» gilt fest, egal wie der Sender steht. |
 | Anzeige | Flugphase anzeigen | ein | Ein: Name der aktiven Flugphase im Kopf (Kompaktansicht: rechts neben der Flugzeit). |
+| Anzeige | Kopfleiste Pille 1–3, Feld 1–3 | Zustand · Motor \| VFR · Senderakku | Kopfleiste im Vollbild wählen: links bis 3 Pillen (Zustand, Flugphase, Motor, Schalter 1/2), rechts bis 3 Felder (VFR, RSSI, LQ, Empfängerakku, Senderakku, Empfangsbalken, Flugzeit, Uhrzeit, Modellname, Flugnummer); der Seitenzähler steht immer ganz rechts. |
 
 ---
 [← Start](../Home.md) | [Zurück](Installation.md) | [Weiter →](Anzeige.md)

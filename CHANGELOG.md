@@ -15,6 +15,9 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
   widget menu 12,614 → 8,955, paint with the fullest Lua-Studio file 11,259 → 9,385). Studio fields are prepared
   in the background; right after loading they show empty tiles for a moment.
 - New load test `test/last-test.lua` (exit code 1 at 10,000 or more).
+- The «Studio layout» list in the widget menu is collected in the background (one folder per cycle) instead of when
+  the menu opens: menu with 40 Studio files 13,401 → 9,627 instructions. Right after a model change the list can be
+  empty once; it is complete the next time the menu opens.
 
 ## 0.12.2 (30 Nov 2026, not released)
 

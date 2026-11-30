@@ -1139,6 +1139,34 @@ end
 -- 0.11.1: Farben der Studio-Plätze und des Schmucks für das aktuelle Design im Voraus umrechnen, nie im paint
 -- (Befehlsgrenze): je Aufruf höchstens 2 Plätze bzw. 8 Schmuck-Elemente. Läuft, solange w.farbNeu gesetzt ist.
 local FARB_FELDER = { "farbe", "farbeWarn", "farbeAlarm" }
+-- 0.13.0: Liste der Studio-Dateien für das Menü («Studio-Layout») im wakeup sammeln, ein Ort je Aufruf (Befehlsgrenze
+-- configure: ein Durchsuchen aller Orte kostete dort bis 4 700 Befehle). Gleiche Regel wie studio.lua M.liste:
+-- Orte M.ORTE, Endung .electric.lua (.funke.lua passt nicht), jeder Name einmal, höchstens 40 Einträge.
+local S_ORTE = { "SCRIPTS:/studio/", "SD:/scripts/studio/", "RADIO:/scripts/studio/" }
+local function studioListeSchritt(w)
+  local j = w.sListeJ
+  if j == nil then j = { i = 0, r = {}, schon = {} } w.sListeJ = j end
+  j.i = j.i + 1
+  local ort = S_ORTE[j.i]
+  if ort == nil then
+    w.sListe, w.sListeJ, w.sListeNeu = j.r, nil, nil
+    return
+  end
+  local ok, l = pcall(system.listFiles, ort)
+  if not (ok and type(l) == "table") then return end
+  local r, schon, kurzOrt = j.r, j.schon, ort:match("^(%u+):") or ort
+  pcall(function()
+    for i = 1, #l do
+      if #r >= 40 then return end
+      local n = l[i]
+      if not schon[n] and n:find("%.electric%.lua$") then
+        schon[n] = true
+        r[#r + 1] = { ort .. n, n, kurzOrt }
+      end
+    end
+  end)
+end
+
 local function studioFarben(w)
   local st = w.studio
   if not (st and st.ansichten and Z and Z.studioFarbe) then w.farbNeu = nil return end
@@ -1327,6 +1355,7 @@ function K.wecke(w)
     end
     if w.farbNeu then studioFarben(w) end
     -- 0.13.0: feste Werte der Studio-Plätze in Häppchen vorbereiten (ansicht.lua A.vorbereiten), nicht im paint
+    if w.sListeNeu then studioListeSchritt(w) end   -- 0.13.0: Liste «Studio-Layout» vorbereiten
     if w.kcNeu and ANSICHT and STUDIO and w.L and w.studio then
       local A = w.studio.ansichten[w.L.W .. "x" .. w.L.H]
       if A == nil or ANSICHT.vorbereiten(w, w.L, STUDIO, A, 4) then w.kcNeu = nil end
@@ -1584,9 +1613,12 @@ end
 
 function K.menue(w)
   local F = lade("felder.lua")
-  w.studioListe = function()                         -- Liste «Studio-Layout»: nur beim Öffnen des Menüs (R2.4)
-    if STUDIO == nil then STUDIO = lade("studio.lua") end
-    return STUDIO.liste()
+  -- Liste «Studio-Layout»: 0.13.0 fertig aus dem wakeup (studioListeSchritt), danach im Hintergrund neu sammeln.
+  -- Ist sie noch nicht da (Menü gleich nach dem Laden): leer, das Menü zeigt dann nur die Wahl ohne Datei.
+  w.studioListe = function()
+    local r = w.sListe or {}
+    w.sListeNeu, w.sListeJ = true, nil
+    return r
   end
   lade("menue.lua")(w, F, function()
     grenzen(w)
@@ -1603,6 +1635,7 @@ end
 
 function K.lies(w)
   local F = lade("felder.lua")
+  w.sListeNeu, w.sListeJ = true, nil               -- 0.13.0: Studio-Liste im wakeup neu sammeln
   w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil   -- laufendes Schreiben gehört zum alten Stand
   w.gelesen = F.lies(w)
   if w.datenAlt then w.dateiOffen = true end      -- aus scripts/elektro übernommen: gleich in den neuen Ordner schreiben

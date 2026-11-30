@@ -48,7 +48,7 @@
 <body>
 
 <h1>Electric</h1>
-<div class="unter">Display for electric planes · Manual · Version 0.12.0 · 30 Nov 2026</div>
+<div class="unter">Display for electric planes · Manual · Version 0.12.1 · 30 Nov 2026</div>
 
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Electric on the radio"></div>
 
@@ -69,7 +69,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>An electric model with telemetry, sensors already discovered (Model › Telemetry › Discover sensors). At least the pack
       voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.</li>
   <li>A computer with FrSky Suite and a USB cable.</li>
-  <li>The file <code>Electric-0.12.0.zip</code>. It is inside <code>Electric-0.12.0-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
+  <li>The file <code>Electric-0.12.1.zip</code>. It is inside <code>Electric-0.12.1-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
 </ul>
 
 <h2>2. Install</h2>
@@ -78,7 +78,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>The radio shows a choice. Select <b>Ethos Suite</b>.</li>
   <li>Open <b>FrSky Suite</b> on the computer. The radio appears at the top.</li>
   <li>Click <b>Lua library</b>, then <b>Install from local ZIP</b>.</li>
-  <li>Select <code>Electric-0.12.0.zip</code>. The Suite copies everything to the right place.</li>
+  <li>Select <code>Electric-0.12.1.zip</code>. The Suite copies everything to the right place.</li>
   <li>Unplug the cable and restart the radio.</li>
 </ol>
 <p class="klein">Without the Suite: connect the radio as «USB storage» and copy the folder <code>electric</code> from the ZIP into
@@ -149,11 +149,11 @@ field shows «Cell count?» in orange and the battery gauge «Set cell count».<
   <tr><td><span class="n">2</span></td><td>Flight time</td><td>Duration of the current flight in minutes:seconds. It runs only while the motor is on.</td></tr>
   <tr><td><span class="n">3</span></td><td>ARMED / MOTOR OFF</td><td>Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out.</td></tr>
   <tr><td><span class="n">4</span></td><td>Bars, battery icon</td><td>Signal strength (RSSI) in four steps and the radio's own battery.</td></tr>
-  <tr><td><span class="n">5</span></td><td>Four gauges</td><td>By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, MOTOR in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit.</td></tr>
+  <tr><td><span class="n">5</span></td><td>Four gauges</td><td>By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, RPM in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit.</td></tr>
   <tr><td><span class="n">6</span></td><td>THROTTLE</td><td>Throttle in % from the throttle channel, below it the current at that moment («at 46 A») and a bar. If it shows «Select throttle» in orange, choose the <b>Throttle channel</b> in the menu under Flight. In the menu (Fields › Large field) you can also choose another content.</td></tr>
   <tr><td><span class="n">7</span></td><td>«8 flights»</td><td>Number of flights of this model, the current one included once it counts (chapter 7). Tap to open the flight list.</td></tr>
   <tr><td><span class="n">8</span></td><td>CELL Ø or CELL MIN</td><td>Voltage per cell under load (box in chapter 4). «MIN» is the lowest value with this pack.</td></tr>
-  <tr><td><span class="n">9</span></td><td>USED, button RESET</td><td>mAh used since plugging in or since «RESET». You only need the button if your ESC does not start at 0 after a pack change.</td></tr>
+  <tr><td><span class="n">9</span></td><td>USED, button TO 0</td><td>mAh used since plugging in or since «TO 0». You only need the button if your ESC does not start at 0 after a pack change.</td></tr>
   <tr><td><span class="n">10</span></td><td>POWER</td><td>Pack voltage × current in watts, below it the energy used with this pack in Wh.</td></tr>
   <tr><td><span class="n">11</span></td><td>ALTITUDE</td><td>Altitude in metres, below it climb ↑ or sink ↓ in m/s and in grey the highest altitude with this pack.</td></tr>
   <tr><td><span class="n">12</span></td><td>SPEED</td><td>Speed in km/h, below it the highest value.</td></tr>
@@ -231,14 +231,14 @@ throttle above 10 %, and the pause with the question comes after 20 seconds belo
 <p class="klein">The list keeps the last 20 flights. It survives switching off. A paused flight is closed at the next switch-on and goes into the list (if «Battery change ends flight» is on).</p>
 
 <h3>Used capacity to 0</h3>
-<p>Tap <b>RESET</b> in the USED field and confirm with <b>YES, RESET</b>. <b>CANCEL</b> leaves everything as it is.</p>
+<p>Tap <b>TO 0</b> in the USED field and confirm with <b>YES, TO 0</b>. <b>CANCEL</b> leaves everything as it is.</p>
 
 <h3>Announcement on a switch</h3>
 <p>Switch <b>SG↓</b> on («Announce at») and the radio announces battery level and flight time. Choose what is announced in the
 group Announcements. In addition Electric announces the battery level every 10 % while discharging («Announce battery % every»).</p>
 
 <h3>Radios without touch (X14, X10, X12)</h3>
-<p>At the top of the menu there are <b>Reset capacity</b>, <b>Delete flight</b> (first choose the number at «Flight no. to
+<p>At the top of the menu there are <b>Capacity to 0</b>, <b>Delete flight</b> (first choose the number at «Flight no. to
 delete») and <b>Delete whole list</b>, each with a question. The rotary encoder takes you to the flight list and selects
 flights; turning back before the first flight returns to the display.</p>
 
@@ -357,7 +357,7 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td><td>simulated</td></tr>
   <tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td><td>simulated</td></tr>
 </table>
-<p class="klein">Electric version 0.12.0 · 30 Nov 2026</p>
+<p class="klein">Electric version 0.12.1 · 30 Nov 2026</p>
 
 </body>
 </html>

@@ -1,6 +1,6 @@
 {
  "lua": "electric",
- "luaVersion": "0.12.0",
+ "luaVersion": "0.12.1",
  "formate": [
   1,
   2

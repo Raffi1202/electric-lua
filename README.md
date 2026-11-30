@@ -36,12 +36,12 @@ Display, menu and voice are in German and English.
 - **New in 0.5.0:** «alarm also with motor off» per value (menu and Lua-Studio, on by default), memory is freed on model
   change (about 5 KB stay instead of over 100 KB), the Studio file loads faster and shows «Loading Studio file ...».
 
-**Status:** public pre-release (public beta). 0.5.0 is tested in the Ethos simulator; the transmitter test on the X18RS
-follows. Use at your own risk. License: GPL-3.0, see below.
+**Status:** public pre-release (public beta). 0.12.1 is tested in the Ethos simulator and with Mac tests; the transmitter test on the
+X18RS follows. Use at your own risk. License: GPL-3.0, see below.
 
 ## Quick start
 
-1. Download `Electric-0.12.0.zip` from the latest **release**.
+1. Download `Electric-0.12.1.zip` from the latest **release**.
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or with bars) › tap the field › widget **Electric**.
@@ -70,7 +70,7 @@ Without the Suite it also works via USB storage or SD card (manual chapter 2). S
 
 Tested on a real X18RS up to 0.4.0: display, sensor search with 48 sensors, compact view, flight list, motor switch SF,
 an alarm with the switch armed and off, flight detection, the Lua-Studio settings file (also format 2 with symbols, 10
-model changes). Not yet tested on a radio: everything new in 0.5.0, real flights, every single menu item, all radios except the X18RS.
+model changes). Not yet tested on a radio: everything new since 0.5.0 (simulator and Mac tests only), real flights, every single menu item, all radios except the X18RS.
 Known problem: after «delete all sensors» in Ethos the fields show 0 until the model is reloaded. Tested with Ethos 26.2 only.
 Details (German): [README.de.md](README.de.md).
 

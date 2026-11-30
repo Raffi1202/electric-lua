@@ -45,7 +45,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
 
 ## Schnellstart in 5 Schritten
 
-1. `Electric-0.12.0.zip` aus dem neusten **Release** herunterladen (rechts auf der Repo-Seite unter «Releases»).
+1. `Electric-0.12.1.zip` aus dem neusten **Release** herunterladen (rechts auf der Repo-Seite unter «Releases»).
 2. Sender per USB anschliessen, am Sender **Ethos Suite** wählen, am Computer die **FrSky Suite** öffnen.
 3. Suite › **Lua-Bibliothek** › **Von lokaler ZIP installieren** › die ZIP wählen. Danach den Sender neu starten.
 4. Modell › Bildschirme › **+** › Layout **Vollbild** (oder mit Leisten) › ins Feld tippen › Widget **Electric**.
@@ -65,7 +65,7 @@ Einstellungen, Flüge und Zähler erhalten.
 | Versionen | [`CHANGELOG.md`](CHANGELOG.md) |
 | Texte der Sprachansagen | [`docs/Sprachansagen.md`](docs/Sprachansagen.md) |
 
-## Sender und Stand der Erprobung (Version 0.10.1, 23.11.2026)
+## Sender und Stand der Erprobung (Version 0.12.1, 30.11.2026)
 
 | Display | Sender | Stand |
 |---|---|---|
@@ -100,7 +100,7 @@ Einstellungen, Flüge und Zähler erhalten.
 - Die Sprachansagen wurden mit Version 0.1.2 abgehört.
 
 **Noch nicht am echten Sender geprüft:**
-- alles Neue aus Version 0.5.0 (bisher nur Simulator und Mac-Tests).
+- alles Neue seit Version 0.5.0 (bis 0.12.1 nur Simulator und Mac-Tests).
 - jeder Menüpunkt einzeln
 - Zeilen der Flugliste in der Kompaktansicht antippen
 - Studio-Platz mit Sensor, Ton bei Studio-Alarm ohne Ansage (0.3.2)

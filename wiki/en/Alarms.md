@@ -2,7 +2,7 @@
 
 # Alarms
 
-> **Pre-release:** version 0.5.0 is tested in the Ethos simulator; the transmitter test on the X18RS follows. Use at your own risk.
+> **Pre-release:** version 0.12.1 is tested in the Ethos simulator; the transmitter test on the X18RS follows. Use at your own risk.
 
 
 ## 6. Warnings and alarms

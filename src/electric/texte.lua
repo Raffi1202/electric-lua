@@ -5,7 +5,7 @@ local TEXT = {
   scharf = { "SCHARF", "ARMED" },
   motorAus = { "MOTOR AUS", "MOTOR OFF" },
   -- Titel der Tachos und Felder (lang, kurz für 480 x 320)
-  t1 = { "AKKU", "BATTERY" }, t2 = { "STROM", "CURRENT" }, t3 = { "DREHZAHL", "MOTOR" },
+  t1 = { "AKKU", "BATTERY" }, t2 = { "STROM", "CURRENT" }, t3 = { "DREHZAHL", "RPM" },
   t4 = { "REGLERTEMP.", "ESC TEMP" }, t5 = { "ZELLE Ø", "CELL Ø" }, t5z = { "ZELLE MIN", "CELL MIN" },
   t5k = { "ZELLE MIN", "CELL MIN" }, t6 = { "SPANNUNG", "VOLTAGE" }, t7 = { "VERBRAUCHT", "USED" },
   t7k = { "VERBR.", "USED" }, t8 = { "LEISTUNG", "POWER" }, t8k = { "LEIST.", "POWER" }, t9 = { "HÖHE", "ALTITUDE" },
@@ -14,7 +14,7 @@ local TEXT = {
   bei = { "bei %s A", "at %s A" }, gasWaehlen = { "Gaskanal wählen", "Select throttle" },
   ampere = { "AMPERE", "AMPS" }, umin = { "U/min", "rpm" },
   max = { "MAX", "MAX" }, tief = { "MIN", "MIN" }, ruhe = { "RUHE", "REST" },
-  auf0 = { "AUF 0", "RESET" },
+  auf0 = { "AUF 0", "TO 0" },
   zellenEinst = { "Zellenzahl einstellen", "Set cell count" },
   zellenKurz = { "Zellenzahl?", "Cell count?" },
   fluege = { "%s Flüge", "%s flights" }, flug1 = { "1 Flug", "1 flight" },
@@ -38,8 +38,8 @@ local TEXT = {
   -- Rückfragen
   qFlug = { "Flug beendet?", "Flight ended?" }, qFlugZ = { "Dieser Flug: %s", "This flight: %s" },
   jaFlug = { "JA, BEENDET", "YES, ENDED" }, neinFlug = { "NEIN, NUR PAUSE", "NO, JUST PAUSE" },
-  qAuf0 = { "Kapazität auf 0?", "Reset capacity?" }, qAuf0Z = { "Für einen frisch geladenen Akku.", "For a freshly charged battery." },
-  jaAuf0 = { "JA, AUF 0", "YES, RESET" },
+  qAuf0 = { "Kapazität auf 0?", "Capacity to 0?" }, qAuf0Z = { "Für einen frisch geladenen Akku.", "For a freshly charged battery." },
+  jaAuf0 = { "JA, AUF 0", "YES, TO 0" },
   qLoeschen = { "Flug %s löschen?", "Delete flight %s?" }, qLoeschenZ = { "Die Nummern danach rücken nach.", "The following numbers move up." },
   qListe = { "Alle Flüge löschen?", "Delete all flights?" }, qListeZ = { "Der Flugzähler beginnt wieder bei 1.", "The flight counter starts again at 1." },
   jaLoeschen = { "JA, LÖSCHEN", "YES, DELETE" },
@@ -47,7 +47,7 @@ local TEXT = {
   -- Menü (Kopf)
   mSuchen = { "Sensoren suchen (nur leere)", "Find sensors (empty only)" },
   mKnopf = { "Suchen", "Search" },
-  mAuf0 = { "Kapazität auf 0", "Reset capacity" }, mAuf0K = { "Auf 0", "Reset" },
+  mAuf0 = { "Kapazität auf 0", "Capacity to 0" }, mAuf0K = { "Auf 0", "To 0" },
   mNr = { "Flug Nr. zum Löschen", "Flight no. to delete" }, mLoeschen = { "Flug löschen", "Delete flight" },
   mLoeschenK = { "Löschen", "Delete" }, mListe = { "Ganze Liste löschen", "Delete whole list" },
   mHerkunft = { "Akku % kommt von", "Battery % from" },

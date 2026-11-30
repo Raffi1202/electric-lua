@@ -3,6 +3,15 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.12.1 (30 Nov 2026, pre-release)
+
+- Same terms in German and English: gauge «RPM» (was «MOTOR»), button «TO 0» (was «RESET»), also in the menu and
+  the question. Stored settings unchanged.
+- Docs: English README and wiki status (0.12.1 tested in the simulator, radio test up to 0.4.0), test guide and wiki
+  version list updated.
+- Tests: nil-test runs without argument; format2-test says clearly that it needs the Lua-Studio test files.
+- Suite package without the simulator-only file testzustand.lua. Release PDFs named without spaces.
+
 ## 0.12.0 (30 Nov 2026, pre-release)
 
 - Common look of all Lua scripts, colours as Ethos 26.2 (dark: page 16,16,16, tiles 24,32,41; light: page

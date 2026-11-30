@@ -4,6 +4,8 @@
 
 Alle Änderungen stehen in [CHANGELOG.md](../../CHANGELOG.md). Versionen:
 
+- 0.12.1 (30.11.2026): review fixes (English terms RPM / TO 0, docs, tests) / Prüfbefunde (englische Begriffe, Doku, Tests)
+- 0.12.0 (30.11.2026): Ethos 26.2 look, alarm reason in header, MAX/MIN / Ethos-26.2-Erscheinungsbild, Alarmgrund im Kopf, MAX/MIN
 - 0.11.3 (29.11.2026): light theme contrast (labels, text on colours) / Kontrast im hellen Design (Beschriftungen, Schrift auf Farben)
 - 0.11.2 (29.11.2026): Studio places with own background readable in light theme / Plätze mit eigenem Hintergrund im hellen Design lesbar
 - 0.11.1 (29.11.2026): Studio colours readable in light theme / Studio-Farben im hellen Design lesbar

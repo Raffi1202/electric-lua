@@ -16,11 +16,11 @@ This picture shows an alarm (red top bar and frames); in normal operation the to
 | 2 | Flight time | Duration of the current flight in minutes:seconds. It runs only while the motor is on. |
 | 3 | ARMED / MOTOR OFF | Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out. |
 | 4 | Bars, battery icon | Signal strength (RSSI) in four steps and the radio's own battery. |
-| 5 | Four gauges | By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, MOTOR in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit. |
+| 5 | Four gauges | By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, RPM in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit. |
 | 6 | THROTTLE | Throttle in % from the throttle channel, below it the current at that moment («at 46 A») and a bar. If it shows «Select throttle» in orange, choose the Throttle channel in the menu under Flight. In the menu (Fields › Large field) you can also choose another content. |
 | 7 | «8 flights» | Number of flights of this model, the current one included once it counts (chapter 7). Tap to open the flight list. |
 | 8 | CELL Ø or CELL MIN | Voltage per cell under load (box in chapter 4). «MIN» is the lowest value with this pack. |
-| 9 | USED, button RESET | mAh used since plugging in or since «RESET». You only need the button if your ESC does not start at 0 after a pack change. |
+| 9 | USED, button TO 0 | mAh used since plugging in or since «TO 0». You only need the button if your ESC does not start at 0 after a pack change. |
 | 10 | POWER | Pack voltage × current in watts, below it the energy used with this pack in Wh. |
 | 11 | ALTITUDE | Altitude in metres, below it climb ↑ or sink ↓ in m/s and in grey the highest altitude with this pack. |
 | 12 | SPEED | Speed in km/h, below it the highest value. |
@@ -77,7 +77,7 @@ The list keeps the last 20 flights. It survives switching off. A paused flight i
 
 ### Used capacity to 0
 
-Tap **RESET** in the USED field and confirm with **YES, RESET**. **CANCEL** leaves everything as it is.
+Tap **TO 0** in the USED field and confirm with **YES, TO 0**. **CANCEL** leaves everything as it is.
 
 ### Announcement on a switch
 
@@ -85,7 +85,7 @@ Switch **SG↓** on («Announce at») and the radio announces battery level and 
 
 ### Radios without touch (X14, X10, X12)
 
-At the top of the menu there are **Reset capacity**, **Delete flight** (first choose the number at «Flight no. to delete») and **Delete whole list**, each with a question. The rotary encoder takes you to the flight list and selects flights; turning back before the first flight returns to the display.
+At the top of the menu there are **Capacity to 0**, **Delete flight** (first choose the number at «Flight no. to delete») and **Delete whole list**, each with a question. The rotary encoder takes you to the flight list and selects flights; turning back before the first flight returns to the display.
 
 ---
 [← Home](../Home.md) | [Previous](Setup.md) | [Next →](Alarms.md)

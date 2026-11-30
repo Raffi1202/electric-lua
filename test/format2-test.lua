@@ -6,7 +6,11 @@
 -- Speicherwachstum, «---» bei fehlendem Sensor. Befehle je wakeup und je ganzem paint (auch im ersten paint, während
 -- S.schritt noch läuft) werden nur gemessen und als MESSUNG ausgegeben, nicht als Fehler gezählt (siehe unten).
 local quelle = arg[0]:gsub("test/format2%-test%.lua$", "") .. "src/electric"
-local testOrdner = assert(arg[1], "Ordner der Testdateien fehlt")
+local testOrdner = arg[1]
+if testOrdner == nil then   -- die Testdateien gehören zu Lua-Studio (Format 2, Abschnitt 9) und liegen nicht in diesem Repo
+  print("ÜBERSPRUNGEN: Ordner mit den Lua-Studio-Testdateien (Format 2) als Argument angeben")
+  os.exit(0)
+end
 local tmp = os.tmpname()
 os.remove(tmp)
 assert(os.execute("mkdir -p '" .. tmp .. "/electric/daten' '" .. tmp .. "/SCRIPTS/studio' && cp '" .. quelle .. "'/*.lua '" .. tmp .. "/electric/'"))

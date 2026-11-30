@@ -2,7 +2,7 @@
 
 # Alarme
 
-> **Vorabversion:** Version 0.5.0 ist im Ethos-Simulator getestet, der Sendertest an der X18RS folgt. Nutzung auf eigene Verantwortung.
+> **Vorabversion:** Version 0.12.1 ist im Ethos-Simulator getestet, der Sendertest an der X18RS folgt. Nutzung auf eigene Verantwortung.
 
 
 ## 6. Warnungen und Alarme

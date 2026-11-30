@@ -203,21 +203,26 @@ local function textVorbereiten(g)
   g.t = t
 end
 
+-- 0.12.2: lcd-Funktionen einmal holen, Farbe und Schrift nur bei Wechsel setzen (Befehlsgrenze im paint)
 local function dekoRoh(liste, ox, oy, std)
   local neueTexte = 0
+  local l = lcd
+  local color, linie, rahmen, font, text = l.color, l.drawLine, l.drawRectangle, l.font, l.drawText
+  local fa, sa
   for i = 1, #liste do
     local g = liste[i]
-    local x, y, art = ox + g.x, oy + g.y, g.a
-    lcd.color(g.f or std)
-    if art == "linie" then lcd.drawLine(x, y, x + g.b, y + g.h)
-    elseif art == "rahmen" then lcd.drawRectangle(x, y, g.b, g.h)
+    local x, y, art, f = ox + g.x, oy + g.y, g.a, g.f or std
+    if f ~= fa then color(f) fa = f end
+    if art == "linie" then linie(x, y, x + g.b, y + g.h)
+    elseif art == "rahmen" then rahmen(x, y, g.b, g.h)
     else
       if not g.s then
-        if neueTexte < JE_BILD_TEXT then neueTexte = neueTexte + 1 textVorbereiten(g) else wartet = true end
+        if neueTexte < JE_BILD_TEXT then neueTexte = neueTexte + 1 textVorbereiten(g) sa = nil else wartet = true end
       end
-      if g.s then
-        lcd.font(g.s)
-        lcd.drawText(x, y, g.t)
+      local s = g.s
+      if s then
+        if s ~= sa then font(s) sa = s end
+        text(x, y, g.t)
       end
     end
   end

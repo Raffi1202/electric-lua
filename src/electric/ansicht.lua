@@ -44,7 +44,7 @@ local function kachel(Z, L, q, st, C)             -- 0.11.2: C = Tabelle des Pla
   local r = floor(6 * s)
   Z.rund(q.x, q.y, q.b, q.h, r, rand)
   local d = st == 2 and max(2, floor(3 * s)) or max(1, floor(1.5 * s))
-  Z.rund(q.x + d, q.y + d, q.b - 2 * d, q.h - 2 * d, r - d, rgb(q.hintergrund, C.kachel))
+  Z.innen(q.x, q.y, q.b, q.h, d, rgb(q.hintergrund, C.kachel))   -- 0.12.2: ohne Kreise (Befehlsgrenze)
 end
 
 local function zusatzText(w, q, Z, dez, eh)

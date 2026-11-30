@@ -5,6 +5,7 @@ local floor, max, min = math.floor, math.max, math.min
 
 Z.C = nil       -- Farben
 local SCHRIFT   -- vorhandene Schriften mit gemessener Höhe, klein nach gross
+local SF_F, SF_H = {}, {}   -- 0.12.2: dasselbe flach (Schrift, Höhe je Stufe), spart Befehle im paint
 
 -- 0.12.0: Farben nach Ethos 26.2 (gemessen 30.11.2026, «Ethos 26.2 Themefarben»), gleich in allen Luas.
 -- Zwei Tabellen mit denselben Schlüsseln, nach Rolle (Schlüssel aus 0.11, nur Werte getauscht):
@@ -95,7 +96,7 @@ local function schriften()
       lcd.font(f)
       local _, h = lcd.getTextSize("0")
       local n = #SCHRIFT
-      if n == 0 or h > SCHRIFT[n][2] then SCHRIFT[n + 1] = { f, h } end
+      if n == 0 or h > SCHRIFT[n][2] then SCHRIFT[n + 1] = { f, h } SF_F[n + 1], SF_H[n + 1] = f, h end
     end
   end
 end
@@ -132,28 +133,32 @@ end
 
 -- Text mit senkrechter Mitte ym. ausr: LEFT / RIGHT / CENTERED. maxB: passt der Text nicht, wird die Schrift
 -- kleiner. fett: zweimal mit 1 Pixel Versatz. Rückgabe: Breite, Höhe.
+-- 0.12.2: weniger Befehle (Stufe aus L.fi direkt, flache Schrifttabellen, ausr/x nur einmal)
 function Z.text(L, x, ym, t, gr, farbe, ausr, maxB, fett)
   if t == nil then return 0, 0 end
-  t = tostring(t)
-  local i = stufe(L, gr)
-  lcd.font(SCHRIFT[i][1])
-  local b = lcd.getTextSize(t)
+  if type(t) ~= "string" then t = tostring(t) end
+  local i = L.fi[gr] or stufe(L, gr)
+  local l = lcd
+  l.font(SF_F[i])
+  local b = l.getTextSize(t)
   if maxB then
     while b > maxB and i > 1 do
       i = i - 1
-      lcd.font(SCHRIFT[i][1])
-      b = lcd.getTextSize(t)
+      l.font(SF_F[i])
+      b = l.getTextSize(t)
     end
   end
-  lcd.color(farbe)
-  local y = floor(ym - SCHRIFT[i][2] / 2)
-  lcd.drawText(floor(x), y, t, ausr or LEFT)
-  if fett then lcd.drawText(floor(x) + 1, y, t, ausr or LEFT) end
-  return b, SCHRIFT[i][2]
+  l.color(farbe)
+  local h = SF_H[i]
+  local y, a = floor(ym - h / 2), ausr or LEFT
+  x = floor(x)
+  l.drawText(x, y, t, a)
+  if fett then l.drawText(x + 1, y, t, a) end
+  return b, h
 end
 
 function Z.breite(L, t, gr)
-  lcd.font(SCHRIFT[stufe(L, gr)][1])
+  lcd.font(SF_F[L.fi[gr] or stufe(L, gr)])
   return (lcd.getTextSize(t))
 end
 
@@ -187,8 +192,25 @@ function Z.kachel(L, x, y, b, h, randFarbe)
   local s, C = L.s, Z.C
   local r = 6 * s
   Z.rund(x, y, b, h, r, randFarbe or C.rand)
+  -- 0.12.2: Innenfläche ohne Kreise, nur zwei Rechtecke mit 2 Pixel abgeschrägten Ecken (liegt innerhalb des
+  -- runden Rands; spart vier Kreise je Kachel)
   local d = randFarbe and max(2, floor(3 * s)) or max(1, floor(1.5 * s))
-  Z.rund(x + d, y + d, b - 2 * d, h - 2 * d, r - d, C.kachel)
+  local l = lcd                                    -- wie Z.innen, hier ausgeschrieben (spart den Aufruf)
+  x, y, b, h = floor(x) + d, floor(y) + d, floor(b) - 2 * d, floor(h) - 2 * d
+  if b < 5 or h < 5 then return end
+  l.color(C.kachel)
+  l.drawFilledRectangle(x + 2, y, b - 4, h)
+  l.drawFilledRectangle(x, y + 2, b, h - 4)
+end
+
+-- 0.12.2: Innenfläche einer Kachel mit Rand d: zwei Rechtecke, Ecken 2 Pixel abgeschrägt
+function Z.innen(x, y, b, h, d, farbe)
+  local l = lcd
+  x, y, b, h = floor(x) + d, floor(y) + d, floor(b) - 2 * d, floor(h) - 2 * d
+  if b < 5 or h < 5 then return end
+  l.color(farbe)
+  l.drawFilledRectangle(x + 2, y, b - 4, h)
+  l.drawFilledRectangle(x, y + 2, b, h - 4)
 end
 
 -- Kreisbogen; Winkel in Grad, 0 = oben, im Uhrzeigersinn. Geht auch über 360 hinaus.

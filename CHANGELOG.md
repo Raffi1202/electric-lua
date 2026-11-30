@@ -3,6 +3,13 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.12.2 (30 Nov 2026, not released)
+
+- Less drawing work per frame (instruction count, Mac measurement, worst case): normal view 10,198 → 9,096,
+  sensor search 10,410 → 9,289, fullest Lua-Studio file (p12) 12,242 → 11,258. Tile inner area drawn with two
+  rectangles instead of rounded corners (same look), text drawing and Studio decorations with fewer steps.
+- Pictures, colours and settings unchanged.
+
 ## 0.12.1 (30 Nov 2026, pre-release)
 
 - Same terms in German and English: gauge «RPM» (was «MOTOR»), button «TO 0» (was «RESET»), also in the menu and

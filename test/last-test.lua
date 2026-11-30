@@ -95,7 +95,7 @@ zaehle("configure mit Laden (schlimmster Fall)", GRENZE, function()
   F2.datei = F.datei
   assert(loadfile("menue.lua"))()(r, F2, nichts, nichts, nichts)
 end)
--- 0.13.0: dasselbe mit voller Studio-Liste (Handler 30.11.): 40 Einträge, wie sie kern.lua (studioListeSchritt) im wakeup
+-- 0.13.0: dasselbe mit voller Studio-Liste (30.11.2026): 40 Einträge, wie sie kern.lua (studioListeSchritt) im wakeup
 -- sammelt; configure durchsucht die Ordner nicht mehr selbst
 local VOLL = {}
 for i = 1, 40 do VOLL[i] = { "SD:/scripts/studio/Modell mit langem Namen " .. i .. ".electric.lua", "Modell mit langem Namen " .. i .. ".electric.lua", "SD" } end

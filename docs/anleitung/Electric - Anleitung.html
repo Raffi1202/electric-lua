@@ -48,7 +48,7 @@
 <body>
 
 <h1>Electric</h1>
-<div class="unter">Anzeige für Elektroflieger · Anleitung · Version 0.11.3 · Stand 29.11.2026</div>
+<div class="unter">Anzeige für Elektroflieger · Anleitung · Version 0.12.0 · Stand 30.11.2026</div>
 
 <div class="bild schmal">
   <img src="../bilder-simulator/Electric - Sim 800x480 04 Normal.png" alt="Electric auf dem Sender">
@@ -71,7 +71,7 @@ Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Ak
   <li>Ein Elektromodell mit Telemetrie, die Sensoren schon gesucht (Modell › Telemetrie › Sensoren suchen).
       Nötig ist mindestens die Akkuspannung; Strom, Verbrauch, Drehzahl, Temperatur, Höhe, Speed und Zellensensor sind freiwillig.</li>
   <li>Einen Computer mit der FrSky Suite und ein USB-Kabel.</li>
-  <li>Die Datei <code>Electric-0.11.3.zip</code>. Sie liegt neben dieser Anleitung in <code>Electric-0.11.3-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
+  <li>Die Datei <code>Electric-0.12.0.zip</code>. Sie liegt neben dieser Anleitung in <code>Electric-0.12.0-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
 </ul>
 
 <h2>2. Installieren</h2>
@@ -80,7 +80,7 @@ Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Ak
   <li>Am Sender erscheint eine Auswahl. Wähle <b>Ethos Suite</b>.</li>
   <li>Öffne am Computer die <b>FrSky Suite</b>. Der Sender wird oben angezeigt.</li>
   <li>Klicke auf <b>Lua-Bibliothek</b>, dann auf <b>Von lokaler ZIP installieren</b>.</li>
-  <li>Wähle die Datei <code>Electric-0.11.3.zip</code>. Die Suite kopiert alles an den richtigen Ort.</li>
+  <li>Wähle die Datei <code>Electric-0.12.0.zip</code>. Die Suite kopiert alles an den richtigen Ort.</li>
   <li>Ziehe das Kabel ab und starte den Sender neu.</li>
 </ol>
 <p class="klein">Ohne Suite: Sender als «USB-Speicher» anschliessen und den Ordner <code>electric</code> aus der ZIP in den
@@ -101,7 +101,7 @@ gehört er nach <code>scripts</code> auf der SD-Karte. Einen vorhandenen Ordner 
 
 <h2>4. Sensoren und Akku einstellen</h2>
 <ol>
-  <li>Schalte das Modell ein, damit die Telemetrie läuft. Beim ersten Mal sucht Electric die Sensoren selbst; unten erscheint kurz blau «… Sensoren automatisch zugewiesen».</li>
+  <li>Schalte das Modell ein, damit die Telemetrie läuft. Beim ersten Mal sucht Electric die Sensoren selbst; unten erscheint kurz in der Akzentfarbe «… Sensoren automatisch zugewiesen».</li>
   <li>Öffne das Menü und die Gruppe <b>Sensoren</b>. Kontrolliere jede Zeile. Was leer oder falsch ist, wählst du von Hand. Eine leere Zeile ist erlaubt, das Feld zeigt dann einen Strich.</li>
   <li>Mit <b>Sensoren suchen (nur leere)</b> › <b>Suchen</b> füllt Electric später nur die leeren Zeilen, deine eigene Wahl bleibt. Hast du in Ethos Sensoren gelöscht und neu gesucht, lade zuerst das Modell neu (anderes Modell wählen und zurück), sonst bleiben die Werte auf 0. Danach bindet die Suche jede Zeile an den passenden Sensor (gleiche Kennung und gleicher Name); Zeilen, deren Sensor nicht mehr in der Sensorliste steht, auch von Hand gewählte, werden neu gesucht.</li>
   <li>In der Gruppe <b>Zuordnung prüfen</b> steht je Zeile der gewählte Sensor mit Physical ID und AppID (z. B. «ESC Strom  P04 / 0B50»). Passten mehrere gleiche Sensoren, steht darunter «n Sensoren passen, gewählt: … - bitte prüfen».</li>
@@ -119,13 +119,13 @@ gehört er nach <code>scripts</code> auf der SD-Karte. Einen vorhandenen Ordner 
   <tr><td>RSSI, LQ</td><td>Empfangsstärke «RSSI», bei ELRS und ähnlichen die Verbindungsqualität «LQ».</td></tr>
 </table>
 <div class="kasten blau"><b>Zellen mit und ohne Zellensensor.</b> Hast du einen Zellensensor, zeigt das Feld
-«ZELLE TIEFST» die schwächste Zelle, darunter einen kleinen Balken je Zelle (die schwächste gelb) und «Δ» = Unterschied
+«ZELLE MIN» die schwächste Zelle, darunter einen kleinen Balken je Zelle (die schwächste in der Akzentfarbe) und «Δ» = Unterschied
 zwischen stärkster und schwächster Zelle. Ohne Zellensensor zeigt «ZELLE Ø» die mittlere Zelle = Gesamtspannung ÷ Zellenzahl,
 darunter einen Balken mit der Gesamtspannung. Dafür muss die <b>Zellenzahl</b> eingestellt sein; Electric rät sie nie aus der
 Spannung. Steht sie auf 0 (automatisch) und es gibt keinen Zellensensor, steht im Feld orange «Zellenzahl?» und im Akku-Tacho
 «Zellenzahl einstellen».</div>
 <div class="halb">
-  <div><img src="../bilder-simulator/Electric - Sim 800x480 20 Zellensensor.png" alt="Zellensensor"><div class="t">Mit Zellensensor: ZELLE TIEFST, Balken je Zelle</div></div>
+  <div><img src="../bilder-simulator/Electric - Sim 800x480 20 Zellensensor.png" alt="Zellensensor"><div class="t">Mit Zellensensor: ZELLE MIN, Balken je Zelle</div></div>
   <div><img src="../bilder-simulator/Electric - Sim 800x480 11 nur ein Teil der Sensoren.png" alt="Zellenzahl fehlt"><div class="t">Ohne Zellensensor und ohne Zellenzahl: «Zellenzahl einstellen»</div></div>
 </div>
 
@@ -148,19 +148,19 @@ Spannung. Steht sie auf 0 (automatisch) und es gibt keinen Zellensensor, steht i
 </div>
 <table>
   <tr><th style="width:9mm">Nr.</th><th>Was du siehst</th><th>Was es bedeutet</th></tr>
-  <tr><td><span class="n">1</span></td><td>Modellname, Kopfzeile</td><td>Name des Modells im Sender. Die Kopfzeile wird <span class="orange">orange</span> bei einer Warnung und <span class="rot">rot</span> bei einem Alarm.</td></tr>
+  <tr><td><span class="n">1</span></td><td>Modellname, Kopfzeile</td><td>Name des Modells im Sender. Die Kopfzeile wird <span class="orange">orange</span> bei einer Warnung und <span class="rot">rot</span> bei einem Alarm. Bei einem Alarm steht im roten Kopf statt des Modellnamens der Alarmgrund im Klartext (z. B. «AKKU TIEF», «REGLER HEISS», «EMPFANG»), in der Kompaktansicht rechts neben der Flugzeit.</td></tr>
   <tr><td><span class="n">2</span></td><td>Flugzeit</td><td>Dauer des laufenden Flugs in Minuten:Sekunden. Sie läuft nur, solange der Motor an ist.</td></tr>
   <tr><td><span class="n">3</span></td><td>SCHARF / MOTOR AUS</td><td>Stellung des Motorschalters (nur wenn einer eingestellt ist). Links davon erscheinen deine eigenen Schalter als grüne Pille, solange sie eingeschaltet sind (z. B. «FAHRWERK»). Ist zu wenig Platz, fällt die vordere weg.</td></tr>
   <tr><td><span class="n">4</span></td><td>Balken, Akkusymbol</td><td>Empfangsstärke (RSSI) in vier Stufen und der Akku des Senders.</td></tr>
   <tr><td><span class="n">5</span></td><td>Vier Tachos</td><td>Ab Werk AKKU (Akkustand in %, darunter Zellenzahl und Gesamtspannung), STROM in Ampere, DREHZAHL in U/min und REGLERTEMP. in °C. «MAX» darunter ist der höchste gemessene Wert mit diesem Akku, keine Grenze.</td></tr>
   <tr><td><span class="n">6</span></td><td>GAS</td><td>Gas in % aus dem Gaskanal, darunter der Strom dazu («bei 46 A») und ein Balken. Steht dort orange «Gaskanal wählen», im Menü unter Flug den <b>Gaskanal</b> wählen. Im Menü (Felder › Grosses Feld) wählst du auch einen anderen Inhalt.</td></tr>
   <tr><td><span class="n">7</span></td><td>«8 Flüge»</td><td>Zahl der Flüge dieses Modells, der laufende mitgezählt, sobald er zählt (Kapitel 7). Antippen öffnet die Flugliste.</td></tr>
-  <tr><td><span class="n">8</span></td><td>ZELLE Ø oder ZELLE TIEFST</td><td>Spannung je Zelle unter Last (Kasten in Kapitel 4). «TIEF» ist der tiefste Wert mit diesem Akku.</td></tr>
+  <tr><td><span class="n">8</span></td><td>ZELLE Ø oder ZELLE MIN</td><td>Spannung je Zelle unter Last (Kasten in Kapitel 4). «MIN» ist der tiefste Wert mit diesem Akku.</td></tr>
   <tr><td><span class="n">9</span></td><td>VERBRAUCHT, Knopf AUF 0</td><td>Verbrauchte mAh seit dem Anstecken bzw. seit «AUF 0». Den Knopf brauchst du nur, wenn dein Regler beim Akkuwechsel nicht selbst bei 0 beginnt.</td></tr>
   <tr><td><span class="n">10</span></td><td>LEISTUNG</td><td>Gesamtspannung × Strom in Watt, darunter die verbrauchte Energie in Wh mit diesem Akku.</td></tr>
-  <tr><td><span class="n">11</span></td><td>HÖHE</td><td>Höhe in Metern, darunter Steigen ↑ oder Sinken ↓ in m/s und links gelb die höchste Höhe mit diesem Akku.</td></tr>
+  <tr><td><span class="n">11</span></td><td>HÖHE</td><td>Höhe in Metern, darunter Steigen ↑ oder Sinken ↓ in m/s und links grau die höchste Höhe mit diesem Akku.</td></tr>
   <tr><td><span class="n">12</span></td><td>SPEED</td><td>Geschwindigkeit in km/h, darunter der höchste Wert.</td></tr>
-  <tr><td><span class="n">13</span></td><td>EMPFANG</td><td>RSSI in dB, darunter LQ in % und der tiefste RSSI («TIEF»). Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «-80 dBm».</td></tr>
+  <tr><td><span class="n">13</span></td><td>EMPFANG</td><td>RSSI in dB, darunter LQ in % und der tiefste RSSI («MIN»). Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «-80 dBm».</td></tr>
 </table>
 <p>Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht an oder hat keinen Sensor.
 Was in welchem Tacho und Feld steht, kannst du im Menü ändern (Kapitel 8, Gruppe Felder).</p>
@@ -168,7 +168,7 @@ Was in welchem Tacho und Feld steht, kannst du im Menü ändern (Kapitel 8, Grup
 Sonst rechnet Electric: Steht das Modell 2 Sekunden ohne Strom, liest es aus der Ruhespannung den Startwert (Kennlinie der
 Akkuart) und zählt danach mit den verbrauchten mAh und der Kapazität herunter. Dann steht unter dem Tacho «RUHE». Was gerade
 gilt, steht im Menü in der Zeile «Akku % kommt von».</p>
-<p><b>Neuer Akku:</b> Ist die Telemetrie über 30 Sekunden weg (Akku abgesteckt), beginnen MAX- und TIEF-Werte, Wh und Akku % von vorn.</p>
+<p><b>Neuer Akku:</b> Ist die Telemetrie über 30 Sekunden weg (Akku abgesteckt), beginnen MAX- und MIN-Werte, Wh und Akku % von vorn.</p>
 
 <h3>Kompaktansicht</h3>
 <p>Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 3), merkt Electric das selbst und zeigt eine kompakte Ansicht:
@@ -225,7 +225,7 @@ mit der Frage kommt nach 20 Sekunden darunter.</p>
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 07 Rueckfrage Flug beendet.png" alt="Flug beendet?"></div>
 
 <h3>Flugliste (Seite 2)</h3>
-<p>Wische nach links oder tippe auf «8 Flüge». Rechts stehen die Flüge, der neuste oben, der laufende blau mit «läuft»
+<p>Wische nach links oder tippe auf «8 Flüge». Rechts stehen die Flüge, der neuste oben, der laufende grün mit «läuft»
 oder «Pause». Tippe einen Flug an: Links erscheinen seine Werte. Mit dem Drehrad wählst du Flüge auch ohne Tippen.</p>
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 22 Flugliste.png" alt="Flugliste"></div>
 <ol>
@@ -258,12 +258,6 @@ ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
   <tr><td>Kapazität</td><td>4500 mAh</td><td>Kapazität des Flugakkus. Für Akku % und die Grenze «Verbraucht». 0 = Akku % nur aus der Spannung.</td></tr>
   <tr><td>Akku % kommt von</td><td>Regler, sonst gerechnet</td><td>«immer gerechnet» übergeht den Wert des Reglers.</td></tr>
   <tr><td>Drehzahl teilen durch</td><td>1</td><td>Für Regler, die die elektrische Drehzahl senden: Zahl der Polpaare eintragen.</td></tr>
-  <tr><td>Grenzwerte</td><td>je Wert Warnung und Alarm</td><td>siehe Kapitel 6</td><td>0 = aus.</td></tr>
-  <tr><td>Alarm auch bei Motor aus</td><td>je Wert ein/aus (10 Zeilen)</td><td>ein</td><td>Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 6).</td></tr>
-  <tr><td rowspan="4">Schalter</td><td>Motor aus bei</td><td>SF↑</td><td>Schalterstellung, in der der Motor aus ist.</td></tr>
-  <tr><td>Ansage bei</td><td>SG↓</td><td>Schalterstellung für die Ansage.</td></tr>
-  <tr><td>Schalter 1 und 2</td><td>leer</td><td>Eigene Schalter, die in der Kopfzeile erscheinen, solange sie eingeschaltet sind.</td></tr>
-  <tr><td>Schalter 1 und 2 Name</td><td>SCHALTER 1 / 2</td><td>Eigener Name, höchstens 12 Zeichen, z. B. STABI oder FAHRWERK.</td></tr>
   <tr><td rowspan="8">Flug</td><td>Flug erkennen über</td><td>Motorschalter</td><td>Oder «Strom oder Gas».</td></tr>
   <tr><td>Gaskanal</td><td>leer</td><td>Kanal des Gases: für das Feld GAS und für die Erkennung über Gas.</td></tr>
   <tr><td>Gas umkehren</td><td>aus</td><td>Für Gas Reverse (Vollgas = Knüppel hinten): Gas % = 100 − Gasstellung, für das Feld GAS und die Erkennung über Gas.</td></tr>
@@ -272,6 +266,12 @@ ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
   <tr><td>Pause nach</td><td>20 s</td><td>So lange ohne Strom und Gas, bis die Frage «Flug beendet?» kommt.</td></tr>
   <tr><td>Flug zählt ab</td><td>30 s</td><td>Kürzere Läufe kommen nicht in die Liste.</td></tr>
   <tr><td>Akkuwechsel beendet Flug</td><td>ein</td><td>Ein pausierter Flug endet, wenn die Telemetrie über 30 s weg ist.</td></tr>
+  <tr><td>Grenzwerte</td><td>je Wert Warnung und Alarm</td><td>siehe Kapitel 6</td><td>0 = aus.</td></tr>
+  <tr><td>Alarm auch bei Motor aus</td><td>je Wert ein/aus (10 Zeilen)</td><td>ein</td><td>Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 6).</td></tr>
+  <tr><td rowspan="4">Schalter</td><td>Motor aus bei</td><td>SF↑</td><td>Schalterstellung, in der der Motor aus ist.</td></tr>
+  <tr><td>Ansage bei</td><td>SG↓</td><td>Schalterstellung für die Ansage.</td></tr>
+  <tr><td>Schalter 1 und 2</td><td>leer</td><td>Eigene Schalter, die in der Kopfzeile erscheinen, solange sie eingeschaltet sind.</td></tr>
+  <tr><td>Schalter 1 und 2 Name</td><td>SCHALTER 1 / 2</td><td>Eigener Name, höchstens 12 Zeichen, z. B. STABI oder FAHRWERK.</td></tr>
   <tr><td rowspan="11">Ansagen</td><td>Alarme ansagen</td><td>ein</td><td>Aus: bei Alarm nur Ton und Anzeige.</td></tr>
   <tr><td>Warnung auch ansagen</td><td>aus</td><td>Ein: auch die orange Warnung wird angesagt.</td></tr>
   <tr><td>Alarm wiederholen alle</td><td>10 s</td><td>3 bis 300 s.</td></tr>
@@ -288,10 +288,11 @@ ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
   <tr><td>Tacho Strom / Drehzahl / Temp. bis</td><td>120 A / 12000 / 100 °C</td><td>Endwert des Bogens.</td></tr>
   <tr><td>Anzeige</td><td>Sprache / Language</td><td>wie der Sender</td><td>Deutsch oder Englisch für Anzeige, Menü und Ansagen. Das Menü wechselt beim nächsten Öffnen.</td></tr>
   <tr><td>Anzeige</td><td>Design</td><td>Wie Funke</td><td>«Wie Funke» folgt dem Design des Senders (System › Allgemein › Design: Hell / Dunkel), der Wechsel wirkt nach etwa 1 s. «Hell» oder «Dunkel» gilt fest, egal wie der Sender steht.</td></tr>
+  <tr><td>Anzeige</td><td>Flugphase anzeigen</td><td>ein</td><td>Ein: Name der aktiven Flugphase im Kopf (Kompaktansicht: rechts neben der Flugzeit).</td></tr>
 </table>
 
 <h3>Design hell oder dunkel (ab 0.11.0)</h3>
-<p>Steht der Sender auf <b>Hell</b> (System › Allgemein › Design), zeichnet Electric mit hellem Grund und dunkler Schrift, nach etwa 1 s auch während des Betriebs. Die Bedeutung der Farben bleibt: grün gut, orange Warnung, rot Alarm, blau Hinweis, grau kein Wert. Unter Anzeige › Design lässt sich «Hell» oder «Dunkel» auch fest wählen. Das Widget-Menü selbst zeichnet Ethos und folgt immer dem Sender. Farben aus einer Studio-Datei passt Electric im hellen Design an: fast Weiss oder Grau wird dunkle Schrift, helle Farben werden abgedunkelt (ab 0.11.1). Ein Platz mit eigenem Hintergrund behält seine Schriftfarben; ist der Hintergrund dunkel, bleiben auch Titel und Nebentext hell (ab 0.11.2).</p>
+<p>Steht der Sender auf <b>Hell</b> (System › Allgemein › Design), zeichnet Electric mit hellem Grund und dunkler Schrift, nach etwa 1 s auch während des Betriebs. Ab 0.12.0 sind die Farben wie in Ethos 26.2: dunkel Seite 16,16,16 und Kacheln 24,32,41, hell Seite 238,238,246 und Kacheln 213,214,213. Die Bedeutung der Farben bleibt: grün gut, orange Warnung, rot Alarm, Akzentfarbe (dunkel gelborange, hell orange) für Hinweise und die Tacho-Bögen, grau kein Wert und Nebentext. Unter Anzeige › Design lässt sich «Hell» oder «Dunkel» auch fest wählen. Das Widget-Menü selbst zeichnet Ethos und folgt immer dem Sender. Farben aus einer Studio-Datei passt Electric im hellen Design an: fast Weiss oder Grau wird dunkle Schrift, helle Farben werden abgedunkelt (ab 0.11.1). Ein Platz mit eigenem Hintergrund behält seine Schriftfarben; ist der Hintergrund dunkel, bleiben auch Titel und Nebentext hell (ab 0.11.2).</p>
 <div class="halb"><div><img src="../bilder-simulator/Electric - Sim 800x480 50 Hell.png" alt="Electric hell"><div class="t">Sender auf Hell: gleiche Aufteilung, helle Farben</div></div></div>
 
 <h3>Flugphase, zwei Empfangsbänder, zweiter Akku (ab 0.10.0)</h3>
@@ -368,7 +369,7 @@ beim Laden des Modells.</p>
   <div><img src="../bilder-simulator/Electric - Sim 480x320 06 Alarm.png" alt="480x320"><div class="t">480 × 320 (X18): gekürzte Titel</div></div>
   <div><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Englisch"><div class="t">Englisch: Sprache im Menü oder wie der Sender</div></div>
 </div>
-<p class="klein">Electric Version 0.11.3 · 29.11.2026</p>
+<p class="klein">Electric Version 0.12.0 · 30.11.2026</p>
 
 </body>
 </html>

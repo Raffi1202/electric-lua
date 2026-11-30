@@ -6,36 +6,44 @@ local floor, max, min = math.floor, math.max, math.min
 Z.C = nil       -- Farben
 local SCHRIFT   -- vorhandene Schriften mit gemessener Höhe, klein nach gross
 
--- Farben wie Heli RF: grün = gut, orange = Warnung, rot = Alarm, blau = Hinweis, grau = kein Wert.
--- 0.11.0: zwei Tabellen mit denselben Schlüsseln, nach Rolle (Dunkel = wie bisher, Hell = gemeinsame Tabelle aller Luas):
---   weiss = Haupttext und Markierung (im Hellen dunkel), auf = Schrift auf Rot und Blau (bleibt weiss),
---   aufOrange = Schrift auf der orangen Kopfzeile (0.11.3: Dunkel weiss wie bisher, Hell dunkel),
---   dunkel = Schrift auf Orange, Gelb und Grün (gefüllte Knöpfe und Pillen gibt es nur in Grün; Hell 24,29,36), spur = leere Balken- und Bogenfläche,
---   neben = Beschriftung und Nebentext (0.11.3; dunkel = bisheriges grau, grau nur noch für «kein Wert»),
---   grundHinweis = Fläche hinter dem Studio-Hinweis in der Kopfzeile, abdunkeln = Abdunkeln hinter Rückfragen.
+-- 0.12.0: Farben nach Ethos 26.2 (gemessen 30.11.2026, «Ethos 26.2 Themefarben»), gleich in allen Luas.
+-- Zwei Tabellen mit denselben Schlüsseln, nach Rolle (Schlüssel aus 0.11, nur Werte getauscht):
+--   bg = Seite, kachel = Kachel, rand/linie = Rand und Linie, weiss = Haupttext, titel/neben/gelb = Nebentext
+--   (gelb hat keine Ethos-Rolle), grau = inaktiv/kein Wert, spur/wahl = Fläche (leerer Balken, Auswahl),
+--   blau/hblau/akzent = Akzent (Fläche, Rand, Bogen; kein Info-Blau mehr), gruen/orange/rot = Flächen,
+--   sGruen/sOrange/sRot = farbige SCHRIFT (hell dunklere Töne, 4,9/5,0/5,7:1 auf der Kachel; dunkel = Flächen),
+--   titelAlarm = Titel einer Alarmkachel (dunkel Haupttext, weil Rot klein im Dunkeln zu schwach ist),
+--   dunkel = Schrift auf Grün/Orange/Akzent (schwarz), auf = Schrift auf Rot (dunkel schwarz, hell weiss),
+--   aufOrange = Schrift auf oranger Kopfzeile (schwarz), grundHinweis/hinweisSchrift = Studio-Hinweis im Kopf.
+--   Die Schriftfarbe wird beim Aufruf direkt übergeben (keine Suche je Text im paint).
 Z.hell = false
 Z.gen = 1       -- 0.11.1: Zähler der Designwechsel; Studio-Farben gelten für t.g == Z.gen
 local function tabelle(hell)
   local R = lcd.RGB
+  local gruen, orange, rot = R(139, 194, 24), R(238, 93, 0), R(230, 32, 24)
   local t
   if hell then
+    local akzent, neben, flaeche, rand = R(238, 93, 0), R(115, 117, 115), R(205, 202, 205), R(164, 161, 164)
     t = {
-      bg = R(236, 240, 244), kachel = R(255, 255, 255), rand = R(203, 210, 218), linie = R(218, 224, 231),
-      weiss = R(24, 29, 36), titel = R(84, 94, 108), grau = R(150, 160, 172), dunkelgrau = R(84, 94, 108),
-      spur = R(228, 233, 239), gelb = R(190, 140, 0), hblau = R(29, 98, 216), blau = R(29, 98, 216),
-      orange = R(214, 118, 0), rot = R(212, 36, 36), gruen = R(22, 150, 70), akzent = R(84, 94, 108),
-      dunkel = R(24, 29, 36), wahl = R(219, 231, 250), auf = R(255, 255, 255), grundHinweis = R(253, 238, 205),
-      neben = R(84, 94, 108), aufOrange = R(24, 29, 36),
-      abdunkeln = R(24, 29, 36, 0.35),
+      bg = R(238, 238, 246), kachel = R(213, 214, 213), rand = rand, linie = rand,
+      weiss = R(90, 85, 90), titel = neben, grau = R(148, 145, 148), dunkelgrau = neben,
+      spur = flaeche, gelb = neben, hblau = akzent, blau = akzent,
+      orange = orange, rot = rot, gruen = gruen, akzent = akzent,
+      dunkel = R(0, 0, 0), wahl = flaeche, auf = R(255, 255, 255), grundHinweis = flaeche,
+      neben = neben, aufOrange = R(0, 0, 0), hinweisSchrift = R(154, 52, 18),
+      sGruen = R(22, 101, 52), sOrange = R(154, 52, 18), sRot = R(153, 27, 27), titelAlarm = R(153, 27, 27),
+      abdunkeln = R(90, 85, 90, 0.35),
     }
   else
+    local akzent, neben, flaeche, rand = R(255, 178, 57), R(180, 178, 180), R(41, 48, 57), R(65, 76, 82)
     t = {
-      bg = R(8, 16, 34), kachel = R(21, 34, 62), rand = R(44, 62, 100), linie = R(36, 52, 88),
-      weiss = R(255, 255, 255), titel = R(214, 222, 236), grau = R(150, 164, 190), dunkelgrau = R(75, 85, 99),
-      spur = R(38, 82, 150), gelb = R(245, 197, 24), hblau = R(168, 212, 242), blau = R(64, 150, 240),
-      orange = R(242, 140, 30), rot = R(239, 60, 60), gruen = R(64, 220, 110), akzent = R(190, 204, 226),
-      dunkel = R(0, 0, 0), wahl = R(42, 62, 102), auf = R(255, 255, 255), grundHinweis = R(0, 0, 0),
-      neben = R(150, 164, 190), aufOrange = R(255, 255, 255),
+      bg = R(16, 16, 16), kachel = R(24, 32, 41), rand = rand, linie = rand,
+      weiss = R(255, 255, 255), titel = neben, grau = R(148, 145, 148), dunkelgrau = neben,
+      spur = flaeche, gelb = neben, hblau = akzent, blau = akzent,
+      orange = orange, rot = rot, gruen = gruen, akzent = akzent,
+      dunkel = R(0, 0, 0), wahl = flaeche, auf = R(0, 0, 0), grundHinweis = flaeche,
+      neben = neben, aufOrange = R(0, 0, 0), hinweisSchrift = akzent,
+      sGruen = gruen, sOrange = orange, sRot = rot, titelAlarm = R(255, 255, 255),
       abdunkeln = R(0, 0, 0, 0.6),
     }
   end
@@ -209,6 +217,17 @@ function Z.zahl(x, dez)
   return t
 end
 
+-- 0.12.0: Tausendertrennung ab 10 000, deutsch mit Apostroph («12'400»), englisch ohne. nil bleibt nil.
+function Z.tsd(t)
+  if t == nil or Z.punkt then return t end
+  local z = t:match("^-?(%d+)")
+  if z and #z >= 5 then
+    local n
+    repeat t, n = t:gsub("^(-?%d+)(%d%d%d)", "%1'%2") until n == 0
+  end
+  return t
+end
+
 -- Sekunden als m:ss oder h:mm:ss.
 function Z.zeit(sek)
   if sek == nil then return nil end
@@ -244,6 +263,13 @@ local function stufenFarbe(st, sonst)
   return sonst
 end
 Z.stufenFarbe = stufenFarbe
+-- 0.12.0: dasselbe als Schriftfarbe (Werte in Rot/Orange)
+local function stufenSchrift(st, sonst)
+  if st == 2 then return Z.C.sRot end
+  if st == 1 then return Z.C.sOrange end
+  return sonst
+end
+Z.stufenSchrift = stufenSchrift
 
 -- Tacho-Kachel wie Heli RF: Bogen über 270°, unten 90° offen.
 -- k = { titel, wert, einheit, anteil, farbe, unten, untenFarbe, st, akzent }
@@ -252,13 +278,13 @@ function Z.ring(L, x, y, b, h, k)
   local alarm = k.st == 2
   Z.kachel(L, x, y, b, h, alarm and C.rot or nil)
   Z.rechteck(x + 8 * s, y, b - 16 * s, max(2, floor(2 * s)), alarm and C.rot or (k.akzent or C.akzent))
-  Z.text(L, x + b / 2, y + 17 * s, k.titel, 14, alarm and C.rot or C.titel, CENTERED, b - 12 * s)
+  Z.text(L, x + b / 2, y + 17 * s, k.titel, 14, alarm and C.titelAlarm or C.titel, CENTERED, b - 12 * s)
   local r = min(b * 0.42, h * 0.33)
   local cx, cy, ra, ri = x + b / 2, y + 17 * s + 14 * s + r + 4 * s, r, r - 12 * s
   Z.bogen(cx, cy, ri, ra, 225, 495, C.spur)
   if k.anteil and k.anteil > 0 then Z.bogen(cx, cy, ri, ra, 225, 225 + min(1, k.anteil) * 270, k.farbe or C.gruen) end
   local gr = (k.wert and #k.wert > 3) and 34 or 42
-  local _, hw = Z.wert(L, cx, cy - 6 * s, k.wert, gr, stufenFarbe(k.st, C.weiss), CENTERED, 2 * ri - 10 * s, true)
+  local _, hw = Z.wert(L, cx, cy - 6 * s, k.wert, gr, stufenSchrift(k.st, C.weiss), CENTERED, 2 * ri - 10 * s, true)
   Z.text(L, cx, cy - 6 * s + max(hw or 0, 20 * s) / 2 + 8 * s, k.einheit, 9, C.titel, CENTERED, 2 * ri - 10 * s, true)
   if k.unten then
     Z.text(L, x + b / 2, y + h - 17 * s, k.unten, 14, k.untenFarbe or C.weiss, CENTERED, b - 12 * s, true)
@@ -275,8 +301,8 @@ function Z.feld(L, x, y, b, h, k)
   local alarm = k.st == 2
   Z.kachel(L, x, y, b, h, alarm and C.rot or nil)
   Z.rechteck(x, y + 6 * s, max(2, floor(4 * s)), h - 12 * s, stufenFarbe(k.st, C.akzent))
-  Z.text(L, x + 14 * s, y + 16 * s, k.titel, 14, alarm and C.rot or C.titel, LEFT, b - 22 * s)
-  Z.wert(L, x + b - 10 * s, y + h * (k.balken and 0.42 or 0.50), k.wert, k.gr or 34, stufenFarbe(k.st, k.farbe or C.weiss), RIGHT, b - 24 * s, true)
+  Z.text(L, x + 14 * s, y + 16 * s, k.titel, 14, alarm and C.titelAlarm or C.titel, LEFT, b - 22 * s)
+  Z.wert(L, x + b - 10 * s, y + h * (k.balken and 0.42 or 0.50), k.wert, k.gr or 34, stufenSchrift(k.st, k.farbe or C.weiss), RIGHT, b - 24 * s, true)
   if k.balken then                                       -- grosses Feld: Balken über dem Zusatz
     local bh = max(6, floor(12 * s))
     local by = y + h - 34 * s - bh
@@ -334,7 +360,7 @@ function Z.kopf(w, L)
   local v, c, T = w.v, w.cfg, w.T
   local grund = w.stufe == 2 and C.rot or (w.stufe == 1 and C.orange or C.bg)
   Z.rechteck(0, 0, W, kh, grund)
-  local kt = grund == C.bg and C.weiss or (grund == C.rot and C.auf or C.aufOrange)   -- 0.11.3: auf Rot weiss, auf Orange (Hell) dunkel
+  local kt = grund == C.bg and C.weiss or (grund == C.rot and C.auf or C.aufOrange)   -- 0.12.0: auf Rot dunkel schwarz / hell weiss, auf Orange schwarz
   local a = w.akt
   local zx, x
   if L.kompakt then
@@ -342,14 +368,16 @@ function Z.kopf(w, L)
     local zb = Z.breite(L, "00:00", 34) + 16 * s
     Z.text(L, 12 * s, kh / 2, Z.zeit(a and a[2] or 0), 34, kt, LEFT, zb, true)
     zx = 12 * s + zb - 60 * s
-    if v.phaseName and not (w.sHinweis or w.kopfGrund) then   -- 0.10.0: Flugphase rechts neben der Flugzeit
-      Z.text(L, 12 * s + zb + 10 * s, kh / 2, v.phaseName, 14, kt, LEFT, W * 0.35)
+    local pt = (w.stufe == 2 and w.alarmGrund) or v.phaseName   -- 0.12.0: im Alarm der Grund statt der Flugphase
+    if pt and not (w.sHinweis or w.kopfGrund) then   -- 0.10.0: Flugphase rechts neben der Flugzeit
+      Z.text(L, 12 * s + zb + 10 * s, kh / 2, pt, 14, kt, LEFT, W * 0.35, true)
     end
     x = W - 12 * s
   else
-    local name = tostring(w.modell or w.name)
+    local ag = w.stufe == 2 and w.alarmGrund        -- 0.12.0: im Alarm steht der Grund statt des Modellnamens
+    local name = ag or tostring(w.modell or w.name)
     zx = W * 0.42
-    local ph = v.phaseName                          -- 0.10.0 (Issue #1): Flugphase klein unter dem Modellnamen
+    local ph = (not ag) and v.phaseName                          -- 0.10.0 (Issue #1): Flugphase klein unter dem Modellnamen
     if ph then
       Z.text(L, 12 * s, kh * 0.36, name, 24, kt, LEFT, zx - 60 * s - 12 * s, true)
       Z.text(L, 12 * s, kh * 0.80, ph, 12, kt, LEFT, zx - 60 * s - 12 * s)
@@ -367,7 +395,7 @@ function Z.kopf(w, L)
     local b0 = L.kompakt and (W * 0.6 - x0) or (zx - 60 * s - 8 * s)
     Z.rund(x0, 3, b0, kh - 6, floor(5 * s), C.grundHinweis)
     if Z.breite(L, hw, 14) > b0 - 8 then hw = hw:gsub(" %(.*%)$", "") end   -- zu lang: ohne Dateinamen (steht in der Info-Datei)
-    Z.text(L, x0 + b0 / 2, kh / 2, hw, 14, C.orange, CENTERED, b0 - 8, true)
+    Z.text(L, x0 + b0 / 2, kh / 2, hw, 14, C.hinweisSchrift, CENTERED, b0 - 8, true)
   end
   if w.sAusruf and not hw then x = x - 22 end   -- Platz für das «!» der Studio-Datei oben rechts
   if not L.kompakt then x = Z.senderakku(L, v, grund, x, kh) end
@@ -440,14 +468,14 @@ function Z.studioHinweis(w, L)
   end
 end
 
--- Kurzer blauer Hinweis unten über der Seite (3 s)
+-- Kurzer Hinweis in der Akzentfarbe unten über der Seite (3 s)
 function Z.hinweis(w, L)
   if not w.hinweis then return end
   local C, s, W, H = Z.C, L.s, L.W, L.H
   local h = max(36 * s, 26)
   local b = min(W - 16, Z.breite(L, w.hinweis, 16) + 40 * s)
   Z.rund((W - b) / 2, H - h - 10 * s, b, h, 8 * s, C.blau)
-  Z.text(L, W / 2, H - h / 2 - 10 * s, w.hinweis, 16, C.auf, CENTERED, b - 16 * s, true)
+  Z.text(L, W / 2, H - h / 2 - 10 * s, w.hinweis, 16, C.dunkel, CENTERED, b - 16 * s, true)
 end
 
 -- Rückfragen: Titel, Zeile, Text Ja, Ziel Ja, Text Nein, Ziel Nein (Namen aus texte.lua)

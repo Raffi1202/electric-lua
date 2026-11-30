@@ -14,7 +14,7 @@ Das Menü des Widgets erreichst du später jederzeit über Modell › Bildschirm
 
 ## 4. Sensoren und Akku einstellen
 
-1. Schalte das Modell ein, damit die Telemetrie läuft. Beim ersten Mal sucht Electric die Sensoren selbst; unten erscheint kurz blau «… Sensoren automatisch zugewiesen».
+1. Schalte das Modell ein, damit die Telemetrie läuft. Beim ersten Mal sucht Electric die Sensoren selbst; unten erscheint kurz in der Akzentfarbe «… Sensoren automatisch zugewiesen».
 2. Öffne das Menü und die Gruppe **Sensoren**. Kontrolliere jede Zeile. Was leer oder falsch ist, wählst du von Hand. Eine leere Zeile ist erlaubt, das Feld zeigt dann einen Strich.
 3. Mit **Sensoren suchen (nur leere)** › **Suchen** füllt Electric später nur die leeren Zeilen, deine eigene Wahl bleibt. Hast du in Ethos Sensoren gelöscht und neu gesucht, lade zuerst das Modell neu (anderes Modell wählen und zurück), sonst bleiben die Werte auf 0. Danach bindet die Suche jede Zeile an den passenden Sensor (gleiche Kennung und gleicher Name); Zeilen, deren Sensor nicht mehr in der Sensorliste steht, auch von Hand gewählte, werden neu gesucht.
 4. In der Gruppe **Zuordnung prüfen** steht je Zeile der gewählte Sensor mit Physical ID und AppID (z. B. «ESC Strom P04 / 0B50»). Passten mehrere gleiche Sensoren, steht darunter «n Sensoren passen, gewählt: … - bitte prüfen».
@@ -31,10 +31,10 @@ Das Menü des Widgets erreichst du später jederzeit über Modell › Bildschirm
 | Höhe, Vario, Geschwindigkeit | Vom Vario oder GPS (z. B. «Alt», «VSpd», «GSpd»). |
 | RSSI, LQ | Empfangsstärke «RSSI», bei ELRS und ähnlichen die Verbindungsqualität «LQ». |
 
-**Zellen mit und ohne Zellensensor.** Hast du einen Zellensensor, zeigt das Feld «ZELLE TIEFST» die schwächste Zelle, darunter einen kleinen Balken je Zelle (die schwächste gelb) und «Δ» = Unterschied zwischen stärkster und schwächster Zelle. Ohne Zellensensor zeigt «ZELLE Ø» die mittlere Zelle = Gesamtspannung ÷ Zellenzahl, darunter einen Balken mit der Gesamtspannung. Dafür muss die **Zellenzahl** eingestellt sein; Electric rät sie nie aus der Spannung. Steht sie auf 0 (automatisch) und es gibt keinen Zellensensor, steht im Feld orange «Zellenzahl?» und im Akku-Tacho «Zellenzahl einstellen».
+**Zellen mit und ohne Zellensensor.** Hast du einen Zellensensor, zeigt das Feld «ZELLE MIN» die schwächste Zelle, darunter einen kleinen Balken je Zelle (die schwächste in der Akzentfarbe) und «Δ» = Unterschied zwischen stärkster und schwächster Zelle. Ohne Zellensensor zeigt «ZELLE Ø» die mittlere Zelle = Gesamtspannung ÷ Zellenzahl, darunter einen Balken mit der Gesamtspannung. Dafür muss die **Zellenzahl** eingestellt sein; Electric rät sie nie aus der Spannung. Steht sie auf 0 (automatisch) und es gibt keinen Zellensensor, steht im Feld orange «Zellenzahl?» und im Akku-Tacho «Zellenzahl einstellen».
 
 ![Zellensensor](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2020%20Zellensensor.png)
-*Mit Zellensensor: ZELLE TIEFST, Balken je Zelle*
+*Mit Zellensensor: ZELLE MIN, Balken je Zelle*
 
 ![Zellenzahl fehlt](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2011%20nur%20ein%20Teil%20der%20Sensoren.png)
 *Ohne Zellensensor und ohne Zellenzahl: «Zellenzahl einstellen»*
@@ -52,12 +52,6 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 | Kapazität | 4500 mAh | Kapazität des Flugakkus. Für Akku % und die Grenze «Verbraucht». 0 = Akku % nur aus der Spannung. |
 | Akku % kommt von | Regler, sonst gerechnet | «immer gerechnet» übergeht den Wert des Reglers. |
 | Drehzahl teilen durch | 1 | Für Regler, die die elektrische Drehzahl senden: Zahl der Polpaare eintragen. |
-| Grenzwerte | je Wert Warnung und Alarm | siehe Kapitel 6 | 0 = aus. |
-| Alarm auch bei Motor aus | je Wert ein/aus (10 Zeilen) | ein | Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 6). |
-| Schalter | Motor aus bei | SF↑ | Schalterstellung, in der der Motor aus ist. |
-| Ansage bei | SG↓ | Schalterstellung für die Ansage. |
-| Schalter 1 und 2 | leer | Eigene Schalter, die in der Kopfzeile erscheinen, solange sie eingeschaltet sind. |
-| Schalter 1 und 2 Name | SCHALTER 1 / 2 | Eigener Name, höchstens 12 Zeichen, z. B. STABI oder FAHRWERK. |
 | Flug | Flug erkennen über | Motorschalter | Oder «Strom oder Gas». |
 | Gaskanal | leer | Kanal des Gases: für das Feld GAS und für die Erkennung über Gas. |
 | Gas umkehren | aus | Für Gas Reverse (Vollgas = Knüppel hinten): Gas % = 100 − Gasstellung, für das Feld GAS und die Erkennung über Gas. |
@@ -66,6 +60,12 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 | Pause nach | 20 s | So lange ohne Strom und Gas, bis die Frage «Flug beendet?» kommt. |
 | Flug zählt ab | 30 s | Kürzere Läufe kommen nicht in die Liste. |
 | Akkuwechsel beendet Flug | ein | Ein pausierter Flug endet, wenn die Telemetrie über 30 s weg ist. |
+| Grenzwerte | je Wert Warnung und Alarm | siehe Kapitel 6 | 0 = aus. |
+| Alarm auch bei Motor aus | je Wert ein/aus (10 Zeilen) | ein | Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 6). |
+| Schalter | Motor aus bei | SF↑ | Schalterstellung, in der der Motor aus ist. |
+| Ansage bei | SG↓ | Schalterstellung für die Ansage. |
+| Schalter 1 und 2 | leer | Eigene Schalter, die in der Kopfzeile erscheinen, solange sie eingeschaltet sind. |
+| Schalter 1 und 2 Name | SCHALTER 1 / 2 | Eigener Name, höchstens 12 Zeichen, z. B. STABI oder FAHRWERK. |
 | Ansagen | Alarme ansagen | ein | Aus: bei Alarm nur Ton und Anzeige. |
 | Warnung auch ansagen | aus | Ein: auch die orange Warnung wird angesagt. |
 | Alarm wiederholen alle | 10 s | 3 bis 300 s. |
@@ -82,6 +82,7 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 | Tacho Strom / Drehzahl / Temp. bis | 120 A / 12000 / 100 °C | Endwert des Bogens. |
 | Anzeige | Sprache / Language | wie der Sender | Deutsch oder Englisch für Anzeige, Menü und Ansagen. Das Menü wechselt beim nächsten Öffnen. |
 | Anzeige | Design | Wie Funke | «Wie Funke» folgt dem Design des Senders (System › Allgemein › Design: Hell / Dunkel), der Wechsel wirkt nach etwa 1 s. «Hell» oder «Dunkel» gilt fest, egal wie der Sender steht. |
+| Anzeige | Flugphase anzeigen | ein | Ein: Name der aktiven Flugphase im Kopf (Kompaktansicht: rechts neben der Flugzeit). |
 
 ---
 [← Start](../Home.md) | [Zurück](Installation.md) | [Weiter →](Anzeige.md)

@@ -12,25 +12,25 @@ This picture shows an alarm (red top bar and frames); in normal operation the to
 
 | No. | What you see | What it means |
 |---|---|---|
-| 1 | Model name, top bar | Name of the model in the radio. The top bar turns orange on a warning and red on an alarm. |
+| 1 | Model name, top bar | Name of the model in the radio. The top bar turns orange on a warning and red on an alarm. On an alarm the red top bar shows the alarm reason in plain text instead of the model name, in the compact view right of the flight time. |
 | 2 | Flight time | Duration of the current flight in minutes:seconds. It runs only while the motor is on. |
 | 3 | ARMED / MOTOR OFF | Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out. |
 | 4 | Bars, battery icon | Signal strength (RSSI) in four steps and the radio's own battery. |
-| 5 | Four gauges | By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, MOTOR in RPM and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit. |
+| 5 | Four gauges | By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, MOTOR in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit. |
 | 6 | THROTTLE | Throttle in % from the throttle channel, below it the current at that moment («at 46 A») and a bar. If it shows «Select throttle» in orange, choose the Throttle channel in the menu under Flight. In the menu (Fields › Large field) you can also choose another content. |
 | 7 | «8 flights» | Number of flights of this model, the current one included once it counts (chapter 7). Tap to open the flight list. |
-| 8 | CELL Ø or CELL LOWEST | Voltage per cell under load (box in chapter 4). «LOW» is the lowest value with this pack. |
+| 8 | CELL Ø or CELL MIN | Voltage per cell under load (box in chapter 4). «MIN» is the lowest value with this pack. |
 | 9 | USED, button RESET | mAh used since plugging in or since «RESET». You only need the button if your ESC does not start at 0 after a pack change. |
 | 10 | POWER | Pack voltage × current in watts, below it the energy used with this pack in Wh. |
-| 11 | ALTITUDE | Altitude in metres, below it climb ↑ or sink ↓ in m/s and in yellow the highest altitude with this pack. |
+| 11 | ALTITUDE | Altitude in metres, below it climb ↑ or sink ↓ in m/s and in grey the highest altitude with this pack. |
 | 12 | SPEED | Speed in km/h, below it the highest value. |
-| 13 | SIGNAL | RSSI in dB, below it LQ in % and the lowest RSSI («LOW»). If your receiver sends RSSI in dBm (negative, e.g. ELRS, Crossfire), it is shown as in the sensor menu, e.g. «-80 dBm». |
+| 13 | SIGNAL | RSSI in dB, below it LQ in % and the lowest RSSI («MIN»). If your receiver sends RSSI in dBm (negative, e.g. ELRS, Crossfire), it is shown as in the sensor menu, e.g. «-80 dBm». |
 
 A short grey dash instead of a number means: this value is not arriving or has no sensor. You choose what each gauge and field shows in the menu (chapter 8, group Fields).
 
 **Battery %** comes from the ESC if it sends it and «Battery % from» is «ESC, else calculated». Otherwise Electric calculates: when the model rests 2 seconds without current, it takes the start value from the resting voltage (curve of the battery type) and then counts down with the used mAh and the capacity. «REST» then appears below the gauge. The menu line «Battery % from» shows what applies.
 
-**New pack:** if telemetry is gone for more than 30 seconds (pack unplugged), MAX and LOW values, Wh and battery % start again.
+**New pack:** if telemetry is gone for more than 30 seconds (pack unplugged), MAX and MIN values, Wh and battery % start again.
 
 ### Compact view
 
@@ -41,7 +41,7 @@ If you choose the layout with top and bottom bars (chapter 3), Electric notices 
 ### Flight mode, two receiver bands, second battery (from 0.10.0)
 
 - **Flight mode:** If the model has several flight modes, the active one is shown small under the model name (compact view: right of the flight time). Ethos does not tell a Lua how many modes exist, so the line appears once the model has been in a mode other than the first one, and this is remembered per model. Menu: «Show flight mode».
-- **Theme (from 0.11.0):** If the radio is set to Light (System › General), Electric draws light with dark text, within about 1 s also while running. Display › Theme can be set to «Light» or «Dark» permanently. Colours keep their meaning. In the light theme, colours from a Studio file are adapted: almost white or grey becomes dark text, light colours are darkened (from 0.11.1). A place with its own background keeps its text colours; if that background is dark, title and small text stay light too (from 0.11.2).
+- **Theme (from 0.11.0):** If the radio is set to Light (System › General), Electric draws light with dark text, within about 1 s also while running. From 0.12.0 the colours match Ethos 26.2: dark page 16,16,16 and tiles 24,32,41, light page 238,238,246 and tiles 213,214,213. Display › Theme can be set to «Light» or «Dark» permanently. Colours keep their meaning. In the light theme, colours from a Studio file are adapted: almost white or grey becomes dark text, light colours are darkened (from 0.11.1). A place with its own background keeps its text colours; if that background is dark, title and small text stay light too (from 0.11.2).
 
 - **Two receiver bands:** With dual-band receivers (TD 2.4 GHz + 900 MHz, LoRa) the search finds RSSI and VFR per band by itself (Ethos reports the band of each sensor). The receiver box shows the better band large and «VFR 2.4 x% 900 y%» below (without VFR: RSSI in dB). Warning per band («Warning! 2.4 gigahertz signal» / «900 megahertz signal», limit «VFR warning below»), alarm only on RX VFR (limit «RX VFR alarm below»), without RX VFR on the better band. So that not everything comes at once: RSSI per band only without VFR, and during a receiver alarm the per-band warnings are silent.
 
@@ -65,7 +65,7 @@ A flight counts only after 30 seconds of motor time («Flight counts from»); sh
 
 ### Flight list (page 2)
 
-Swipe left or tap «8 flights». The flights are on the right, newest first, the current one in blue with «running» or «paused». Tap a flight and its values appear on the left. The rotary encoder also selects flights.
+Swipe left or tap «8 flights». The flights are on the right, newest first, the current one in green with «running» or «paused». Tap a flight and its values appear on the left. The rotary encoder also selects flights.
 
 ![flight list](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2013%20Englisch%20Flugliste.png)
 

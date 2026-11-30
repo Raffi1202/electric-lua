@@ -14,7 +14,7 @@ You reach the widget menu any time through Model › Screens › select the scre
 
 ## 4. Sensors and battery
 
-1. Switch the model on so telemetry runs. The first time, Electric finds the sensors itself; a short blue note «… sensors assigned automatically» appears.
+1. Switch the model on so telemetry runs. The first time, Electric finds the sensors itself; a short note in the accent colour «… sensors assigned automatically» appears.
 2. Open the menu and the group **Sensors**. Check every line and select missing or wrong ones by hand. An empty line is allowed; the field then shows a dash.
 3. **Find sensors (empty only)** › **Search** later fills only empty lines; your own choices stay. If you deleted sensors in Ethos and searched again, first reload the model (select another model and back), otherwise the values stay at 0. Then the search binds each line to the matching sensor (same ID and name); lines whose sensor is no longer in the sensor list, including ones you chose yourself, are searched again.
 4. The group **Check assignment** shows each chosen sensor with physical ID and AppID (e.g. «ESC Current P04 / 0B50»). If several identical sensors matched, a line «n sensors match, chosen: … - please check» follows.
@@ -31,7 +31,7 @@ You reach the widget menu any time through Model › Screens › select the scre
 | Altitude, Vario, Speed | From a vario or GPS (e.g. «Alt», «VSpd», «GSpd»). |
 | RSSI, LQ | Signal strength «RSSI»; with ELRS and similar the link quality «LQ». |
 
-**Cells with and without a cell sensor.** With a cell sensor the field «CELL LOWEST» shows the weakest cell, below it a small bar per cell (the weakest in yellow) and «Δ» = difference between strongest and weakest cell. Without a cell sensor «CELL Ø» shows the average cell = pack voltage ÷ cell count, with a bar for the pack voltage. For this the
+**Cells with and without a cell sensor.** With a cell sensor the field «CELL MIN» shows the weakest cell, below it a small bar per cell (the weakest in the accent colour) and «Δ» = difference between strongest and weakest cell. Without a cell sensor «CELL Ø» shows the average cell = pack voltage ÷ cell count, with a bar for the pack voltage. For this the
 **Cell count** must be set; Electric never guesses it from the voltage. If it is 0 (auto) and there is no cell sensor, the field shows «Cell count?» in orange and the battery gauge «Set cell count».
 
 ![cell sensor](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2020%20Zellensensor.png)
@@ -53,12 +53,6 @@ Open the menu: Model › Screens › select the screen › tap the widget. Every
 | Capacity | 4500 mAh | Capacity of the flight pack, for battery % and the «Used» limit. 0 = battery % from voltage only. |
 | Battery % from | ESC, else calculated | «always calculated» ignores the ESC value. |
 | Divide RPM by | 1 | For ESCs sending electrical RPM: enter the number of pole pairs. |
-| Limits | warning and alarm per value | see chapter 6 | 0 = off. |
-| Alarm also with motor off | on/off per value (10 lines) | on | Off = this value stays silent while the motor is off (chapter 6). |
-| Switches | Motor off at | SF↑ | Switch position in which the motor is off. |
-| Announce at | SG↓ | Switch position for the announcement. |
-| Switch 1 and 2 | empty | Own switches shown in the top bar while switched on. |
-| Switch 1 and 2 name | SCHALTER 1 / 2 | Your own name, up to 12 characters, e.g. STABI or GEAR. |
 | Flight | Detect flight by | Motor switch | Or «Current or throttle». |
 | Throttle channel | empty | Throttle channel: for the THROTTLE field and for detection by throttle. |
 | Reverse throttle | off | For throttle reversed (full throttle = stick back): throttle % = 100 − stick position, for the THROTTLE field and detection by throttle. |
@@ -67,6 +61,12 @@ Open the menu: Model › Screens › select the screen › tap the widget. Every
 | Pause after | 20 s | Time without current and throttle until «Flight ended?» appears. |
 | Flight counts from | 30 s | Shorter runs do not go into the list. |
 | Battery change ends flight | on | A paused flight ends when telemetry is gone for over 30 s. |
+| Limits | warning and alarm per value | see chapter 6 | 0 = off. |
+| Alarm also with motor off | on/off per value (10 lines) | on | Off = this value stays silent while the motor is off (chapter 6). |
+| Switches | Motor off at | SF↑ | Switch position in which the motor is off. |
+| Announce at | SG↓ | Switch position for the announcement. |
+| Switch 1 and 2 | empty | Own switches shown in the top bar while switched on. |
+| Switch 1 and 2 name | SCHALTER 1 / 2 | Your own name, up to 12 characters, e.g. STABI or GEAR. |
 | Announcements | Announce alarms | on | Off: on alarm only tone and display. |
 | Announce warnings too | off | On: the orange warning is announced too. |
 | Repeat alarm every | 10 s | 3 to 300 s. |
@@ -83,6 +83,7 @@ Open the menu: Model › Screens › select the screen › tap the widget. Every
 | Current / RPM / Temp. gauge up to | 120 A / 12000 / 100 °C | End value of the arc. |
 | Display | Sprache / Language | as the radio | German or English for display, menu and announcements. The menu changes the next time it is opened. |
 | Display | Theme | Like radio | «Like radio» follows the radio theme (System › General, light or dark), a change shows after about 1 s. «Light» or «Dark» applies regardless of the radio. |
+| Display | Show flight mode | on | On: name of the active flight mode in the top bar (compact view: right of the flight time). |
 
 ---
 [← Home](../Home.md) | [Previous](Installation.md) | [Next →](Display.md)

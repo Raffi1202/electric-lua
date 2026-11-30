@@ -48,7 +48,7 @@
 <body>
 
 <h1>Electric</h1>
-<div class="unter">Display for electric planes · Manual · Version 0.11.3 · 29 Nov 2026</div>
+<div class="unter">Display for electric planes · Manual · Version 0.12.0 · 30 Nov 2026</div>
 
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Electric on the radio"></div>
 
@@ -69,7 +69,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>An electric model with telemetry, sensors already discovered (Model › Telemetry › Discover sensors). At least the pack
       voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.</li>
   <li>A computer with FrSky Suite and a USB cable.</li>
-  <li>The file <code>Electric-0.11.3.zip</code>. It is inside <code>Electric-0.11.3-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
+  <li>The file <code>Electric-0.12.0.zip</code>. It is inside <code>Electric-0.12.0-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
 </ul>
 
 <h2>2. Install</h2>
@@ -78,7 +78,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>The radio shows a choice. Select <b>Ethos Suite</b>.</li>
   <li>Open <b>FrSky Suite</b> on the computer. The radio appears at the top.</li>
   <li>Click <b>Lua library</b>, then <b>Install from local ZIP</b>.</li>
-  <li>Select <code>Electric-0.11.3.zip</code>. The Suite copies everything to the right place.</li>
+  <li>Select <code>Electric-0.12.0.zip</code>. The Suite copies everything to the right place.</li>
   <li>Unplug the cable and restart the radio.</li>
 </ol>
 <p class="klein">Without the Suite: connect the radio as «USB storage» and copy the folder <code>electric</code> from the ZIP into
@@ -98,7 +98,7 @@ display except where noted; the English display uses the same layout.</p>
 
 <h2>4. Sensors and battery</h2>
 <ol>
-  <li>Switch the model on so telemetry runs. The first time, Electric finds the sensors itself; a short blue note «… sensors assigned automatically» appears.</li>
+  <li>Switch the model on so telemetry runs. The first time, Electric finds the sensors itself; a short note in the accent colour «… sensors assigned automatically» appears.</li>
   <li>Open the menu and the group <b>Sensors</b>. Check every line and select missing or wrong ones by hand. An empty line is allowed; the field then shows a dash.</li>
   <li><b>Find sensors (empty only)</b> › <b>Search</b> later fills only empty lines; your own choices stay. If you deleted sensors in Ethos and searched again, first reload the model (select another model and back), otherwise the values stay at 0. Then the search binds each line to the matching sensor (same ID and name); lines whose sensor is no longer in the sensor list, including ones you chose yourself, are searched again.</li>
   <li>The group <b>Check assignment</b> shows each chosen sensor with physical ID and AppID (e.g. «ESC Current  P04 / 0B50»). If several identical sensors matched, a line «n sensors match, chosen: … - please check» follows.</li>
@@ -115,8 +115,8 @@ display except where noted; the English display uses the same layout.</p>
   <tr><td>Altitude, Vario, Speed</td><td>From a vario or GPS (e.g. «Alt», «VSpd», «GSpd»).</td></tr>
   <tr><td>RSSI, LQ</td><td>Signal strength «RSSI»; with ELRS and similar the link quality «LQ».</td></tr>
 </table>
-<div class="kasten blau"><b>Cells with and without a cell sensor.</b> With a cell sensor the field «CELL LOWEST» shows the weakest
-cell, below it a small bar per cell (the weakest in yellow) and «Δ» = difference between strongest and weakest cell. Without a
+<div class="kasten blau"><b>Cells with and without a cell sensor.</b> With a cell sensor the field «CELL MIN» shows the weakest
+cell, below it a small bar per cell (the weakest in the accent colour) and «Δ» = difference between strongest and weakest cell. Without a
 cell sensor «CELL Ø» shows the average cell = pack voltage ÷ cell count, with a bar for the pack voltage. For this the
 <b>Cell count</b> must be set; Electric never guesses it from the voltage. If it is 0 (auto) and there is no cell sensor, the
 field shows «Cell count?» in orange and the battery gauge «Set cell count».</div>
@@ -145,19 +145,19 @@ field shows «Cell count?» in orange and the battery gauge «Set cell count».<
 <p class="klein">This picture shows an alarm (red top bar and frames); in normal operation the top bar is dark.</p>
 <table>
   <tr><th style="width:9mm">No.</th><th>What you see</th><th>What it means</th></tr>
-  <tr><td><span class="n">1</span></td><td>Model name, top bar</td><td>Name of the model in the radio. The top bar turns <span class="orange">orange</span> on a warning and <span class="rot">red</span> on an alarm.</td></tr>
+  <tr><td><span class="n">1</span></td><td>Model name, top bar</td><td>Name of the model in the radio. The top bar turns <span class="orange">orange</span> on a warning and <span class="rot">red</span> on an alarm. On an alarm the red top bar shows the alarm reason in plain text (e.g. «BATTERY LOW», «ESC HOT», «SIGNAL») instead of the model name, in the compact view right of the flight time.</td></tr>
   <tr><td><span class="n">2</span></td><td>Flight time</td><td>Duration of the current flight in minutes:seconds. It runs only while the motor is on.</td></tr>
   <tr><td><span class="n">3</span></td><td>ARMED / MOTOR OFF</td><td>Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out.</td></tr>
   <tr><td><span class="n">4</span></td><td>Bars, battery icon</td><td>Signal strength (RSSI) in four steps and the radio's own battery.</td></tr>
-  <tr><td><span class="n">5</span></td><td>Four gauges</td><td>By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, MOTOR in RPM and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit.</td></tr>
+  <tr><td><span class="n">5</span></td><td>Four gauges</td><td>By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, MOTOR in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit.</td></tr>
   <tr><td><span class="n">6</span></td><td>THROTTLE</td><td>Throttle in % from the throttle channel, below it the current at that moment («at 46 A») and a bar. If it shows «Select throttle» in orange, choose the <b>Throttle channel</b> in the menu under Flight. In the menu (Fields › Large field) you can also choose another content.</td></tr>
   <tr><td><span class="n">7</span></td><td>«8 flights»</td><td>Number of flights of this model, the current one included once it counts (chapter 7). Tap to open the flight list.</td></tr>
-  <tr><td><span class="n">8</span></td><td>CELL Ø or CELL LOWEST</td><td>Voltage per cell under load (box in chapter 4). «LOW» is the lowest value with this pack.</td></tr>
+  <tr><td><span class="n">8</span></td><td>CELL Ø or CELL MIN</td><td>Voltage per cell under load (box in chapter 4). «MIN» is the lowest value with this pack.</td></tr>
   <tr><td><span class="n">9</span></td><td>USED, button RESET</td><td>mAh used since plugging in or since «RESET». You only need the button if your ESC does not start at 0 after a pack change.</td></tr>
   <tr><td><span class="n">10</span></td><td>POWER</td><td>Pack voltage × current in watts, below it the energy used with this pack in Wh.</td></tr>
-  <tr><td><span class="n">11</span></td><td>ALTITUDE</td><td>Altitude in metres, below it climb ↑ or sink ↓ in m/s and in yellow the highest altitude with this pack.</td></tr>
+  <tr><td><span class="n">11</span></td><td>ALTITUDE</td><td>Altitude in metres, below it climb ↑ or sink ↓ in m/s and in grey the highest altitude with this pack.</td></tr>
   <tr><td><span class="n">12</span></td><td>SPEED</td><td>Speed in km/h, below it the highest value.</td></tr>
-  <tr><td><span class="n">13</span></td><td>SIGNAL</td><td>RSSI in dB, below it LQ in % and the lowest RSSI («LOW»). If your receiver sends RSSI in dBm (negative, e.g. ELRS, Crossfire), it is shown as in the sensor menu, e.g. «-80 dBm».</td></tr>
+  <tr><td><span class="n">13</span></td><td>SIGNAL</td><td>RSSI in dB, below it LQ in % and the lowest RSSI («MIN»). If your receiver sends RSSI in dBm (negative, e.g. ELRS, Crossfire), it is shown as in the sensor menu, e.g. «-80 dBm».</td></tr>
 </table>
 <p>A short grey dash instead of a number means: this value is not arriving or has no sensor. You choose what each gauge and
 field shows in the menu (chapter 8, group Fields).</p>
@@ -165,7 +165,7 @@ field shows in the menu (chapter 8, group Fields).</p>
 calculates: when the model rests 2 seconds without current, it takes the start value from the resting voltage (curve of the
 battery type) and then counts down with the used mAh and the capacity. «REST» then appears below the gauge. The menu line
 «Battery % from» shows what applies.</p>
-<p><b>New pack:</b> if telemetry is gone for more than 30 seconds (pack unplugged), MAX and LOW values, Wh and battery % start again.</p>
+<p><b>New pack:</b> if telemetry is gone for more than 30 seconds (pack unplugged), MAX and MIN values, Wh and battery % start again.</p>
 
 <h3>Compact view</h3>
 <p>If you choose the layout with top and bottom bars (chapter 3), Electric notices it and shows a compact view: a narrow
@@ -220,7 +220,7 @@ motor switch, or with «Detect flight by» = «Current or throttle», the flight
 throttle above 10 %, and the pause with the question comes after 20 seconds below.</p>
 
 <h3>Flight list (page 2)</h3>
-<p>Swipe left or tap «8 flights». The flights are on the right, newest first, the current one in blue with «running» or
+<p>Swipe left or tap «8 flights». The flights are on the right, newest first, the current one in green with «running» or
 «paused». Tap a flight and its values appear on the left. The rotary encoder also selects flights.</p>
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 13 Englisch Flugliste.png" alt="flight list"></div>
 <ol>
@@ -253,12 +253,6 @@ flights; turning back before the first flight returns to the display.</p>
   <tr><td>Capacity</td><td>4500 mAh</td><td>Capacity of the flight pack, for battery % and the «Used» limit. 0 = battery % from voltage only.</td></tr>
   <tr><td>Battery % from</td><td>ESC, else calculated</td><td>«always calculated» ignores the ESC value.</td></tr>
   <tr><td>Divide RPM by</td><td>1</td><td>For ESCs sending electrical RPM: enter the number of pole pairs.</td></tr>
-  <tr><td>Limits</td><td>warning and alarm per value</td><td>see chapter 6</td><td>0 = off.</td></tr>
-  <tr><td>Alarm also with motor off</td><td>on/off per value (10 lines)</td><td>on</td><td>Off = this value stays silent while the motor is off (chapter 6).</td></tr>
-  <tr><td rowspan="4">Switches</td><td>Motor off at</td><td>SF↑</td><td>Switch position in which the motor is off.</td></tr>
-  <tr><td>Announce at</td><td>SG↓</td><td>Switch position for the announcement.</td></tr>
-  <tr><td>Switch 1 and 2</td><td>empty</td><td>Own switches shown in the top bar while switched on.</td></tr>
-  <tr><td>Switch 1 and 2 name</td><td>SCHALTER 1 / 2</td><td>Your own name, up to 12 characters, e.g. STABI or GEAR.</td></tr>
   <tr><td rowspan="8">Flight</td><td>Detect flight by</td><td>Motor switch</td><td>Or «Current or throttle».</td></tr>
   <tr><td>Throttle channel</td><td>empty</td><td>Throttle channel: for the THROTTLE field and for detection by throttle.</td></tr>
   <tr><td>Reverse throttle</td><td>off</td><td>For throttle reversed (full throttle = stick back): throttle % = 100 − stick position, for the THROTTLE field and detection by throttle.</td></tr>
@@ -267,6 +261,12 @@ flights; turning back before the first flight returns to the display.</p>
   <tr><td>Pause after</td><td>20 s</td><td>Time without current and throttle until «Flight ended?» appears.</td></tr>
   <tr><td>Flight counts from</td><td>30 s</td><td>Shorter runs do not go into the list.</td></tr>
   <tr><td>Battery change ends flight</td><td>on</td><td>A paused flight ends when telemetry is gone for over 30 s.</td></tr>
+  <tr><td>Limits</td><td>warning and alarm per value</td><td>see chapter 6</td><td>0 = off.</td></tr>
+  <tr><td>Alarm also with motor off</td><td>on/off per value (10 lines)</td><td>on</td><td>Off = this value stays silent while the motor is off (chapter 6).</td></tr>
+  <tr><td rowspan="4">Switches</td><td>Motor off at</td><td>SF↑</td><td>Switch position in which the motor is off.</td></tr>
+  <tr><td>Announce at</td><td>SG↓</td><td>Switch position for the announcement.</td></tr>
+  <tr><td>Switch 1 and 2</td><td>empty</td><td>Own switches shown in the top bar while switched on.</td></tr>
+  <tr><td>Switch 1 and 2 name</td><td>SCHALTER 1 / 2</td><td>Your own name, up to 12 characters, e.g. STABI or GEAR.</td></tr>
   <tr><td rowspan="11">Announcements</td><td>Announce alarms</td><td>on</td><td>Off: on alarm only tone and display.</td></tr>
   <tr><td>Announce warnings too</td><td>off</td><td>On: the orange warning is announced too.</td></tr>
   <tr><td>Repeat alarm every</td><td>10 s</td><td>3 to 300 s.</td></tr>
@@ -283,10 +283,11 @@ flights; turning back before the first flight returns to the display.</p>
   <tr><td>Current / RPM / Temp. gauge up to</td><td>120 A / 12000 / 100 °C</td><td>End value of the arc.</td></tr>
   <tr><td>Display</td><td>Sprache / Language</td><td>as the radio</td><td>German or English for display, menu and announcements. The menu changes the next time it is opened.</td></tr>
   <tr><td>Display</td><td>Theme</td><td>Like radio</td><td>«Like radio» follows the radio theme (System › General, light or dark), a change shows after about 1 s. «Light» or «Dark» applies regardless of the radio.</td></tr>
+  <tr><td>Display</td><td>Show flight mode</td><td>on</td><td>On: name of the active flight mode in the top bar (compact view: right of the flight time).</td></tr>
 </table>
 
 <h3>Light or dark theme (from 0.11.0)</h3>
-<p>If the radio is set to <b>Light</b> (System › General), Electric draws with a light background and dark text, within about 1 s also while running. The colours keep their meaning: green good, orange warning, red alarm, blue hint, grey no value. Display › Theme can also be set to «Light» or «Dark» permanently. The widget menu itself is drawn by Ethos and always follows the radio. In the light theme, colours from a Studio file are adapted: almost white or grey becomes dark text, light colours are darkened (from 0.11.1). A place with its own background keeps its text colours; if that background is dark, title and small text stay light too (from 0.11.2).</p>
+<p>If the radio is set to <b>Light</b> (System › General), Electric draws with a light background and dark text, within about 1 s also while running. From 0.12.0 the colours match Ethos 26.2: dark page 16,16,16 and tiles 24,32,41, light page 238,238,246 and tiles 213,214,213. The colours keep their meaning: green good, orange warning, red alarm, accent colour (dark yellow-orange, light orange) for hints and gauge arcs, grey no value. Display › Theme can also be set to «Light» or «Dark» permanently. The widget menu itself is drawn by Ethos and always follows the radio. In the light theme, colours from a Studio file are adapted: almost white or grey becomes dark text, light colours are darkened (from 0.11.1). A place with its own background keeps its text colours; if that background is dark, title and small text stay light too (from 0.11.2).</p>
 <div class="halb"><div><img src="../bilder-simulator/Electric - Sim 800x480 50 Hell.png" alt="Electric light"><div class="t">Radio set to Light: same layout, light colours</div></div></div>
 
 <h3>Flight mode, two receiver bands, second battery (from 0.10.0)</h3>
@@ -356,7 +357,7 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td><td>simulated</td></tr>
   <tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td><td>simulated</td></tr>
 </table>
-<p class="klein">Electric version 0.11.3 · 29 Nov 2026</p>
+<p class="klein">Electric version 0.12.0 · 30 Nov 2026</p>
 
 </body>
 </html>

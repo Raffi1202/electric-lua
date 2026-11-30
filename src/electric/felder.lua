@@ -57,6 +57,17 @@ M.gruppen = {
       { { { "Regler, sonst gerechnet", "ESC, else calculated" }, 1 }, { { "immer gerechnet", "always calculated" }, 2 } } },
     { "polpaare", "z", { "Drehzahl teilen durch", "Divide RPM by" }, 1, 1, 30, 0 },
   } },
+  { { "Flug", "Flight" }, {
+    { "erkennung", "w", { "Flug erkennen über", "Detect flight by" }, 1,
+      { { { "Motorschalter", "Motor switch" }, 1 }, { { "Strom oder Gas", "Current or throttle" }, 2 } } },
+    { "gas", "q", { "Gaskanal", "Throttle channel" } },
+    { "gasInv", "b", { "Gas umkehren", "Reverse throttle" }, false },   -- 0.10.2: Gas Reverse (Vollgas = Knüppel hinten), Datendatei
+    { "flugStrom", "z", { "Flug ab Strom", "Flight from current" }, 3, 1, 200, 0, " A" },
+    { "gasSchwelle", "z", { "Flug ab Gas", "Flight from throttle" }, 10, 1, 100, 0, " %" },
+    { "pauseS", "z", { "Pause nach", "Pause after" }, 20, 5, 300, 0, " s", 5 },
+    { "flugMin", "z", { "Flug zählt ab", "Flight counts from" }, 30, 0, 600, 0, " s", 5 },
+    { "akkuEnde", "b", { "Akkuwechsel beendet Flug", "Battery change ends flight" }, true },
+  } },
   { { "Grenzwerte (0 = aus)", "Limits (0 = off)" }, {
     { "akkuW", "z", { "Akku % Warnung unter", "Battery % warn below" }, 30, 0, 100, 0, " %" },
     { "akkuA", "z", { "Akku % Alarm unter", "Battery % alarm below" }, 20, 0, 100, 0, " %" },
@@ -108,17 +119,6 @@ M.gruppen = {
     { "sw2", "q", { "Schalter 2", "Switch 2" } },
     { "sw2Name", "t", { "Schalter 2 Name", "Switch 2 name" }, "SCHALTER 2" },
   } },
-  { { "Flug", "Flight" }, {
-    { "erkennung", "w", { "Flug erkennen über", "Detect flight by" }, 1,
-      { { { "Motorschalter", "Motor switch" }, 1 }, { { "Strom oder Gas", "Current or throttle" }, 2 } } },
-    { "gas", "q", { "Gaskanal", "Throttle channel" } },
-    { "gasInv", "b", { "Gas umkehren", "Reverse throttle" }, false },   -- 0.10.2: Gas Reverse (Vollgas = Knüppel hinten), Datendatei
-    { "flugStrom", "z", { "Flug ab Strom", "Flight from current" }, 3, 1, 200, 0, " A" },
-    { "gasSchwelle", "z", { "Flug ab Gas", "Flight from throttle" }, 10, 1, 100, 0, " %" },
-    { "pauseS", "z", { "Pause nach", "Pause after" }, 20, 5, 300, 0, " s", 5 },
-    { "flugMin", "z", { "Flug zählt ab", "Flight counts from" }, 30, 0, 600, 0, " s", 5 },
-    { "akkuEnde", "b", { "Akkuwechsel beendet Flug", "Battery change ends flight" }, true },
-  } },
   { { "Ansagen", "Announcements" }, {
     { "ansage", "b", { "Alarme ansagen", "Announce alarms" }, true },
     { "warnAnsage", "b", { "Warnung auch ansagen", "Announce warnings too" }, false },
@@ -152,9 +152,9 @@ M.gruppen = {
   { { "Anzeige", "Display" }, {
     { "sprache", "w", "Sprache / Language", 0,
       { { { "wie der Sender", "as the radio" }, 0 }, { "Deutsch", 1 }, { "English", 2 } } },
-    { "phase", "b", { "Flugphase anzeigen", "Show flight mode" }, true },   -- 0.10.0 (Issue #1), Datendatei
     { "design", "w", { "Design", "Theme" }, 1,   -- 0.11.0: hell/dunkel, Datendatei
       { { { "Wie Funke", "Like radio" }, 1 }, { { "Hell", "Light" }, 2 }, { { "Dunkel", "Dark" }, 3 } } },
+    { "phase", "b", { "Flugphase anzeigen", "Show flight mode" }, true },   -- 0.10.0 (Issue #1), Datendatei
   } },
 }
 

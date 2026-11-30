@@ -3,6 +3,21 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.12.0 (30 Nov 2026, pre-release)
+
+- Common look of all Lua scripts, colours as Ethos 26.2 (dark: page 16,16,16, tiles 24,32,41; light: page
+  238,238,246, tiles 213,214,213). No more blue: former info blue (gauge arcs, bars, hint bar) is the accent colour
+  (dark 255,178,57, light 238,93,0). Coloured text in the light theme uses darker shades (green 22,101,52, orange
+  154,52,18, red 153,27,27). Black text on green, orange and accent; text on red: dark black, light white.
+- Alarm: the red header shows the reason in plain text (e.g. «BATTERY LOW», «ESC HOT») instead of the model name;
+  compact view next to the flight time.
+- Text: «LOW» is now «MIN», «MAX» stays; rpm unit «U/min» / «rpm»; a space between value and unit (two for large
+  values); thousands from 10,000 with an apostrophe in German («12'400»), none in English. Running flight in the
+  list is green.
+- Widget menu: groups Sensors › Battery › Flight › Limits › Alarm also with motor off › Switches › Announcements ›
+  Fields › Display; in Display: language, theme, then flight mode. Stored order unchanged (no update needed).
+- Pictures in the manual and wiki are still the old ones (new pictures follow later).
+
 ## 0.11.3 (29 Nov 2026, pre-release)
 
 - Light theme, better contrast (common rules for all Lua scripts): labels and small text (flight details, list header,

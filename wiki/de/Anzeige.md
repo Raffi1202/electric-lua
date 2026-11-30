@@ -10,25 +10,25 @@
 
 | Nr. | Was du siehst | Was es bedeutet |
 |---|---|---|
-| 1 | Modellname, Kopfzeile | Name des Modells im Sender. Die Kopfzeile wird orange bei einer Warnung und rot bei einem Alarm. |
+| 1 | Modellname, Kopfzeile | Name des Modells im Sender. Die Kopfzeile wird orange bei einer Warnung und rot bei einem Alarm. Bei einem Alarm steht im roten Kopf statt des Modellnamens der Alarmgrund im Klartext (z. B. «AKKU TIEF», «REGLER HEISS», «EMPFANG»), in der Kompaktansicht rechts neben der Flugzeit. |
 | 2 | Flugzeit | Dauer des laufenden Flugs in Minuten:Sekunden. Sie läuft nur, solange der Motor an ist. |
 | 3 | SCHARF / MOTOR AUS | Stellung des Motorschalters (nur wenn einer eingestellt ist). Links davon erscheinen deine eigenen Schalter als grüne Pille, solange sie eingeschaltet sind (z. B. «FAHRWERK»). Ist zu wenig Platz, fällt die vordere weg. |
 | 4 | Balken, Akkusymbol | Empfangsstärke (RSSI) in vier Stufen und der Akku des Senders. |
 | 5 | Vier Tachos | Ab Werk AKKU (Akkustand in %, darunter Zellenzahl und Gesamtspannung), STROM in Ampere, DREHZAHL in U/min und REGLERTEMP. in °C. «MAX» darunter ist der höchste gemessene Wert mit diesem Akku, keine Grenze. |
 | 6 | GAS | Gas in % aus dem Gaskanal, darunter der Strom dazu («bei 46 A») und ein Balken. Steht dort orange «Gaskanal wählen», im Menü unter Flug den Gaskanal wählen. Im Menü (Felder › Grosses Feld) wählst du auch einen anderen Inhalt. |
 | 7 | «8 Flüge» | Zahl der Flüge dieses Modells, der laufende mitgezählt, sobald er zählt (Kapitel 7). Antippen öffnet die Flugliste. |
-| 8 | ZELLE Ø oder ZELLE TIEFST | Spannung je Zelle unter Last (Kasten in Kapitel 4). «TIEF» ist der tiefste Wert mit diesem Akku. |
+| 8 | ZELLE Ø oder ZELLE MIN | Spannung je Zelle unter Last (Kasten in Kapitel 4). «MIN» ist der tiefste Wert mit diesem Akku. |
 | 9 | VERBRAUCHT, Knopf AUF 0 | Verbrauchte mAh seit dem Anstecken bzw. seit «AUF 0». Den Knopf brauchst du nur, wenn dein Regler beim Akkuwechsel nicht selbst bei 0 beginnt. |
 | 10 | LEISTUNG | Gesamtspannung × Strom in Watt, darunter die verbrauchte Energie in Wh mit diesem Akku. |
-| 11 | HÖHE | Höhe in Metern, darunter Steigen ↑ oder Sinken ↓ in m/s und links gelb die höchste Höhe mit diesem Akku. |
+| 11 | HÖHE | Höhe in Metern, darunter Steigen ↑ oder Sinken ↓ in m/s und links grau die höchste Höhe mit diesem Akku. |
 | 12 | SPEED | Geschwindigkeit in km/h, darunter der höchste Wert. |
-| 13 | EMPFANG | RSSI in dB, darunter LQ in % und der tiefste RSSI («TIEF»). Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «-80 dBm». |
+| 13 | EMPFANG | RSSI in dB, darunter LQ in % und der tiefste RSSI («MIN»). Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «-80 dBm». |
 
 Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht an oder hat keinen Sensor. Was in welchem Tacho und Feld steht, kannst du im Menü ändern (Kapitel 8, Gruppe Felder).
 
 **Akku %** kommt vom Regler, wenn er ihn liefert und «Akku % kommt von» auf «Regler, sonst gerechnet» steht. Sonst rechnet Electric: Steht das Modell 2 Sekunden ohne Strom, liest es aus der Ruhespannung den Startwert (Kennlinie der Akkuart) und zählt danach mit den verbrauchten mAh und der Kapazität herunter. Dann steht unter dem Tacho «RUHE». Was gerade gilt, steht im Menü in der Zeile «Akku % kommt von».
 
-**Neuer Akku:** Ist die Telemetrie über 30 Sekunden weg (Akku abgesteckt), beginnen MAX- und TIEF-Werte, Wh und Akku % von vorn.
+**Neuer Akku:** Ist die Telemetrie über 30 Sekunden weg (Akku abgesteckt), beginnen MAX- und MIN-Werte, Wh und Akku % von vorn.
 
 ### Kompaktansicht
 
@@ -39,7 +39,7 @@ Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 3), merkt Electric das s
 ### Flugphase, zwei Empfangsbänder, zweiter Akku (ab 0.10.0)
 
 - **Flugphase:** Hat das Modell mehrere Flugphasen, steht der Name der aktiven Phase klein unter dem Modellnamen (Kompaktansicht: rechts neben der Flugzeit). Ethos sagt einem Lua nicht, wie viele Phasen es gibt; die Zeile erscheint darum, sobald das Modell einmal in einer anderen als der ersten Phase war, und wird pro Modell gemerkt. Menü: «Flugphase anzeigen».
-- **Design (ab 0.11.0):** Steht der Sender auf Hell (System › Allgemein › Design), zeichnet Electric hell mit dunkler Schrift, nach etwa 1 s auch im Betrieb. Unter Anzeige › Design lässt sich «Hell» oder «Dunkel» fest wählen. Die Farben behalten ihre Bedeutung. Farben aus einer Studio-Datei passt Electric im hellen Design an: fast Weiss oder Grau wird dunkle Schrift, helle Farben werden abgedunkelt (ab 0.11.1). Ein Platz mit eigenem Hintergrund behält seine Schriftfarben; ist der Hintergrund dunkel, bleiben auch Titel und Nebentext hell (ab 0.11.2).
+- **Design (ab 0.11.0):** Steht der Sender auf Hell (System › Allgemein › Design), zeichnet Electric hell mit dunkler Schrift, nach etwa 1 s auch im Betrieb. Ab 0.12.0 sind die Farben wie in Ethos 26.2: dunkel Seite 16,16,16 und Kacheln 24,32,41, hell Seite 238,238,246 und Kacheln 213,214,213. Unter Anzeige › Design lässt sich «Hell» oder «Dunkel» fest wählen. Die Farben behalten ihre Bedeutung. Farben aus einer Studio-Datei passt Electric im hellen Design an: fast Weiss oder Grau wird dunkle Schrift, helle Farben werden abgedunkelt (ab 0.11.1). Ein Platz mit eigenem Hintergrund behält seine Schriftfarben; ist der Hintergrund dunkel, bleiben auch Titel und Nebentext hell (ab 0.11.2).
 
 - **Zwei Empfangsbänder:** Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel zeigt gross das bessere Band, darunter «VFR 2.4 x% 900 y%» (ohne VFR: RSSI in dB). Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm nur auf RX VFR (Grenze «RX VFR Alarm unter»), ohne RX VFR auf das bessere Band. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.
 
@@ -65,7 +65,7 @@ Ein Flug zählt erst ab 30 Sekunden Motorlaufzeit («Flug zählt ab»); kürzere
 
 ### Flugliste (Seite 2)
 
-Wische nach links oder tippe auf «8 Flüge». Rechts stehen die Flüge, der neuste oben, der laufende blau mit «läuft» oder «Pause». Tippe einen Flug an: Links erscheinen seine Werte. Mit dem Drehrad wählst du Flüge auch ohne Tippen.
+Wische nach links oder tippe auf «8 Flüge». Rechts stehen die Flüge, der neuste oben, der laufende grün mit «läuft» oder «Pause». Tippe einen Flug an: Links erscheinen seine Werte. Mit dem Drehrad wählst du Flüge auch ohne Tippen.
 
 ![Flugliste](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2022%20Flugliste.png)
 

@@ -691,6 +691,15 @@ local function warnungen(w, now)
     if w.aktiv[i].stufe > stx then stx = w.aktiv[i].stufe end
   end
   w.stufe = stx
+  -- 0.12.0: Alarmgrund im Klartext für den roten Kopf (erster aktiver Alarm; Studio-Grenzen ohne Ansage: «ALARM»)
+  local ag = nil
+  if stx == 2 then
+    for i = 1, n do
+      local m = w.aktiv[i]
+      if m.stufe == 2 then ag = (m.wav and w.T["g_" .. m.wav]) or w.T.g_alarm break end
+    end
+  end
+  w.alarmGrund = ag
   if stx == 2 then
     w.zustand = "alarm"
   elseif stx == 1 then

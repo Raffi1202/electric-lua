@@ -25,7 +25,7 @@ function S.zeichne(w, L, Z)
     Z.text(L, g + 14 * s, y0 + 20 * s, string.format(T.flug, string.format("%.0f", sel[1])), 17, C.gelb, LEFT, bl - 28 * s, true)
     local function f(x, dez, e2) return x and (Z.zahl(x, dez) .. e2) or nil end
     local D = {
-      { T.dFlugdauer, Z.zeit(sel[2]) }, { T.dVerbrauch, f(sel[3], 0, " mAh") }, { T.dEnergie, f(sel[4], 1, " Wh") },
+      { T.dFlugdauer, Z.zeit(sel[2]) }, { T.dVerbrauch, f(sel[3], 0, " mAh") and Z.tsd(f(sel[3], 0, " mAh")) }, { T.dEnergie, f(sel[4], 1, " Wh") },
       { T.dStrom, f(sel[5], 0, " A") }, { T.dLeistung, f(sel[6], 0, " W") }, { T.dTemp, f(sel[7], 0, " °C") },
       { T.dZelle, f(sel[8], 2, " V") }, { T.dHoehe, f(sel[9], 0, " m") }, { T.dSpeed, f(sel[10], 0, " km/h") },
       { T.dAkku, f(sel[11], 0, " %") },
@@ -66,10 +66,10 @@ function S.zeichne(w, L, Z)
     local yy = ys + (k - 1) * rh
     local gewaehlt = r[1] == w.wahl
     if gewaehlt then Z.rund(xl + 6 * s, yy, bl - 12 * s, rh, 4 * s, C.wahl) end
-    local farbe = (r == w.akt) and C.hblau or C.weiss
+    local farbe = (r == w.akt) and C.sGruen or C.weiss   -- 0.12.0: laufender Flug grün
     local nr = string.format("%.0f", r[1])
     if r == w.akt then nr = nr .. " " .. (w.akt.pause and T.pause or T.laeuft) end
-    local t = { nr, Z.zeit(r[2]), r[3] and string.format("%.0f", r[3]), r[9] and string.format("%.0f", r[9]) }
+    local t = { nr, Z.zeit(r[2]), r[3] and Z.tsd(string.format("%.0f", r[3])), r[9] and string.format("%.0f", r[9]) }
     for i = 1, 4 do
       Z.wert(L, sp[i], yy + rh / 2, t[i], 20, farbe, i == 1 and LEFT or RIGHT, i == 1 and bl * 0.4 or nil, gewaehlt)
     end
@@ -82,7 +82,7 @@ function S.zeichne(w, L, Z)
   local da = sel ~= nil
   Z.knopf(w, L, da and "loeschen" or nil, 2 * g + kb, ky, kb, kh,
     da and string.format(T.flugLoeschen, string.format("%.0f", sel[1])) or T.flugLoeschen0,
-    da and C.orange or C.rand, false, 15, da and C.orange or C.grau)
+    da and C.orange or C.rand, false, 15, da and C.sOrange or C.grau)
   local liste = #e > 0
   Z.knopf(w, L, liste and "liste" or nil, 3 * g + 2 * kb, ky, kb, kh, T.listeLoeschen,
     liste and C.akzent or C.rand, false, 15, liste and C.weiss or C.grau)

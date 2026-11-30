@@ -10,54 +10,54 @@ local function inhalt(w, Z, n, klein)
   local v, c, T, C, st = w.v, w.cfg, w.T, Z.C, w.st
   local function mx(x, e) return x and (T.max .. " " .. x .. e) or nil end
   if n == 1 then
-    local unten = v.uGes and ((v.zellen and (string.format("%.0f", v.zellen) .. "S ") or "") .. Z.zahl(v.uGes, 1) .. "V")
+    local unten = v.uGes and ((v.zellen and (string.format("%.0f", v.zellen) .. "S ") or "") .. Z.zahl(v.uGes, 1) .. " V")
     if v.ruhe and unten then unten = unten .. " " .. T.ruhe end
     local uf = C.weiss
-    if v.zellenFehlt and v.proz == nil then unten, uf = T.zellenEinst, C.orange end
+    if v.zellenFehlt and v.proz == nil then unten, uf = T.zellenEinst, C.sOrange end
     return { titel = T.t1, wert = Z.zahl(v.proz, 0), einheit = "%", anteil = v.proz and v.proz / 100,
       farbe = Z.stufenFarbe(st.akku, C.gruen), unten = unten, untenFarbe = uf, st = st.akku, akzent = C.gruen,
       zusatz = unten, zusatzFarbe = uf }
   elseif n == 2 then
     return { titel = T.t2, wert = Z.zahl(v.strom, 0), einheit = T.ampere, anteil = v.strom and v.strom / max(1, c.maxStrom),
-      farbe = Z.stufenFarbe(st.strom, C.blau), unten = mx(Z.zahl(v.stromHoch, 0), "A"), untenFarbe = C.gelb, st = st.strom,
-      akzent = C.blau, einheitKurz = "A" }
+      farbe = Z.stufenFarbe(st.strom, C.blau), unten = mx(Z.zahl(v.stromHoch, 0), " A"), untenFarbe = C.gelb, st = st.strom,
+      akzent = C.blau, einheitKurz = "  A" }
   elseif n == 3 then
-    return { titel = T.t3, wert = Z.zahl(v.rpm, 0), einheit = T.umin, anteil = v.rpm and v.rpm / max(1, c.maxRpm),
-      farbe = C.hblau, unten = mx(Z.zahl(v.rpmHoch, 0), ""), untenFarbe = C.gelb, akzent = C.hblau }
+    return { titel = T.t3, wert = Z.tsd(Z.zahl(v.rpm, 0)), einheit = T.umin, anteil = v.rpm and v.rpm / max(1, c.maxRpm),
+      farbe = C.hblau, unten = mx(Z.tsd(Z.zahl(v.rpmHoch, 0)), ""), untenFarbe = C.gelb, akzent = C.hblau }
   elseif n == 4 then
     return { titel = T.t4, wert = Z.zahl(v.temp, 0), einheit = "°C", anteil = v.temp and v.temp / max(1, c.maxTemp),
-      farbe = Z.stufenFarbe(st.temp, C.gruen), unten = mx(Z.zahl(v.tempHoch, 0), "°C"), untenFarbe = C.gelb, st = st.temp,
+      farbe = Z.stufenFarbe(st.temp, C.gruen), unten = mx(Z.zahl(v.tempHoch, 0), " °C"), untenFarbe = C.gelb, st = st.temp,
       akzent = Z.stufenFarbe(st.temp, C.gruen) }
   elseif n == 5 then
     local lv = Z.LEER_VOLL[c.akkuart] or Z.LEER_VOLL[1]
     local titel = v.zFall == 2 and (klein and T.t5k or T.t5z) or T.t5
-    local unten = v.zFall == 2 and (v.zDiff and ("Δ " .. Z.zahl(v.zDiff, 2) .. "V"))
-      or (v.zelleTief and ((klein and "↓" or (T.tief .. " ")) .. Z.zahl(v.zelleTief, 2) .. "V"))
+    local unten = v.zFall == 2 and (v.zDiff and ("Δ " .. Z.zahl(v.zDiff, 2) .. " V"))
+      or (v.zelleTief and ((klein and "↓" or (T.tief .. " ")) .. Z.zahl(v.zelleTief, 2) .. " V"))
     local uf = C.titel
-    if v.zellenFehlt then unten, uf = T.zellenKurz, C.orange end
-    if v.zelle2 then unten, uf = (klein and "2: " or "Akku 2 ") .. Z.zahl(v.zelle2, 2) .. "V", Z.stufenFarbe(st.zelle2, C.titel) end   -- 0.10.0
+    if v.zellenFehlt then unten, uf = T.zellenKurz, C.sOrange end
+    if v.zelle2 then unten, uf = (klein and "2: " or "Akku 2 ") .. Z.zahl(v.zelle2, 2) .. " V", Z.stufenSchrift(st.zelle2, C.titel) end   -- 0.10.0
     local stz = st.zelle
     if st.zelle2 and (stz == nil or st.zelle2 > stz) then stz = st.zelle2 end
     if st.diff and (stz == nil or st.diff > stz) then stz = st.diff end
-    return { titel = titel, wert = v.zelle and (Z.zahl(v.zelle, 2) .. "V"), einheit = "V",
+    return { titel = titel, wert = v.zelle and (Z.zahl(v.zelle, 2) .. "  V"), einheit = "V",
       anteil = v.zelle and (v.zelle - lv[1]) / (lv[2] - lv[1]), farbe = Z.stufenFarbe(stz, C.gruen),
-      unten = unten, untenFarbe = uf, st = stz, wertFarbe = C.gruen, zellen = true, akzent = C.gruen }
+      unten = unten, untenFarbe = uf, st = stz, wertFarbe = C.sGruen, zellen = true, akzent = C.gruen }
   elseif n == 6 then
-    return { titel = T.t6, wert = v.uGes and (Z.zahl(v.uGes, 1) .. "V"), einheit = "V",
+    return { titel = T.t6, wert = v.uGes and (Z.zahl(v.uGes, 1) .. "  V"), einheit = "V",
       anteil = v.zelle and (v.zelle - 3.3) / 0.9, farbe = C.gruen,
       unten = v.zellen and (string.format("%.0f", v.zellen) .. "S"), akzent = C.gruen }
   elseif n == 7 then
-    return { titel = klein and T.t7k or T.t7, wert = v.mah and string.format("%.0f", v.mah), einheit = "mAh",
+    return { titel = klein and T.t7k or T.t7, wert = v.mah and Z.tsd(string.format("%.0f", v.mah)), einheit = "mAh",
       anteil = v.kap and v.kap / 100, farbe = Z.stufenFarbe(st.kap, C.blau), unten = "mAh", st = st.kap, knopf = true,
       akzent = C.blau }
   elseif n == 8 then
-    local p = v.leistung and (v.leistung >= 10000 and (Z.zahl(v.leistung / 1000, 1) .. " kW") or (string.format("%.0f", v.leistung) .. " W"))
+    local p = v.leistung and (v.leistung >= 10000 and (Z.zahl(v.leistung / 1000, 1) .. "  kW") or (string.format("%.0f", v.leistung) .. "  W"))
     return { titel = klein and T.t8k or T.t8, wert = p, einheit = "W",
       anteil = v.leistung and v.uGes and v.leistung / max(1, v.uGes * c.maxStrom), farbe = C.blau,
       unten = v.wh and (Z.zahl(v.wh, 1) .. " Wh"), akzent = C.blau }
   elseif n == 9 then
     local e = (w.dz.hoehe or 0) > 0 and 1 or 0
-    return { titel = T.t9, wert = v.hoehe and (Z.zahl(v.hoehe, e) .. " m"), einheit = "m",
+    return { titel = T.t9, wert = v.hoehe and (Z.zahl(v.hoehe, e) .. "  m"), einheit = "m",
       anteil = v.hoehe and v.hoehe / max(1, (w.g.hoeheA or 150) * 1.2), farbe = Z.stufenFarbe(st.hoehe, C.hblau),
       unten = v.vario and ((v.vario >= 0 and "↑ " or "↓ ") .. Z.zahl(math.abs(v.vario), 1) .. " m/s"),
       links = (not klein) and v.hoeheHoch and (T.max .. " " .. Z.zahl(v.hoeheHoch, 0) .. " m") or nil,
@@ -66,15 +66,15 @@ local function inhalt(w, Z, n, klein)
     return { titel = T.t10, wert = v.vario and ((v.vario >= 0 and "↑" or "↓") .. Z.zahl(math.abs(v.vario), 1)),
       einheit = "m/s", anteil = v.vario and math.abs(v.vario) / 5, farbe = C.hblau, unten = "m/s", akzent = C.hblau }
   elseif n == 11 then
-    return { titel = T.t11, wert = v.speed and (string.format("%.0f", v.speed) .. (klein and "" or " km/h")), einheit = "km/h",
+    return { titel = T.t11, wert = v.speed and (string.format("%.0f", v.speed) .. (klein and "" or "  km/h")), einheit = "km/h",
       anteil = v.speed and v.speed / 200, farbe = C.hblau, unten = mx(v.speedHoch and string.format("%.0f", v.speedHoch), ""),
       untenFarbe = C.titel, akzent = C.hblau }
   elseif n == 12 then
     local z = nil
-    if v.lq then z = "LQ " .. string.format("%.0f", v.lq) .. "%" end
+    if v.lq then z = "LQ " .. string.format("%.0f", v.lq) .. " %" end
     local d0 = v.dbm and 120 or 0                    -- dBm-Sensor: so anzeigen, wie er im Sensormenü steht
     if v.zweiBand then                               -- 0.10.0: beide Bänder (VFR, sonst RSSI), gross steht das bessere
-      local function b(x, e) return x and (string.format("%.0f", x - (e == "dB" and d0 or 0)) .. e) or "--" end
+      local function b(x, e) return x and (string.format("%.0f", x - (e == "dB" and d0 or 0)) .. " " .. e) or "--" end
       local function k(x) return x and string.format("%.0f", x) or "--" end
       if v.vfr24 or v.vfr900 then                  -- beschriftet: VFR in %, sonst RSSI in dB
         z = klein and ("VFR " .. k(v.vfr24) .. "/" .. k(v.vfr900) .. "%") or ("VFR 2.4 " .. b(v.vfr24, "%") .. "  900 " .. b(v.vfr900, "%"))
@@ -88,13 +88,13 @@ local function inhalt(w, Z, n, klein)
       if st[k] and (stx == nil or st[k] > stx) then stx = st[k] end
     end
     local eh = v.dbm and "dBm" or "dB"
-    local wert = v.rssi and (string.format("%.0f", v.rssi - d0) .. " " .. eh) or (v.lq and (string.format("%.0f", v.lq) .. "%"))
+    local wert = v.rssi and (string.format("%.0f", v.rssi - d0) .. "  " .. eh) or (v.lq and (string.format("%.0f", v.lq) .. "  %"))
     return { titel = T.t12, wert = wert, einheit = eh, anteil = v.rssi and v.rssi / 100 or (v.lq and v.lq / 100),
-      farbe = Z.stufenFarbe(stx, C.gruen), unten = z, st = stx, wertFarbe = C.gruen, akzent = C.gruen }
+      farbe = Z.stufenFarbe(stx, C.gruen), unten = z, st = stx, wertFarbe = C.sGruen, akzent = C.gruen }
   elseif n == 13 then
-    return { titel = T.t13, wert = v.bec and (Z.zahl(v.bec, 1) .. "V"), einheit = "V", anteil = v.bec and v.bec / 8.4,
+    return { titel = T.t13, wert = v.bec and (Z.zahl(v.bec, 1) .. "  V"), einheit = "V", anteil = v.bec and v.bec / 8.4,
       farbe = Z.stufenFarbe(math.max(st.bec or 0, st.bec2 or 0), C.gruen),
-      unten = (v.bec2 and ("2: " .. Z.zahl(v.bec2, 1) .. "V")) or (v.becTief and (T.tief .. " " .. Z.zahl(v.becTief, 1) .. "V")),
+      unten = (v.bec2 and ("2: " .. Z.zahl(v.bec2, 1) .. " V")) or (v.becTief and (T.tief .. " " .. Z.zahl(v.becTief, 1) .. " V")),
       st = (st.bec or st.bec2) and math.max(st.bec or 0, st.bec2 or 0) or nil, akzent = C.akzent }
   elseif n == 14 then
     local a = w.akt
@@ -103,11 +103,11 @@ local function inhalt(w, Z, n, klein)
   elseif n == 15 then                                    -- Gas % aus dem Gaskanal, zum Vergleich mit dem Strom
     local unten, uf = nil, C.titel
     if c.gas == nil and v.gasP == nil then
-      unten, uf = T.gasWaehlen, C.orange
+      unten, uf = T.gasWaehlen, C.sOrange
     elseif v.strom then
       unten = string.format(T.bei, string.format("%.0f", v.strom))
     end
-    return { titel = T.t15, wert = v.gasP and (string.format("%.0f", v.gasP) .. " %"), einheit = "%",
+    return { titel = T.t15, wert = v.gasP and (string.format("%.0f", v.gasP) .. "  %"), einheit = "%",
       anteil = v.gasP and v.gasP / 100, farbe = C.hblau, unten = unten, untenFarbe = uf, akzent = C.hblau, gas = true }
   end
   return nil
@@ -137,14 +137,14 @@ local function feld(w, L, Z, x, y, b, h, n, gross)
   end
   if gross then                                          -- grosses Feld: grosse Zahl, Balken, Zusatz darunter
     Z.feld(L, x, y, b, h, { titel = k.titel, wert = k.wert, zusatz = k.unten, zusatzFarbe = k.untenFarbe,
-      farbe = k.wertFarbe or (k.gas and C.hblau) or C.weiss, st = k.st, gr = 50, balken = k.anteil or 0,
+      farbe = k.wertFarbe or C.weiss, st = k.st, gr = 50, balken = k.anteil or 0,
       balkenFarbe = k.farbe })
     return
   end
   local zusatz = k.unten
   if n == 7 then zusatz = "mAh" end
-  if n == 1 then k.wert = k.wert and (k.wert .. " %") end
-  if n == 2 or n == 3 or n == 4 then k.wert = k.wert and (k.wert .. (k.einheitKurz or (n == 4 and "°C" or ""))) end
+  if n == 1 then k.wert = k.wert and (k.wert .. "  %") end
+  if n == 2 or n == 3 or n == 4 then k.wert = k.wert and (k.wert .. (k.einheitKurz or (n == 4 and "  °C" or ""))) end
   Z.feld(L, x, y, b, h, { titel = k.titel, wert = k.wert, zusatz = zusatz, zusatzFarbe = k.untenFarbe,
     farbe = k.wertFarbe or C.weiss, st = k.st, links = k.links })
   if n == 7 then                                         -- Knopf «AUF 0»: fragt immer nach
@@ -153,7 +153,7 @@ local function feld(w, L, Z, x, y, b, h, n, gross)
     -- grössere Tippfläche für den Finger (unsichtbar)
     if L.kompakt then Z.ziel(w, "auf0", x, y, b, h) else Z.ziel(w, "auf0", x, y + h * 0.45, b * 0.45, h * 0.55) end
   elseif n == 5 and w.v.zelle and not w.v.zellenFehlt then
-    -- Fall 1: Balken mit der Gesamtspannung; Fall 2: ein Balken je Zelle (tiefste gelb)
+    -- Fall 1: Balken mit der Gesamtspannung; Fall 2: ein Balken je Zelle (tiefste in der Akzentfarbe)
     local v, cfg = w.v, w.cfg
     local lv = Z.LEER_VOLL[cfg.akkuart] or Z.LEER_VOLL[1]
     local function anteil(u) return max(0, min(1, (u - lv[1]) / (lv[2] - lv[1]))) end
@@ -169,13 +169,13 @@ local function feld(w, L, Z, x, y, b, h, n, gross)
         local u = w.zn[i] or 0
         local hh = ph * (0.25 + 0.75 * anteil(u))
         Z.rechteck(bx + (i - 1) * sb, by + bh - ph, max(1, sb - 2), ph, C.spur)
-        Z.rechteck(bx + (i - 1) * sb, by + bh - hh, max(1, sb - 2), hh, i == v.zTiefI and (w.st.diff and w.st.diff > 0 and Z.stufenFarbe(w.st.diff, C.gelb) or C.gelb) or C.gruen)
+        Z.rechteck(bx + (i - 1) * sb, by + bh - hh, max(1, sb - 2), hh, i == v.zTiefI and (w.st.diff and w.st.diff > 0 and Z.stufenFarbe(w.st.diff, C.akzent) or C.akzent) or C.gruen)
       end
     else
       Z.rund(bx, by, bb, bh, 2 * s, C.spur)
       local f = anteil(v.zelle)
       if f > 0 then Z.rund(bx, by, max(2, bb * f), bh, 2 * s, fz) end
-      if v.uGes then Z.text(L, bx, by - max(9 * s, 7), Z.zahl(v.uGes, 1) .. "V", 11, C.titel, LEFT, bb) end
+      if v.uGes then Z.text(L, bx, by - max(9 * s, 7), Z.zahl(v.uGes, 1) .. " V", 11, C.titel, LEFT, bb) end
     end
   end
 end

@@ -1382,6 +1382,10 @@ function K.wecke(w)
       local A = w.studio.ansichten[w.L.W .. "x" .. w.L.H]
       if A == nil or ANSICHT.vorbereiten(w, w.L, STUDIO, A, 4) then w.kcNeu = nil end
     end
+    if w.seite == 1 and ANSICHT and STUDIO and w.L and w.studio then   -- 0.14.0: Werte der Studio-Plätze hier, nicht im paint
+      local A = w.studio.ansichten[w.L.W .. "x" .. w.L.H]
+      if A then ANSICHT.werte(w, w.L, Z, STUDIO, A) end
+    end
     if SEITE[w.seite] == nil then
       for i = 1, SEITEN do SEITE[i] = nil end
       collectgarbage()

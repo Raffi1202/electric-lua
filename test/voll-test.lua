@@ -212,7 +212,8 @@ for _, f in ipairs({ { 800, 480 }, { 480, 272 } }) do
         for _ = 1, 12 do
           T = T + 0.2
           messe(reg.wakeup, w)
-          w.v.sw1, w.v.sw2, w.phaseAnz = true, true, "Thermik lang"
+          NR = (NR or 0) + 1   -- jedes Bild ein neuer langer Text: Kürzen nie gemerkt (schlimmster Fall, kopf.lua 0.10.1)
+          w.v.sw1, w.v.sw2, w.phaseAnz = true, true, "STANDARD-FLUGPHASE LANG " .. NR
           local np = messe(reg.paint, w)
           if np > maxK then maxK, wo = np, string.format("%dx%d %s Kopf %s Seite %d", W, H, d == 2 and "hell" or "dunkel", k[1], seite) end
         end

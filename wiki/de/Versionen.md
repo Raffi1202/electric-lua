@@ -4,6 +4,7 @@
 
 Alle Änderungen stehen in [CHANGELOG.md](../../CHANGELOG.md). Versionen:
 
+- 0.14.0 (30.11.2026): selectable top bar, every call < 10,000 instructions / Kopfleiste wählbar, jeder Aufruf < 10 000 Befehle
 - 0.13.0 (30.11.2026): top bar like all Lua scripts, message line, safe saving in steps, < 10,000 instructions / Kopfzeile wie alle Luas, Meldezeile, sicheres Speichern in Schritten, < 10 000 Befehle
 - 0.12.1 (30.11.2026): review fixes (English terms RPM / TO 0, docs, tests) / Prüfbefunde (englische Begriffe, Doku, Tests)
 - 0.12.0 (30.11.2026): Ethos 26.2 look, alarm reason in header, MAX/MIN / Ethos-26.2-Erscheinungsbild, Alarmgrund im Kopf, MAX/MIN

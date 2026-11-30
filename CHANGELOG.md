@@ -3,17 +3,19 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
-## 0.14.0 (30 Nov 2026, not released yet)
+## 0.14.0 (30 Nov 2026, pre-release)
 
 - Selectable top bar (same module as all Lua scripts, `kopf.lua`): up to 3 pills on the left (state, flight mode,
   motor, switch 1, switch 2), up to 3 fields on the right (VFR, RSSI, LQ, receiver battery, radio battery, signal bars,
-  flight time, clock, model name, flight number), page counter always on the far right. Widget menu › Display ›
+  flight time, clock, model name, flight number), page counter always on the far right. Pill texts keep their size;
+  a text that does not fit is shortened at the end of the first word, otherwise cut with a dot. Widget menu › Display ›
   Header pill 1–3 / Header field 1–3. Default: State · Motor | VFR · Radio battery. Compact view unchanged.
 - New settings are stored in the model data file; existing settings and sensors are kept on update (storage format
   unchanged).
-- Tile contents of the values page are prepared in the background; the widget menu takes the Studio list texts and
-  sensor-search hints prepared in advance. Worst case (Mac): paint with top bar 8,623, Studio file p12 9,927,
-  widget menu 9,330, every call below 10,000.
+- Tile contents of the values page and the values of Lua-Studio fields are prepared in the background; the widget
+  menu takes the Studio list texts and sensor-search hints prepared in advance. Worst case (Mac, incl. the first
+  picture after a text change): paint with top bar 8,736, Studio file p12 8,602, wakeup 7,779, widget menu 9,330,
+  every call below 10,000.
 - Tests: load test with top bar settings (`voll-test`, `format2-test` with `KOPF=zeichen|texte`), update test from
   0.13.0 (`test/versions-update-test.lua`).
 

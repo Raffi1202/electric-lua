@@ -30,6 +30,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
   Grenzwerte. Ohne diese Datei läuft alles wie bisher.
 - **Schmuck (neu in 0.4.0, Lua-Studio-Format 2):** frei platzierte Texte, Linien und Rahmen. Symbole sind ab 0.8.0
   entfernt (ältere Dateien mit Symbolen laufen weiter, die Symbole werden still überlesen). Format-1-Dateien laufen unverändert.
+- **Neu in 0.14.0:** Kopfleiste wählbar (bis 3 Pillen und 3 Felder, z. B. VFR, Empfangsbalken, Flugzeit, Uhrzeit, Senderakku) im Widget-Menü › Anzeige; Seitenzähler immer rechts; jeder Aufruf unter 10 000 Befehlen.
 - **Neu in 0.13.0:** gleiche Kopfzeile wie alle Luas (Zustands-Pillen, Empfang, Seitenzähler), Grund von Alarm und Warnung in einer eigenen Zeile darunter; Laden und Speichern in kleinen Schritten und sicher; jeder Aufruf unter 10 000 Befehlen.
 - **Neu in 0.12.0:** Erscheinungsbild wie Ethos 26.2 (Farben der Seite und Kacheln, Akzentfarbe statt Blau), Alarmgrund im Klartext im roten Kopf, «MIN» statt «TIEF», neue Menüfolge (Flug direkt nach Akku).
 - **Neu in 0.11.0:** hell oder dunkel wie der Sender (System › Design), oder fest im Menü (Anzeige › Design).
@@ -46,7 +47,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
 
 ## Schnellstart in 5 Schritten
 
-1. `Electric-0.13.0.zip` aus dem neusten **Release** herunterladen (rechts auf der Repo-Seite unter «Releases»).
+1. `Electric-0.14.0.zip` aus dem neusten **Release** herunterladen (rechts auf der Repo-Seite unter «Releases»).
 2. Sender per USB anschliessen, am Sender **Ethos Suite** wählen, am Computer die **FrSky Suite** öffnen.
 3. Suite › **Lua-Bibliothek** › **Von lokaler ZIP installieren** › die ZIP wählen. Danach den Sender neu starten.
 4. Modell › Bildschirme › **+** › Layout **Vollbild** (oder mit Leisten) › ins Feld tippen › Widget **Electric**.
@@ -66,7 +67,7 @@ Einstellungen, Flüge und Zähler erhalten.
 | Versionen | [`CHANGELOG.md`](CHANGELOG.md) |
 | Texte der Sprachansagen | [`docs/Sprachansagen.md`](docs/Sprachansagen.md) |
 
-## Sender und Stand der Erprobung (Version 0.13.0, 30.11.2026)
+## Sender und Stand der Erprobung (Version 0.14.0, 30.11.2026)
 
 | Display | Sender | Stand |
 |---|---|---|
@@ -101,7 +102,7 @@ Einstellungen, Flüge und Zähler erhalten.
 - Die Sprachansagen wurden mit Version 0.1.2 abgehört.
 
 **Noch nicht am echten Sender geprüft:**
-- alles Neue seit Version 0.5.0 (bis 0.13.0 nur Simulator und Mac-Tests).
+- alles Neue seit Version 0.5.0 (bis 0.14.0 nur Simulator und Mac-Tests).
 - jeder Menüpunkt einzeln
 - Zeilen der Flugliste in der Kompaktansicht antippen
 - Studio-Platz mit Sensor, Ton bei Studio-Alarm ohne Ansage (0.3.2)

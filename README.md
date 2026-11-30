@@ -26,6 +26,7 @@ Display, menu and voice are in German and English.
 - **Sensors** are assigned automatically on first start. What you choose by hand stays.
 - **Lua-Studio:** a settings file per model from the PC app Lua-Studio designs the display freely (boxes with number,
   gauge, bar, graph or status, own colours; symbols removed from 0.8.0) and sets settings and limits. Without this file everything works as before.
+- **New in 0.14.0:** selectable top bar (up to 3 pills and 3 fields, e.g. VFR, signal bars, flight time, clock, radio battery) in the widget menu › Display; page counter always on the right; every call below 10,000 instructions.
 - **New in 0.13.0:** same top bar as all Lua scripts (status pills, signal, page counter), alarm and warning reason in its own line under it; loading and saving in small steps and safely; every call below 10,000 instructions.
 - **New in 0.12.0:** look like Ethos 26.2 (page and tile colours, accent colour instead of blue), alarm reason in plain text in the red top bar, «MIN» instead of «LOW», new menu order (Flight right after Battery).
 - **New in 0.11.0:** light or dark like the radio (System › General), or fixed in the menu (Display › Theme).
@@ -37,12 +38,12 @@ Display, menu and voice are in German and English.
 - **New in 0.5.0:** «alarm also with motor off» per value (menu and Lua-Studio, on by default), memory is freed on model
   change (about 5 KB stay instead of over 100 KB), the Studio file loads faster and shows «Loading Studio file ...».
 
-**Status:** public pre-release (public beta). 0.13.0 is tested in the Ethos simulator and with Mac tests; the transmitter test on the
+**Status:** public pre-release (public beta). 0.14.0 is tested in the Ethos simulator and with Mac tests; the transmitter test on the
 X18RS follows. Use at your own risk. License: GPL-3.0, see below.
 
 ## Quick start
 
-1. Download `Electric-0.13.0.zip` from the latest **release**.
+1. Download `Electric-0.14.0.zip` from the latest **release**.
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or with bars) › tap the field › widget **Electric**.

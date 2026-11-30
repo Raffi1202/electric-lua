@@ -102,20 +102,15 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     w.kcNeu = true
     return
   end
-  local x, eh, dez, name = ST.wert(w, q.w, q.art, q.s, w.sp)
-  local u = q.art == "lua" and ST.WERTE[q.s].u
-  local st = u and w.st[u] or w.studio.st[q.w]
-  local fg = farbeVon(q, st, x, C)
-  -- 0.12.0: Schriftfarbe getrennt von der Flächenfarbe (Grün/Orange/Rot im Hellen dunkler, Akzent hell = Orange)
-  local tf = fg
-  if fg == C.rot then tf = C.sRot elseif fg == C.orange then tf = C.sOrange elseif fg == C.gruen then tf = C.sGruen end
+  -- 0.14.0: Wert, Farben und Texte kommen aus A.werte (wakeup); fehlen sie noch, nur die leere Kachel
+  if not k.dz then
+    kachel(Z, L, q, nil, C)
+    return
+  end
+  local x, dez, st, fg, tf, fehlt, wert, zt, anteil = k.x, k.dez, k.st, k.fg, k.tf, k.fehlt, k.wert, k.zt, k.an
   kachel(Z, L, q, st, C)
   local titel, th, pad, tx, tb, tcx, lo, hi, gth = k.titel, k.th, k.pad, k.tx, k.tb, k.tcx, k.lo, k.hi, k.gth
-  eh = k.e2
-  local fehlt = (q.art == "sensor" or q.art == "kanal") and w.studio.quellen[q.w] == false
-  local wert = fehlt and "---" or zahlText(Z, x, dez, eh, q.s)
-  local zt = zusatzText(w, q, Z, dez, eh)
-  local anteil = x and max(0, min(1, (x - lo) / (hi - lo))) or nil
+  local eh = k.e2
   local d = q.darst
 
   if d == "status" then
@@ -256,6 +251,32 @@ function A.vorbereiten(w, L, ST, ans, n)
     end
   end
   return true
+end
+
+-- 0.14.0: veränderliche Werte aller vorbereiteten Plätze (Wert, Stufe, Farben, Wert- und Zusatztext, Anteil) im
+-- wakeup rechnen, der paint zeichnet nur (Befehlsgrenze mit Kopfleiste). Aufruf im Bild-Takt nach A.vorbereiten.
+function A.werte(w, L, Z, ST, ans)
+  for _, q0 in ipairs(ans.plaetze) do
+    local q = kurz(L, q0)
+    local k = q.kc
+    if q.art ~= "leer" and k and k.L == L and k.SY == w.sym and k.sp == w.sp then
+      local C = q.dg and Z.CD or Z.C
+      local x, _, dez = ST.wert(w, q.w, q.art, q.s, w.sp)
+      local u = q.art == "lua" and ST.WERTE[q.s].u
+      local st = u and w.st[u] or w.studio.st[q.w]
+      local fg = farbeVon(q, st, x, C)
+      -- 0.12.0: Schriftfarbe getrennt von der Flächenfarbe (Grün/Orange/Rot im Hellen dunkler, Akzent hell = Orange)
+      local tf = fg
+      if fg == C.rot then tf = C.sRot elseif fg == C.orange then tf = C.sOrange elseif fg == C.gruen then tf = C.sGruen end
+      local eh = k.e2
+      local fehlt = (q.art == "sensor" or q.art == "kanal") and w.studio.quellen[q.w] == false
+      k.x, k.dez, k.st, k.fg, k.tf, k.fehlt = x, dez, st, fg, tf, fehlt
+      k.wert = fehlt and "---" or zahlText(Z, x, dez, eh, q.s)
+      k.zt = zusatzText(w, q, Z, dez, eh)
+      k.an = x and max(0, min(1, (x - k.lo) / (k.hi - k.lo))) or nil
+      k.dz = true
+    end
+  end
 end
 
 function A.zeichne(w, L, Z, ans, ST)

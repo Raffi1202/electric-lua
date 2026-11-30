@@ -110,7 +110,8 @@ local function lauf(datei, fenster)
       local c = w.cfg
       c.kp1, c.kp2, c.kp3, c.kf1, c.kf2, c.kf3 = kv[1], kv[2], kv[3], kv[4], kv[5], kv[6]
       c.sw1Name, c.sw2Name = "Schlepp", "Bremse"
-      w.v.sw1, w.v.sw2, w.phaseAnz = true, true, "Thermik lang"
+      NR = (NR or 0) + 1   -- jedes Bild ein neuer langer Text: Kürzen nie gemerkt
+      w.v.sw1, w.v.sw2, w.phaseAnz = true, true, "STANDARD-FLUGPHASE LANG " .. NR
     end
     local np, okP = messe(K.zeichne, w)
     if not (okW and okP) then absturz = true end

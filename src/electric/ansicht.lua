@@ -65,8 +65,9 @@ local function imTitel(titel, eh)
   return (" " .. titel .. " "):find("[%s%(%[]" .. e .. "[%s%)%]%%]") ~= nil
 end
 
-local function zeichnePlatz(w, L, Z, q, ST, i)
-  local C = q.dg and Z.CD or Z.C                   -- 0.11.2: eigener dunkler Hintergrund im Hellen: dunkle Tabelle
+-- 0.7.3: die reservierte Flüge-Taste im Vollbild 800 × 480 (x 8–240, y 432–472) überdeckt keinen Platz: Platz kürzen.
+-- 0.13.0: eigene Funktion, damit Vorbereiten (wakeup) und Zeichnen denselben Platz verwenden.
+local function kurz(L, q)
   -- 0.7.3: die reservierte Flüge-Taste im Vollbild 800 × 480 (x 8–240, y 432–472) überdeckt keinen Platz: Platz kürzen
   if L.W == 800 and L.H == 480 and q.x < 240 and q.y + q.h > 428 and q.x + q.b > 8 then
     local k = q.kurzQ
@@ -85,8 +86,22 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     end
     q = k
   end
+  return q
+end
+
+local function zeichnePlatz(w, L, Z, q, ST, i)
+  local C = q.dg and Z.CD or Z.C                   -- 0.11.2: eigener dunkler Hintergrund im Hellen: dunkle Tabelle
+  q = kurz(L, q)
   local x0, y0, b, h = q.x, q.y, q.b, q.h
   if q.art == "leer" then kachel(Z, L, q, nil, C) return end
+  -- 0.13.0: feste Werte des Platzes kommen aus A.vorbereiten (wakeup). Fehlen sie noch (kurz nach Laden, neue
+  -- Fenstergrösse, Sprache): nur die leere Kachel und im wakeup vorbereiten lassen (Befehlsgrenze paint).
+  local k = q.kc
+  if k == nil or k.L ~= L or k.SY ~= w.sym or k.sp ~= w.sp then
+    kachel(Z, L, q, nil, C)
+    w.kcNeu = true
+    return
+  end
   local x, eh, dez, name = ST.wert(w, q.w, q.art, q.s, w.sp)
   local u = q.art == "lua" and ST.WERTE[q.s].u
   local st = u and w.st[u] or w.studio.st[q.w]
@@ -95,44 +110,16 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
   local tf = fg
   if fg == C.rot then tf = C.sRot elseif fg == C.orange then tf = C.sOrange elseif fg == C.gruen then tf = C.sGruen end
   kachel(Z, L, q, st, C)
-  local titel = q.titel or name
-  local th = min(18, max(9, h * 0.2))                   -- Titelhöhe in Pixeln
-  local pad = max(4, floor(6 * L.s))
-  -- Format 2 (studio_symbole.lua): Symbol und fette Einheit oben links, Titel rückt ein; Einheit am Wert nur, wenn
-  -- die Referenz es so sagt. Bei Flugzeit und Status gibt es keine Einheit.
-  local ein, amWert = 0, true
-  local SY = w.sym
-  if SY and q.roh then
-    local zeitOderStatus = q.s == "flugzeit" or q.darst == "status"
-    -- 0.7.3 (Sendertest 22.11.): keine grosse, fette Einheit im Kopf. «fett» gilt wie «Einheit am Wert» (klein);
-    -- steht die Einheit schon im Titel (z. B. «Akku %»), entfällt sie ganz.
-    local r = q.rohK
-    if r == nil then
-      r = {}
-      for k, v in pairs(q.roh) do r[k] = v end
-      if r.einheitZeigen == "fett" then r.einheitZeigen = true end
-      q.rohK = r
-    end
-    r._einheit = nil
-    local sf = tf
-    if q.darst == "status" then sf = (q.s == "motor" and x == 1) and C.sGruen or C.grau end
-    ein, amWert = SY.platz(r)                         -- 0.8.0: ohne Symbole, nur noch «Einheit am Wert ja/nein»
-    if not amWert or zeitOderStatus or (eh ~= "" and imTitel(titel, eh)) then eh = "" end
-  end
-  local tx = max(pad, ein)                              -- Titel links: Abstand vom Rand des Platzes
-  local tb = max(8, b - tx - pad)                       -- Titel links: verfügbare Breite (nie negativ)
+  local titel, th, pad, tx, tb, tcx, lo, hi, gth = k.titel, k.th, k.pad, k.tx, k.tb, k.tcx, k.lo, k.hi, k.gth
+  eh = k.e2
   local fehlt = (q.art == "sensor" or q.art == "kanal") and w.studio.quellen[q.w] == false
-  local tcx = x0 + (tx + b - pad) / 2                   -- Titel mittig: Mitte der freien Breite
   local wert = fehlt and "---" or zahlText(Z, x, dez, eh, q.s)
   local zt = zusatzText(w, q, Z, dez, eh)
-  local lo = q.min or (q.art == "lua" and ST.WERTE[q.s][4]) or 0
-  local hi = q.max or (q.art == "lua" and ST.WERTE[q.s][5]) or 100
-  if hi <= lo then hi = lo + 1 end
   local anteil = x and max(0, min(1, (x - lo) / (hi - lo))) or nil
   local d = q.darst
 
   if d == "status" then
-    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gr(L, th), C.titel, LEFT, tb)
+    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gth, C.titel, LEFT, tb)
     local t, f = nil, C.grau
     if q.s == "motor" and x ~= nil then
       t, f = (x == 1) and w.T.scharf or w.T.motorAus, (x == 1) and C.sGruen or C.grau
@@ -140,7 +127,7 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     Z.wert(L, x0 + b / 2, y0 + (h + th) / 2 + pad / 2, t, gr(L, min(h * 0.4, 34)), f, CENTERED, b - 2 * pad, true)
 
   elseif d == "ring" then
-    Z.text(L, tcx, y0 + pad + th / 2, titel, gr(L, th), st == 2 and C.titelAlarm or C.titel, CENTERED, tb)
+    Z.text(L, tcx, y0 + pad + th / 2, titel, gth, st == 2 and C.titelAlarm or C.titel, CENTERED, tb)
     local zh = zt and th or 0
     local r = min(b * 0.42, (h - th - zh - 3 * pad) * 0.5)
     local cx, cy = x0 + b / 2, y0 + pad + th + pad + r
@@ -150,20 +137,20 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     local zahl = fehlt and "---" or (x ~= nil and (q.s == "flugzeit" and Z.zeit(x) or Z.zahl(x, dez)) or nil)
     Z.wert(L, cx, cy - r * 0.08, zahl, gr(L, r * 0.62), st and st > 0 and tf or C.weiss, CENTERED, 2 * ri - 4, true)
     if eh ~= "" and q.s ~= "flugzeit" then Z.text(L, cx, cy + r * 0.38, eh, gr(L, max(8, r * 0.2)), C.titel, CENTERED, 2 * ri - 4, true) end
-    if zt then Z.text(L, cx, y0 + h - pad - th / 2, zt, gr(L, th), C.gelb, CENTERED, b - 2 * pad, true) end
+    if zt then Z.text(L, cx, y0 + h - pad - th / 2, zt, gth, C.gelb, CENTERED, b - 2 * pad, true) end
 
   elseif d == "balken_w" then
-    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gr(L, th), C.titel, LEFT, max(8, b * 0.5 - (tx - pad)))
+    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gth, C.titel, LEFT, max(8, b * 0.5 - (tx - pad)))
     local bh = max(6, floor(h * 0.22))
     local by = y0 + h - pad - bh - (zt and th or 0)
     local vh = by - (y0 + pad + th) - pad
     Z.wert(L, x0 + b - pad, y0 + pad + th / 2 + max(0, vh - th) / 2, wert, gr(L, max(th, min(vh + th, 44))), tf, RIGHT, b * 0.55, true)
     Z.rund(x0 + pad, by, b - 2 * pad, bh, 3, C.spur)
     if anteil and anteil > 0 then Z.rund(x0 + pad, by, max(2, (b - 2 * pad) * anteil), bh, 3, fg) end
-    if zt then Z.text(L, x0 + b - pad, y0 + h - pad - th / 2, zt, gr(L, th), C.gelb, RIGHT, b - 2 * pad) end
+    if zt then Z.text(L, x0 + b - pad, y0 + h - pad - th / 2, zt, gth, C.gelb, RIGHT, b - 2 * pad) end
 
   elseif d == "balken_s" then
-    Z.text(L, tcx, y0 + pad + th / 2, titel, gr(L, th), C.titel, CENTERED, tb)
+    Z.text(L, tcx, y0 + pad + th / 2, titel, gth, C.titel, CENTERED, tb)
     local vh = min(30, max(12, h * 0.16))
     local zh = zt and th or 0
     local bt = y0 + 2 * pad + th
@@ -175,10 +162,10 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
       if anteil and anteil > 0 then local f = max(2, bhoch * anteil) Z.rund(bx, bt + bhoch - f, bb, f, 3, fg) end
     end
     Z.wert(L, x0 + b / 2, y0 + h - pad - zh - vh / 2, wert, gr(L, vh), tf, CENTERED, b - 2 * pad, true)
-    if zt then Z.text(L, x0 + b / 2, y0 + h - pad - th / 2, zt, gr(L, th), C.gelb, CENTERED, b - 2 * pad) end
+    if zt then Z.text(L, x0 + b / 2, y0 + h - pad - th / 2, zt, gth, C.gelb, CENTERED, b - 2 * pad) end
 
   elseif d == "kurve" then
-    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gr(L, th), C.titel, LEFT, max(8, b * 0.5 - (tx - pad)))
+    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gth, C.titel, LEFT, max(8, b * 0.5 - (tx - pad)))
     Z.wert(L, x0 + b - pad, y0 + pad + th / 2, wert, gr(L, th * 1.3), tf, RIGHT, b * 0.48, true)
     local px, py, pb, ph = x0 + pad, y0 + 2 * pad + th, b - 2 * pad, h - 3 * pad - th - (zt and th or 0)
     if ph > 4 then
@@ -204,18 +191,71 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
         end
       end
     end
-    if zt then Z.text(L, x0 + b - pad, y0 + h - pad - th / 2, zt, gr(L, th), C.gelb, RIGHT, b - 2 * pad) end
+    if zt then Z.text(L, x0 + b - pad, y0 + h - pad - th / 2, zt, gth, C.gelb, RIGHT, b - 2 * pad) end
 
   else                                                   -- "zahl"
-    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gr(L, th), st == 2 and C.titelAlarm or C.titel, LEFT, tb)
+    Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gth, st == 2 and C.titelAlarm or C.titel, LEFT, tb)
     local vy = y0 + pad + th + (h - 2 * pad - th - (zt and th or 0)) / 2
     Z.wert(L, x0 + b - pad, vy, wert, gr(L, min(h * 0.42, 52)), tf, RIGHT, b - 2 * pad, true)
-    if zt then Z.text(L, x0 + b - pad, y0 + h - pad - th / 2, zt, gr(L, th), C.gelb, RIGHT, b - 2 * pad) end
+    if zt then Z.text(L, x0 + b - pad, y0 + h - pad - th / 2, zt, gth, C.gelb, RIGHT, b - 2 * pad) end
   end
 
   -- antippbar wie im eingebauten Standard
   if q.w == "lua:fluege" then Z.ziel(w, "seite2", x0, y0, b, h)
   elseif q.w == "lua:verbraucht" then Z.ziel(w, "auf0", x0, y0, b, h) end
+end
+
+-- 0.13.0: feste Werte eines Platzes (Titel, Abstände, Einheit im Titel, Grenzen) einmal rechnen, im wakeup.
+local function berechne(w, L, q, ST)
+  local x0, b, h = q.x, q.b, q.h
+  local _, eh, _, name = ST.wert(w, q.w, q.art, q.s, w.sp)
+  eh = eh or ""
+  local SY = w.sym
+  local k = { L = L, SY = SY, sp = w.sp }
+  local titel = q.titel or name
+  local th = min(18, max(9, h * 0.2))                   -- Titelhöhe in Pixeln
+  local pad = max(4, floor(6 * L.s))
+  -- Format 2 (studio_symbole.lua): Symbol und fette Einheit oben links, Titel rückt ein; Einheit am Wert nur, wenn
+  -- die Referenz es so sagt. Bei Flugzeit und Status gibt es keine Einheit.
+  local ein, amWert = 0, true
+  if SY and q.roh then
+    local zeitOderStatus = q.s == "flugzeit" or q.darst == "status"
+    -- 0.7.3 (Sendertest 22.11.): keine grosse, fette Einheit im Kopf. «fett» gilt wie «Einheit am Wert» (klein);
+    -- steht die Einheit schon im Titel (z. B. «Akku %»), entfällt sie ganz.
+    local r = q.rohK
+    if r == nil then
+      r = {}
+      for n2, v in pairs(q.roh) do r[n2] = v end
+      if r.einheitZeigen == "fett" then r.einheitZeigen = true end
+      q.rohK = r
+    end
+    r._einheit = nil
+    ein, amWert = SY.platz(r)                         -- 0.8.0: ohne Symbole, nur noch «Einheit am Wert ja/nein»
+    if not amWert or zeitOderStatus or (eh ~= "" and imTitel(titel, eh)) then eh = "" end
+  end
+  local tx = max(pad, ein)                              -- Titel links: Abstand vom Rand des Platzes
+  local tb = max(8, b - tx - pad)                       -- Titel links: verfügbare Breite (nie negativ)
+  local tcx = x0 + (tx + b - pad) / 2                   -- Titel mittig: Mitte der freien Breite
+  local lo = q.min or (q.art == "lua" and ST.WERTE[q.s][4]) or 0
+  local hi = q.max or (q.art == "lua" and ST.WERTE[q.s][5]) or 100
+  if hi <= lo then hi = lo + 1 end
+
+  k.titel, k.th, k.pad, k.e2, k.tx, k.tb, k.tcx, k.lo, k.hi, k.gth = titel, th, pad, eh, tx, tb, tcx, lo, hi, gr(L, th)
+  q.kc = k
+end
+
+-- Bis zu n Plätze der Ansicht vorbereiten; true = alle fertig.
+function A.vorbereiten(w, L, ST, ans, n)
+  for _, q0 in ipairs(ans.plaetze) do
+    local q = kurz(L, q0)
+    local k = q.kc
+    if q.art ~= "leer" and (k == nil or k.L ~= L or k.SY ~= w.sym or k.sp ~= w.sp) then
+      if n <= 0 then return false end
+      berechne(w, L, q, ST)
+      n = n - 1
+    end
+  end
+  return true
 end
 
 function A.zeichne(w, L, Z, ans, ST)

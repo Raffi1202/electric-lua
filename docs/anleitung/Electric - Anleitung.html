@@ -48,7 +48,7 @@
 <body>
 
 <h1>Electric</h1>
-<div class="unter">Anzeige für Elektroflieger · Anleitung · Version 0.12.1 · Stand 30.11.2026</div>
+<div class="unter">Anzeige für Elektroflieger · Anleitung · Version 0.13.0 · Stand 30.11.2026</div>
 
 <div class="bild schmal">
   <img src="../bilder-simulator/Electric - Sim 800x480 04 Normal.png" alt="Electric auf dem Sender">
@@ -71,7 +71,7 @@ Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Ak
   <li>Ein Elektromodell mit Telemetrie, die Sensoren schon gesucht (Modell › Telemetrie › Sensoren suchen).
       Nötig ist mindestens die Akkuspannung; Strom, Verbrauch, Drehzahl, Temperatur, Höhe, Speed und Zellensensor sind freiwillig.</li>
   <li>Einen Computer mit der FrSky Suite und ein USB-Kabel.</li>
-  <li>Die Datei <code>Electric-0.12.1.zip</code>. Sie liegt neben dieser Anleitung in <code>Electric-0.12.1-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
+  <li>Die Datei <code>Electric-0.13.0.zip</code>. Sie liegt neben dieser Anleitung in <code>Electric-0.13.0-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
 </ul>
 
 <h2>2. Installieren</h2>
@@ -80,7 +80,7 @@ Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Ak
   <li>Am Sender erscheint eine Auswahl. Wähle <b>Ethos Suite</b>.</li>
   <li>Öffne am Computer die <b>FrSky Suite</b>. Der Sender wird oben angezeigt.</li>
   <li>Klicke auf <b>Lua-Bibliothek</b>, dann auf <b>Von lokaler ZIP installieren</b>.</li>
-  <li>Wähle die Datei <code>Electric-0.12.1.zip</code>. Die Suite kopiert alles an den richtigen Ort.</li>
+  <li>Wähle die Datei <code>Electric-0.13.0.zip</code>. Die Suite kopiert alles an den richtigen Ort.</li>
   <li>Ziehe das Kabel ab und starte den Sender neu.</li>
 </ol>
 <p class="klein">Ohne Suite: Sender als «USB-Speicher» anschliessen und den Ordner <code>electric</code> aus der ZIP in den
@@ -148,7 +148,7 @@ Spannung. Steht sie auf 0 (automatisch) und es gibt keinen Zellensensor, steht i
 </div>
 <table>
   <tr><th style="width:9mm">Nr.</th><th>Was du siehst</th><th>Was es bedeutet</th></tr>
-  <tr><td><span class="n">1</span></td><td>Modellname, Kopfzeile</td><td>Name des Modells im Sender. Die Kopfzeile wird <span class="orange">orange</span> bei einer Warnung und <span class="rot">rot</span> bei einem Alarm. Bei einem Alarm steht im roten Kopf statt des Modellnamens der Alarmgrund im Klartext (z. B. «AKKU TIEF», «REGLER HEISS», «EMPFANG»), in der Kompaktansicht rechts neben der Flugzeit.</td></tr>
+  <tr><td><span class="n">1</span></td><td>Kopfzeile und Meldezeile</td><td>Statusleiste oben wie bei allen Luas: Pillen für Zustand (OK, WARNUNG, ALARM, KEINE DATEN), Flugphase, SCHARF / MOTOR AUS und eigene Schalter; rechts Modellname, Flugzeit, Empfang, Senderakku und Seitenzähler («Werte 1/2»). Darunter erscheint bei einer Warnung eine orange, bei einem Alarm eine rote Meldezeile mit dem Grund im Klartext (z. B. «AKKU TIEF»), sonst für Hinweise.</td></tr>
   <tr><td><span class="n">2</span></td><td>Flugzeit</td><td>Dauer des laufenden Flugs in Minuten:Sekunden. Sie läuft nur, solange der Motor an ist.</td></tr>
   <tr><td><span class="n">3</span></td><td>SCHARF / MOTOR AUS</td><td>Stellung des Motorschalters (nur wenn einer eingestellt ist). Links davon erscheinen deine eigenen Schalter als grüne Pille, solange sie eingeschaltet sind (z. B. «FAHRWERK»). Ist zu wenig Platz, fällt die vordere weg.</td></tr>
   <tr><td><span class="n">4</span></td><td>Balken, Akkusymbol</td><td>Empfangsstärke (RSSI) in vier Stufen und der Akku des Senders.</td></tr>
@@ -369,7 +369,7 @@ beim Laden des Modells.</p>
   <div><img src="../bilder-simulator/Electric - Sim 480x320 06 Alarm.png" alt="480x320"><div class="t">480 × 320 (X18): gekürzte Titel</div></div>
   <div><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Englisch"><div class="t">Englisch: Sprache im Menü oder wie der Sender</div></div>
 </div>
-<p class="klein">Electric Version 0.12.1 · 30.11.2026</p>
+<p class="klein">Electric Version 0.13.0 · 30.11.2026</p>
 
 </body>
 </html>

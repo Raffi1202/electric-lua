@@ -21,6 +21,7 @@ local AUS_S = 3.0      -- s: so lange muss sie weg sein, bis die Warnung geht
 local ANSAGE_ABSTAND = 3.0
 local DAUER_S = 60     -- s: Zähler höchstens so oft in die Datei schreiben
 local AKKU_WEG_S = 30  -- s: so lange ohne Telemetrie gilt als Akkuwechsel
+local FLUG_HAPPEN = 5  -- so viele Flüge je wakeup aus der Datei zerlegen (Befehlsgrenze, 0.12.3)
 local SLOP = 14        -- Pixel: ab hier gilt eine Bewegung als Wisch
 local GROSS = 1e7      -- Werte darüber gelten als unplausibel
 -- Glaubhafter Bereich je Messwert: was ausserhalb liegt, gilt als «kein Wert» (Strich).
@@ -692,14 +693,16 @@ local function warnungen(w, now)
   end
   w.stufe = stx
   -- 0.12.0: Alarmgrund im Klartext für den roten Kopf (erster aktiver Alarm; Studio-Grenzen ohne Ansage: «ALARM»)
+  -- 0.13.0: dasselbe für Warnungen; w.meldText steht in der Meldezeile unter dem Kopf (Bauart 1)
   local ag = nil
-  if stx == 2 then
+  if stx > 0 then
     for i = 1, n do
       local m = w.aktiv[i]
-      if m.stufe == 2 then ag = (m.wav and w.T["g_" .. m.wav]) or w.T.g_alarm break end
+      if m.stufe == stx then ag = (m.wav and w.T["g_" .. m.wav]) or (stx == 2 and w.T.g_alarm or w.T.warnung) break end
     end
   end
-  w.alarmGrund = ag
+  w.meldText = ag
+  w.alarmGrund = stx == 2 and ag or nil
   if stx == 2 then
     w.zustand = "alarm"
   elseif stx == 1 then
@@ -796,12 +799,21 @@ end
 -- 8 tiefste Zelle, 9 max. Höhe, 10 max. Speed, 11 Akku % am Ende. Der laufende Flug (w.akt) hat dazu
 -- pause, mahLetzt und still.
 
+-- Noch nicht zerlegte Flüge (Häppchen-Lesen läuft) jetzt ganz zerlegen, damit Anhängen, Löschen und Nachrücken
+-- auf der vollständigen, richtig geordneten Liste arbeiten (Bauweise Glider 0.9.2)
+local function restZerlegen(w)
+  if not w.listeRoh then return end
+  local ok, F = pcall(lade, "felder.lua")
+  if not (ok and pcall(F.flugHappen, w, 99)) then w.listeRoh = nil end
+end
+
 local function flugEnde(w)
   local a = w.akt
   w.akt = nil
   if w.dialog == "flug" then w.dialog = nil end
   w.tB = 0
   if a == nil or a[1] == nil then return end
+  restZerlegen(w)
   local r = {}
   for i = 1, w.FLUG_N do r[i] = a[i] end
   local l = w.liste
@@ -815,6 +827,7 @@ local function flugLoeschen(w, nr)
   nr = gut(nr)
   if nr == nil then return false end
   nr = floor(nr)
+  restZerlegen(w)
   local weg = false
   if w.akt and w.akt[1] == nr then
     w.akt, weg = nil, true
@@ -832,7 +845,7 @@ local function flugLoeschen(w, nr)
   if not weg then return false end
   w.dauer.fluege = max(0, (w.dauer.fluege or 0) - 1)
   for _, r in ipairs(w.liste) do
-    if r[1] and r[1] > nr then r[1] = r[1] - 1 end
+    if r[1] and r[1] > nr then r[1], r.txt = r[1] - 1, nil end   -- Nummer neu: gemerkten Dateitext neu bauen
   end
   if w.akt and w.akt[1] and w.akt[1] > nr then w.akt[1] = w.akt[1] - 1 end
   w.dateiOffen, w.dateiJetzt = true, true
@@ -1204,24 +1217,49 @@ function K.wecke(w)
     if TEST and TEST.suche and not w.testSuche then w.testSuche, w.suche, w.suchJob = true, "menue", nil end
     if w.hinweis and now >= w.hinweisBis then w.hinweis = nil end
     end
-    local faellig = w.dateiOffen and (w.dateiJetzt or now - (w.tDatei or -100) >= 2)
+    -- >>> Laden/Speichern in Schritten (0.12.3, Bauweise Glider 0.9.2) >>>
+    -- Die schwere Runde macht genau eine Dateiarbeit: erst die gelesenen Flüge in Häppchen zerlegen (FLUG_HAPPEN je
+    -- Aufruf), dann schreiben in Schritten (1 felder.lua laden, 2/3/4 je ein Drittel der Einstellungen, 5 Zähler und
+    -- Flüge, 6 Datei schreiben). Nie Häppchen und Schreiben im selben Aufruf, nie zusammen mit Studio oder Suche.
+    local faellig = w.listeRoh or w.schreibS or (w.dateiOffen and (w.dateiJetzt or now - (w.tDatei or -100) >= 2))
     if not schwerRunde and (faellig or w.suche) then w.schwerDran = true end
-    -- Datei schreiben: sofort nach einer Rückfrage, sonst frühestens 2 s nach dem letzten Schreiben
-    if schwerRunde and faellig and w.dateiF == nil then   -- 0.10.0: erst laden, schreiben in der nächsten schweren Runde
+    if schwerRunde and w.listeRoh then
       local ok, F = pcall(lade, "felder.lua")
-      w.dateiF = ok and F or false
+      if not (ok and pcall(F.flugHappen, w, FLUG_HAPPEN)) then w.listeRoh = nil end
     elseif schwerRunde and faellig then
-      w.dateiOffen, w.dateiJetzt, w.tDatei = false, false, now
-      local F = w.dateiF
-      w.dateiF = nil
-      local okS, erfolg = false, false
-      if F then okS, erfolg = pcall(F.schreibeDatei, w) end
-      if not (okS and erfolg) then
-        if not w.dateiFehler then print(tostring(w.name) .. ": Fehler: Datei konnte nicht geschrieben werden") end
-        w.dateiFehler = true
-        w.fehler = "Datei schreiben"
+      local s, Fs, ok, x = w.schreibS or 1, w.schreibF, false, nil
+      if s == 1 then
+        w.dateiOffen, w.dateiJetzt, w.tDatei = false, false, now
+        ok, Fs = pcall(lade, "felder.lua")
+        if ok then ok = pcall(Fs.feld, "modell") end            -- Verzeichnis jetzt bauen
+        w.schreibF, w.schreibS = ok and Fs or nil, ok and 2 or 9
+      elseif s == 2 then
+        ok, x = pcall(Fs.zeilen, w, 1)
+        w.schreibZ, w.schreibS = ok and x or nil, ok and 3 or 9
+      elseif s == 3 then
+        ok = pcall(Fs.zeilen, w, 2, w.schreibZ)
+        w.schreibS = ok and 4 or 9
+      elseif s == 4 then
+        ok = pcall(Fs.zeilen, w, 5, w.schreibZ)
+        w.schreibS = ok and 5 or 9
+      elseif s == 5 then
+        ok, x = pcall(Fs.zeilen, w, 3, w.schreibZ)
+        w.schreibT, w.schreibZ, w.schreibS = ok and x or nil, nil, ok and 6 or 9
+      else                                                       -- 6 schreiben, 9 vorher fehlgeschlagen
+        local okS, erfolg = false, false
+        if s == 6 and Fs and w.schreibT then okS, erfolg = pcall(Fs.schreibeText, w.schreibT) end
+        w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
+        if not (okS and erfolg) then
+          if not w.dateiFehler then print(tostring(w.name) .. ": Fehler: Datei konnte nicht geschrieben werden") end
+          w.dateiFehler = true
+          w.fehler = "Datei schreiben"
+        elseif w.dateiFehler then
+          w.dateiFehler = nil                                    -- wieder gespeichert: rote Fehlerzeile weg
+          if w.fehler == "Datei schreiben" then w.fehler = nil end
+        end
       end
     end
+    -- <<< Laden/Speichern in Schritten <<<
     -- Sensorsuche in Schritten (Ethos begrenzt die Befehle je Aufruf): ein Schritt je wakeup, bis sie fertig ist.
     -- Erster Start ohne gespeicherte Einstellungen: automatisch, sobald Telemetrie da ist (alle 5 s, höchstens 10-mal).
     if schwerRunde and not faellig and w.suche and w.schwer then
@@ -1288,6 +1326,11 @@ function K.wecke(w)
       if Z.design(hell) then w.farbNeu = true end    -- 0.11.1: Studio-Farben neu umrechnen
     end
     if w.farbNeu then studioFarben(w) end
+    -- 0.13.0: feste Werte der Studio-Plätze in Häppchen vorbereiten (ansicht.lua A.vorbereiten), nicht im paint
+    if w.kcNeu and ANSICHT and STUDIO and w.L and w.studio then
+      local A = w.studio.ansichten[w.L.W .. "x" .. w.L.H]
+      if A == nil or ANSICHT.vorbereiten(w, w.L, STUDIO, A, 4) then w.kcNeu = nil end
+    end
     if SEITE[w.seite] == nil then
       for i = 1, SEITEN do SEITE[i] = nil end
       collectgarbage()
@@ -1415,7 +1458,7 @@ local function aktion(w, id, arg, now)
     w.wahl = arg
   elseif id == "loeschen" and w.wahl then
     w.dialog = "loeschen"
-  elseif id == "liste" and (#w.liste > 0 or (w.akt and w.akt[1])) then
+  elseif id == "liste" and (#w.liste > 0 or w.listeRoh or (w.akt and w.akt[1])) then
     w.dialog = "liste"
   elseif id == "ja_loeschen" then
     w.dialog = nil
@@ -1448,6 +1491,7 @@ local function aktion(w, id, arg, now)
   elseif id == "ja_liste" then
     w.dialog = nil
     w.liste, w.wahl, w.dauer.fluege, w.oben = {}, nil, 0, 0
+    w.listeRoh = nil                              -- auch noch nicht zerlegte Flüge
     if w.akt and w.akt[1] then w.akt, w.flugSperre = nil, true end
     hinweis(w, T.listeWeg, now)
     w.dateiOffen, w.dateiJetzt = true, true
@@ -1559,6 +1603,7 @@ end
 
 function K.lies(w)
   local F = lade("felder.lua")
+  w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil   -- laufendes Schreiben gehört zum alten Stand
   w.gelesen = F.lies(w)
   if w.datenAlt then w.dateiOffen = true end      -- aus scripts/elektro übernommen: gleich in den neuen Ordner schreiben
   -- Die Studio-Datei gilt über den gelesenen Einstellungen: nach jedem Lesen neu anwenden
@@ -1582,6 +1627,13 @@ end
 function K.schreibe(w)
   local F = lade("felder.lua")
   F.schreibe(w)
+  -- Ethos speichert das Modell (Menü zu, Modellwechsel, Ausschalten): offenes Schreiben der Datei jetzt in einem
+  -- Aufruf abschliessen, sonst gehen Änderungen verloren, deren Schritte noch nicht durch sind (wie Glider 0.9.2)
+  if w.dateiOffen or w.schreibS then
+    w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
+    w.dateiOffen, w.dateiJetzt = false, false
+    pcall(F.schreibeDatei, w)
+  end
 end
 
 return K

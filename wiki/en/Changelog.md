@@ -4,6 +4,7 @@
 
 All changes are listed in [CHANGELOG.md](../../CHANGELOG.md). Versions:
 
+- 0.13.0 (30.11.2026): top bar like all Lua scripts, message line, safe saving in steps, < 10,000 instructions / Kopfzeile wie alle Luas, Meldezeile, sicheres Speichern in Schritten, < 10 000 Befehle
 - 0.12.1 (30.11.2026): review fixes (English terms RPM / TO 0, docs, tests) / Prüfbefunde (englische Begriffe, Doku, Tests)
 - 0.12.0 (30.11.2026): Ethos 26.2 look, alarm reason in header, MAX/MIN / Ethos-26.2-Erscheinungsbild, Alarmgrund im Kopf, MAX/MIN
 - 0.11.3 (29.11.2026): light theme contrast (labels, text on colours) / Kontrast im hellen Design (Beschriftungen, Schrift auf Farben)

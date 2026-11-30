@@ -20,6 +20,11 @@ assert(os.execute("mkdir -p '" .. tmp .. "/daten'"))
 model = { name = function() return "TEST" end, path = function() return "models/test.bin" end }
 local alt = io.open
 io.open = function(p, m) return alt((p:sub(1, 1) == "/" and "" or tmp .. "/") .. p, m) end
+-- sicheres Speichern (0.12.3) löscht und benennt um: im selben Testordner
+local function im(p) return (p:sub(1, 1) == "/" and "" or tmp .. "/") .. p end
+local entf, umb = os.remove, os.rename
+os.remove = function(p) return entf(im(p)) end
+os.rename = function(a, b) return umb(im(a), im(b)) end
 os.mkdir = function() return true end
 local F = assert(loadfile(quelle .. "felder.lua"))()
 
@@ -41,6 +46,7 @@ f:write("# Elektro: Einstellungen\nkapaz=3300\nzellenzahl=6\nakkuW=35\ntempMot=0
 f:close()
 local w = { name = "Electric" }
 pruefe(F.lies(w) == true, "Speicher und Datei von 0.5.0 als vorhanden erkannt")
+F.flugHappen(w, 99) -- Flüge zerlegen (Häppchen-Lesen 0.12.3)
 local ok = true
 for i, n in ipairs(FOLGE_050) do
   local v = w.cfg[n]
@@ -63,6 +69,7 @@ assert(os.execute("mkdir -p '" .. tmp .. "/SCRIPTS:/elektro/daten' && mv '" .. t
 print = function() end
 local w2 = { name = "Electric" }
 local da = F.lies(w2)
+F.flugHappen(w2, 99) -- Flüge zerlegen (Häppchen-Lesen 0.12.3)
 print = _G.druck or io.write and function(...) io.write(table.concat({ ... }, "\t") .. "\n") end
 pruefe(da and w2.datenAlt and w2.cfg.kapaz == 3300 and #w2.liste == 1, "alte Datei aus scripts/elektro/daten übernommen")
 pruefe(alt(tmp .. "/SCRIPTS:/elektro/" .. F.datei(), "r") ~= nil, "alte Datei bleibt stehen (nie gelöscht)")

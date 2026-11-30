@@ -32,6 +32,11 @@ lcd = { isVisible = function() return false end, invalidate = function() end }
 storage = { read = function() return nil end, write = function() end }
 local alt = io.open
 io.open = function(p, m) return alt((p:sub(1, 1) == "/" and "" or (tmp .. "/")) .. p, m) end
+-- sicheres Speichern (0.12.3) löscht und benennt um: im selben Testordner
+local function im(p) return (p:sub(1, 1) == "/" and "" or (tmp .. "/")) .. p end
+local entf, umb = os.remove, os.rename
+os.remove = function(p) return entf(im(p)) end
+os.rename = function(a, b) return umb(im(a), im(b)) end
 local laden = loadfile
 loadfile = function(p) return laden((p:sub(1, 1) == "/" and "" or (tmp .. "/")) .. p) end
 
@@ -45,6 +50,7 @@ local K = assert(loadfile("kern.lua"))()
 K.NAME = "Electric"
 local w = K.neu()
 K.lies(w)
+assert(loadfile("felder.lua"))().flugHappen(w, 99) -- Flüge zerlegen (Häppchen-Lesen 0.12.3)
 pruefe(w.gelesen == true, "Datei gelesen")
 pruefe(w.cfg.f1 == 9 and w.cfg.f2 == 7, "eigene Feldwahl bleibt (f1 = 9, f2 = 7)")
 pruefe(w.cfg.kapaz == 2200, "Kapazität bleibt")

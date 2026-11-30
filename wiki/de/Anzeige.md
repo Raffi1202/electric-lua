@@ -10,7 +10,7 @@
 
 | Nr. | Was du siehst | Was es bedeutet |
 |---|---|---|
-| 1 | Modellname, Kopfzeile | Name des Modells im Sender. Die Kopfzeile wird orange bei einer Warnung und rot bei einem Alarm. Bei einem Alarm steht im roten Kopf statt des Modellnamens der Alarmgrund im Klartext (z. B. «AKKU TIEF», «REGLER HEISS», «EMPFANG»), in der Kompaktansicht rechts neben der Flugzeit. |
+| 1 | Kopfzeile und Meldezeile | Statusleiste oben wie bei allen Luas: Pillen für Zustand (OK, WARNUNG, ALARM, KEINE DATEN), Flugphase, SCHARF / MOTOR AUS und eigene Schalter; rechts Modellname, Flugzeit, Empfang, Senderakku und Seitenzähler («Werte 1/2»). Darunter erscheint bei einer Warnung eine orange, bei einem Alarm eine rote Meldezeile mit dem Grund im Klartext (z. B. «AKKU TIEF»), sonst für Hinweise. |
 | 2 | Flugzeit | Dauer des laufenden Flugs in Minuten:Sekunden. Sie läuft nur, solange der Motor an ist. |
 | 3 | SCHARF / MOTOR AUS | Stellung des Motorschalters (nur wenn einer eingestellt ist). Links davon erscheinen deine eigenen Schalter als grüne Pille, solange sie eingeschaltet sind (z. B. «FAHRWERK»). Ist zu wenig Platz, fällt die vordere weg. |
 | 4 | Balken, Akkusymbol | Empfangsstärke (RSSI) in vier Stufen und der Akku des Senders. |

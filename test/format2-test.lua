@@ -181,6 +181,9 @@ for _, fm in ipairs({ 1, 2 }) do
     local K = assert(loadfile("kern.lua"))()
     local w = K.neu() K.lies(w)
     for k = 1, 60 do T = T + 0.2 K.wecke(w) end
+    -- 0.13.0: das erste Bild zeigt leere Kacheln, die Plätze werden danach im wakeup vorbereitet (ansicht.lua)
+    K.zeichne(w)
+    for k = 1, 3 do T = T + 0.2 K.wecke(w) end
     local texte, alt = {}, lcd.drawText
     lcd.drawText = function(x, y, t) texte[#texte + 1] = tostring(t) end
     K.zeichne(w)

@@ -71,6 +71,7 @@ DATEI = "# alt\nakkuart=3\nkapaz=2200\nunbekannt=5\nzelleW=abc\nd_fluege=4.00\nd
   "f=1,300,800,9.5,40,700,50,3.70,80,90,60\nf=2,280,750,,,,,,,,\na=3,120,200,2.1,30,500,45,3.80,70,85,70\n"
 local w = { name = "Electric" }
 F.lies(w)
+F.flugHappen(w, 99) -- Flüge zerlegen (Häppchen-Lesen 0.12.3)
 pruef(w.cfg.akkuart == 3 and w.cfg.kapaz == 2200, "alte Einstellungen verloren")
 pruef(w.cfg.zelleW == 350, "unlesbarer Wert bekommt nicht den Werkwert")
 pruef(w.cfg.akkuA == 20, "fehlender Wert bekommt nicht den Werkwert")
@@ -131,6 +132,7 @@ w.akt = w.offen
 pruef(F.schreibeDatei(w), "Datei nicht geschrieben")
 local w2 = { name = "Electric" }
 F.lies(w2)
+F.flugHappen(w2, 99) -- Flüge zerlegen (Häppchen-Lesen 0.12.3)
 pruef(w2.cfg.kapaz == 2200 and #w2.liste == 2 and w2.offen and w2.offen[2] == 120, "Schreiben/Lesen nicht gleich")
 
 print(fehler == 0 and "ERGEBNIS: kein Fehler" or ("ERGEBNIS: " .. fehler .. " Fehler"))

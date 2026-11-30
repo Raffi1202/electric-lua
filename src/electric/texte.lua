@@ -3,6 +3,9 @@
 -- Texte des Menüs stehen bei den Einstellungen in felder.lua. Meldungen im Protokoll (print) bleiben deutsch.
 local TEXT = {
   scharf = { "SCHARF", "ARMED" },
+  -- 0.13.0 (Bauart 1): Zustand, Empfang und Seiten im Kopf wie Glider
+  ok = { "OK", "OK" }, warnung = { "WARNUNG", "WARNING" }, alarm = { "ALARM", "ALARM" }, keine = { "KEINE DATEN", "NO DATA" },
+  empfang = { "Empfang", "Link" }, seite1 = { "Werte", "Values" }, seite2 = { "Flüge", "Flights" },
   motorAus = { "MOTOR AUS", "MOTOR OFF" },
   -- Titel der Tachos und Felder (lang, kurz für 480 x 320)
   t1 = { "AKKU", "BATTERY" }, t2 = { "STROM", "CURRENT" }, t3 = { "DREHZAHL", "RPM" },

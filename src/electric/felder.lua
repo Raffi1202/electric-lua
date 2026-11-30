@@ -289,12 +289,15 @@ local function pruefe(f, v)
 end
 M.pruefe = pruefe
 
+local QUELLEN   -- einmal gebaut (M.folge ändert sich nie), spart je Lesen/Schreiben rund 1'000 Befehle (0.12.3)
 local function quellen()
+  if QUELLEN then return QUELLEN end
   local r = {}
   for _, name in ipairs(M.folge) do
     local f = M.feld(name)
     if f and f[2] == "q" then r[#r + 1] = name end
   end
+  QUELLEN = r
   return r
 end
 M.quellen = quellen
@@ -389,7 +392,8 @@ function M.lies(w)
     end
   end
   -- Zahlen, dauerhafte Werte und Flüge aus der Datei
-  local text = liesDatei(M.datei())
+  -- .neu: Rest eines Speicherns, das zwischen Löschen und Umbenennen abbrach (sicheres Speichern, 0.12.3)
+  local text = liesDatei(M.datei()) or liesDatei(M.datei() .. ".neu")
   w.datenAlt = nil
   if not text then                                 -- Umbenennung 0.6.0: Datei noch im alten Ordner (Elektro), nur lesen
     text = liesDatei("SCRIPTS:/elektro/" .. M.datei())
@@ -398,32 +402,46 @@ function M.lies(w)
       print(tostring(w.name) .. ": settings taken over from scripts/elektro/" .. M.datei())
     end
   end
-  w.dauer, w.liste, w.offen = {}, {}, nil
+  -- ein zweites Lesen darf nichts doppelt anhängen. Flüge nur als Rohtext merken; der Kern zerlegt sie in
+  -- Häppchen über mehrere wakeup (M.flugHappen, Befehlsgrenze 0.12.3)
+  w.dauer, w.liste, w.offen, w.listeRoh = {}, {}, nil, nil
   if text then
     gefunden = true
+    w.listeRoh = {}
+    local roh, dauer, floor = w.listeRoh, w.dauer, math.floor
+    local IX = INDEX or M.feld("") or INDEX        -- M.feld baut das Verzeichnis INDEX
     local alt7, altBild, neuGross = nil, nil, false     -- Datei bis 0.1.6: Feld 7 statt des Fliegerbilds
+    -- Einstellungen ohne Umweg über M.feld/pruefe (häufigste Zeilen; Befehlsgrenze, Bauweise Glider 0.9.2)
     for z in text:gmatch("[^\r\n]+") do
       local k, v = z:match("^%s*([%w_]+)%s*=%s*(.-)%s*$")
-      if k == "f7" then alt7 = tonumber(v) elseif k == "bild" then altBild = v elseif k == "fGross" then neuGross = true end
-      if k == "f" then
-        local r = flug(v)
-        if r and #w.liste < MAX_FLUEGE then w.liste[#w.liste + 1] = r end
-      elseif k == "a" then
-        w.offen = flug(v)
-      elseif k and k:sub(1, 2) == "d_" then
-        local x = tonumber(v)
-        if x and x == x and x > -1e7 and x < 1e7 then w.dauer[k:sub(3)] = x end
-      elseif k then
-        local f = M.feld(k)
-        if f and f[2] == "b" then
-          c[k] = pruefe(f, v == "1")
-        elseif f and f[2] == "t" then
-          c[k] = pruefe(f, v)
-        elseif f and (f[2] == "z" or f[2] == "w") then
-          c[k] = pruefe(f, tonumber(v))
+      if k then
+        local f = IX[k]
+        if f then
+          local art = f[2]
+          if art == "z" then
+            local x = tonumber(v)
+            if x and x == x and x >= f[5] and x <= f[6] then c[k] = floor(x) else c[k] = f[4] end
+          elseif art == "b" then
+            c[k] = v == "1"
+          elseif art == "t" then
+            c[k] = pruefe(f, v)
+          elseif art == "w" then
+            c[k] = pruefe(f, tonumber(v))
+          end
+          if k == "fGross" then neuGross = true end
+        elseif k == "f" then
+          if #roh < MAX_FLUEGE then roh[#roh + 1] = v end
+        elseif k == "a" then
+          w.offen = flug(v)
+        elseif k:sub(1, 2) == "d_" then
+          local x = tonumber(v)
+          if x and x == x and x > -1e7 and x < 1e7 then dauer[k:sub(3)] = x end
+        elseif k == "f7" then alt7 = tonumber(v)
+        elseif k == "bild" then altBild = v
         end
       end
     end
+    if #roh == 0 then w.listeRoh = nil end
     -- Update von 0.1.x: Wer das Fliegerbild aus hatte, sah dort Feld 7. Dieser Inhalt kommt ins grosse Feld.
     if not neuGross and altBild == "0" and alt7 then
       local f = M.feld("fGross")
@@ -455,36 +473,101 @@ function M.schreibe(w)
   pcall(storage.write, "ende", M.FORMAT)
 end
 
--- Zahlen, dauerhafte Werte und Flüge in die Datei. Gibt true zurück, wenn geschrieben.
-function M.schreibeDatei(w)
+-- Text der Datei in Teilen (Befehlsgrenze, Bauweise Glider 0.9.2): teil 1, 2 und 5 je ein Drittel der Einstellungen
+-- (Tabelle z), teil 3 Zähler und Flüge (fertiger Text). Ohne teil alles in einem Aufruf.
+function M.zeilen(w, teil, z)
+  if teil == 3 then return M.zeilen2(w, z) end
   local c = w.cfg
-  local z = { "# " .. tostring(w.name) .. ": Einstellungen, Zähler und Flüge dieses Modells" }
-  for _, name in ipairs(M.folge) do
-    local f = M.feld(name)
-    local v = c[name]
-    if f and f[2] == "b" then
-      z[#z + 1] = name .. "=" .. (v and "1" or "0")
-    elseif f and f[2] == "t" then
-      local e = M.eigen(v)
-      if e then z[#z + 1] = name .. "=" .. e end
-    elseif f and f[2] ~= "q" and type(v) == "number" then
-      z[#z + 1] = name .. "=" .. string.format("%d", math.floor(v))
+  local folge = M.folge
+  local n = #folge
+  local von, bis = 1, n
+  if teil == 1 then bis = n // 3 elseif teil == 2 then von, bis = n // 3 + 1, 2 * n // 3
+  elseif teil == 5 then von = 2 * n // 3 + 1 end
+  if teil ~= 2 and teil ~= 5 then z = { "# " .. tostring(w.name) .. ": Einstellungen, Zähler und Flüge dieses Modells" } end
+  -- direkt INDEX statt M.feld, eigener Zähler statt #z (spart rund 40 %)
+  local IX, k, floor, fmt = INDEX or M.feld("") or INDEX, #z, math.floor, string.format
+  for i = von, bis do
+    local name = folge[i]
+    local f = IX[name]
+    if f then
+      local art = f[2]
+      if art ~= "q" then
+        local v = c[name]
+        if art == "b" then
+          k = k + 1; z[k] = name .. (v and "=1" or "=0")
+        elseif art == "t" then
+          local e = M.eigen(v)
+          if e then k = k + 1; z[k] = name .. "=" .. e end
+        elseif type(v) == "number" then
+          k = k + 1; z[k] = name .. "=" .. fmt("%d", floor(v))
+        end
+      end
     end
   end
+  if teil then return z end
+  return M.zeilen2(w, z)
+end
+
+function M.zeilen2(w, z)
   local namen = {}
   for k, x in pairs(w.dauer or {}) do
     if type(k) == "string" and type(x) == "number" and x == x then namen[#namen + 1] = k end
   end
   table.sort(namen)
   for _, k in ipairs(namen) do z[#z + 1] = "d_" .. k .. "=" .. string.format("%.2f", w.dauer[k]) end
-  for _, r in ipairs(w.liste or {}) do z[#z + 1] = "f=" .. zeile(r) end
+  -- fertige Flüge ändern sich nur beim Löschen (Nummer rückt nach, der Kern löscht dann r.txt): Text einmal bauen
+  -- und am Flug merken (r.txt, Befehlsgrenze 0.12.3)
+  for _, r in ipairs(w.liste or {}) do
+    local t = r.txt
+    if not t then t = zeile(r); r.txt = t end
+    z[#z + 1] = "f=" .. t
+  end
+  for _, s in ipairs(w.listeRoh or {}) do z[#z + 1] = "f=" .. s end   -- noch nicht zerlegte Flüge unverändert
   if w.akt and w.akt[1] then z[#z + 1] = "a=" .. zeile(w.akt) end      -- offener Flug geht beim Ausschalten nicht verloren
+  return table.concat(z, "\n") .. "\n"
+end
+
+-- Bis zu n Flüge aus dem Rohtext zerlegen (je wakeup ein Häppchen). Gibt true zurück, wenn alle zerlegt sind.
+function M.flugHappen(w, n)
+  local roh, L = w.listeRoh, w.liste
+  if not roh then return true end
+  local i = 0
+  while i < n and #roh > 0 do
+    local s = table.remove(roh, 1)
+    local r = flug(s)
+    if r and #L < MAX_FLUEGE then r.txt = s; L[#L + 1] = r end
+    i = i + 1
+  end
+  if #roh == 0 then w.listeRoh = nil return true end
+  return false
+end
+
+-- Fertigen Text sicher in die Datei des Modells schreiben (0.12.3, wie Glider 0.9.2): erst <datei>.neu, dann altes
+-- löschen und umbenennen (am X18RS überschreibt os.rename nicht). Gibt true zurück, wenn geschrieben.
+function M.schreibeText(text)
   if os and os.mkdir then pcall(os.mkdir, "daten") end
-  local ok, f = pcall(io.open, M.datei(), "w")
+  local ziel = M.datei()
+  local neu = ziel .. ".neu"
+  local ok, f = pcall(io.open, neu, "w")
   if not ok or not f then return false end
-  local okw = pcall(f.write, f, table.concat(z, "\n") .. "\n")
-  pcall(f.close, f)
-  return okw
+  local okw = pcall(f.write, f, text)
+  local okc = pcall(f.close, f)
+  if not (okw and okc) then pcall(os.remove, neu) return false end
+  -- nur löschen, was da ist: Ethos schreibt sonst «f_unlink … failed» ins Log (erstes Speichern)
+  local okz, g0 = pcall(io.open, ziel, "r")
+  if okz and g0 then pcall(g0.close, g0); pcall(os.remove, ziel) end
+  pcall(os.rename, neu, ziel)
+  -- Rückgabewert von os.rename ist je Ethos-Version anders: Erfolg daran erkennen, dass die Zieldatei da ist
+  local oko, g = pcall(io.open, ziel, "r")
+  if not (oko and g) then return false end
+  pcall(g.close, g)
+  return true
+end
+
+-- Zahlen, dauerhafte Werte und Flüge in die Datei, in einem Aufruf (Mac-Tests und Rückfall); der Kern nimmt die
+-- Schritte. Gibt true zurück, wenn geschrieben.
+function M.schreibeDatei(w)
+  return M.schreibeText(M.zeilen(w))
 end
 
 return M

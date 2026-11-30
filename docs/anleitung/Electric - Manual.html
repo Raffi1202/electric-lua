@@ -48,7 +48,7 @@
 <body>
 
 <h1>Electric</h1>
-<div class="unter">Display for electric planes · Manual · Version 0.12.1 · 30 Nov 2026</div>
+<div class="unter">Display for electric planes · Manual · Version 0.13.0 · 30 Nov 2026</div>
 
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Electric on the radio"></div>
 
@@ -69,7 +69,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>An electric model with telemetry, sensors already discovered (Model › Telemetry › Discover sensors). At least the pack
       voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.</li>
   <li>A computer with FrSky Suite and a USB cable.</li>
-  <li>The file <code>Electric-0.12.1.zip</code>. It is inside <code>Electric-0.12.1-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
+  <li>The file <code>Electric-0.13.0.zip</code>. It is inside <code>Electric-0.13.0-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
 </ul>
 
 <h2>2. Install</h2>
@@ -78,7 +78,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>The radio shows a choice. Select <b>Ethos Suite</b>.</li>
   <li>Open <b>FrSky Suite</b> on the computer. The radio appears at the top.</li>
   <li>Click <b>Lua library</b>, then <b>Install from local ZIP</b>.</li>
-  <li>Select <code>Electric-0.12.1.zip</code>. The Suite copies everything to the right place.</li>
+  <li>Select <code>Electric-0.13.0.zip</code>. The Suite copies everything to the right place.</li>
   <li>Unplug the cable and restart the radio.</li>
 </ol>
 <p class="klein">Without the Suite: connect the radio as «USB storage» and copy the folder <code>electric</code> from the ZIP into
@@ -142,10 +142,10 @@ field shows «Cell count?» in orange and the battery gauge «Set cell count».<
   <span class="nr" style="left:75%;top:80%">12</span>
   <span class="nr" style="left:97%;top:80%">13</span>
 </div>
-<p class="klein">This picture shows an alarm (red top bar and frames); in normal operation the top bar is dark.</p>
+<p class="klein">This picture shows an alarm (red frames; from 0.13.0 the reason is in a red line under the top bar, the picture still shows the older red top bar).</p>
 <table>
   <tr><th style="width:9mm">No.</th><th>What you see</th><th>What it means</th></tr>
-  <tr><td><span class="n">1</span></td><td>Model name, top bar</td><td>Name of the model in the radio. The top bar turns <span class="orange">orange</span> on a warning and <span class="rot">red</span> on an alarm. On an alarm the red top bar shows the alarm reason in plain text (e.g. «BATTERY LOW», «ESC HOT», «SIGNAL») instead of the model name, in the compact view right of the flight time.</td></tr>
+  <tr><td><span class="n">1</span></td><td>Top bar and message line</td><td>Status bar at the top as in all Lua scripts: pills for state (OK, WARNING, ALARM, NO DATA), flight mode, ARMED / MOTOR OFF and own switches; on the right model name, flight time, signal, radio battery and page counter («Values 1/2»). Below it an orange message line appears on a warning and a red one on an alarm, with the reason in plain text (e.g. «BATTERY LOW»), otherwise for hints.</td></tr>
   <tr><td><span class="n">2</span></td><td>Flight time</td><td>Duration of the current flight in minutes:seconds. It runs only while the motor is on.</td></tr>
   <tr><td><span class="n">3</span></td><td>ARMED / MOTOR OFF</td><td>Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out.</td></tr>
   <tr><td><span class="n">4</span></td><td>Bars, battery icon</td><td>Signal strength (RSSI) in four steps and the radio's own battery.</td></tr>
@@ -357,7 +357,7 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td><td>simulated</td></tr>
   <tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td><td>simulated</td></tr>
 </table>
-<p class="klein">Electric version 0.12.1 · 30 Nov 2026</p>
+<p class="klein">Electric version 0.13.0 · 30 Nov 2026</p>
 
 </body>
 </html>

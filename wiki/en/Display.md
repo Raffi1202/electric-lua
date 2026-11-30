@@ -8,11 +8,11 @@
 
 *The numbers of the table are drawn into this picture in the PDF manual.*
 
-This picture shows an alarm (red top bar and frames); in normal operation the top bar is dark.
+This picture shows an alarm (red frames; from 0.13.0 the reason is in a red line under the top bar, the picture still shows the older red top bar).
 
 | No. | What you see | What it means |
 |---|---|---|
-| 1 | Model name, top bar | Name of the model in the radio. The top bar turns orange on a warning and red on an alarm. On an alarm the red top bar shows the alarm reason in plain text instead of the model name, in the compact view right of the flight time. |
+| 1 | Top bar and message line | Status bar at the top as in all Lua scripts: pills for state (OK, WARNING, ALARM, NO DATA), flight mode, ARMED / MOTOR OFF and own switches; on the right model name, flight time, signal, radio battery and page counter («Values 1/2»). Below it an orange message line appears on a warning and a red one on an alarm, with the reason in plain text (e.g. «BATTERY LOW»), otherwise for hints. |
 | 2 | Flight time | Duration of the current flight in minutes:seconds. It runs only while the motor is on. |
 | 3 | ARMED / MOTOR OFF | Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out. |
 | 4 | Bars, battery icon | Signal strength (RSSI) in four steps and the radio's own battery. |

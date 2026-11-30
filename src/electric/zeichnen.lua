@@ -115,6 +115,12 @@ function Z.layout(W, H)
   L.kh = floor((kompakt and 47 or 56) * s)   -- Kopfzeile (kompakt: schmale Leiste, 33 px bei 784 × 316)
   L.gp = max(3, floor(8 * s))      -- Abstand zwischen Kacheln
   L.y0 = L.kh + L.gp
+  if not kompakt then              -- 0.13.0 (Bauart 1): Statusleiste und Meldezeile wie Glider
+    L.sb = floor(44 * s)           -- Statusleiste
+    L.top = L.sb + floor(6 * s)    -- Oberkante der Meldezeile
+    L.mh = floor(26 * s)           -- Höhe der Meldezeile
+    L.y0 = L.top + L.mh + L.gp     -- Oberkante der Kacheln
+  end
   L.fi = {}
   return L
 end
@@ -359,70 +365,134 @@ function Z.knopf(w, L, id, x, y, b, h, t, farbe, voll, gr, textFarbe, arg)
   if id then Z.ziel(w, id, x, y, b, h, arg) end
 end
 
--- Pille (Schalter, Motor): gefüllt oder nur Rand
-local function pille(L, x, ym, t, farbe, voll, maxB)
-  local C, s = Z.C, L.s
-  local ph = max(18, floor(26 * s))
-  local b = Z.breite(L, t, 13) + 18 * s
-  if maxB and b > maxB then return 0 end
-  if voll then
-    Z.rund(x - b, ym - ph / 2, b, ph, ph / 2, farbe)
-  else
-    Z.rund(x - b, ym - ph / 2, b, ph, ph / 2, farbe)
-    Z.rund(x - b + 2, ym - ph / 2 + 2, b - 4, ph - 4, ph / 2 - 2, C.kachel)
+-- 0.13.0 (Bauart 1): Kopf im Vollbild wie Glider (zeichnen.lua Z.kopf): Statusleiste mit Pillen Zustand / Flugphase /
+-- Motor / eigene Schalter, rechts Modellname, Flugzeit, Empfang und Seitenzähler, darunter die Meldezeile (Alarm rot,
+-- Warnung orange, Hinweis in der Akzentfarbe) mit dem Grund im Klartext. Electric behält den Senderakku ganz rechts.
+local ZUSTAND_FARBE = { ok = "gruen", warnung = "orange", alarm = "rot" }
+local function pilleB1(L, x, y, b, h, t, farbe, voll, gr, tf)
+  local C = Z.C
+  Z.rund(x, y, b, h, h / 2, farbe)
+  if not voll then Z.rund(x + 2, y + 2, b - 4, h - 4, h / 2 - 2, C.kachel) end
+  Z.text(L, x + b / 2, y + h / 2, t, gr, voll and (farbe == C.rot and C.auf or C.dunkel) or tf or farbe, CENTERED, b - h * 0.3)
+end
+local function kopfB1(w, L)
+  local C, s, W, T, v, c = Z.C, L.s, L.W, w.T, w.v, w.cfg
+  local sb = L.sb
+  Z.rechteck(0, 0, W, sb, C.kachel)
+  local ph = max(22, floor(28 * s))
+  local py = floor((sb - ph) / 2)
+  local gr = ph * 0.92 / (1.25 * s)
+  local ab = max(4, floor(6 * s))
+  local x = 8 * s
+  local function pille(t, farbe, voll, mind, hoechst, tf)
+    local b = max(mind or 0, Z.breite(L, t, gr) + ph * 0.8)
+    if hoechst and b > hoechst then b = hoechst end
+    pilleB1(L, x, py, b, ph, t, farbe, voll, gr, tf)
+    x = x + b + ab
   end
-  Z.text(L, x - b / 2, ym, t, 13, voll and C.dunkel or farbe, CENTERED, b, true)
-  return b
+  pille(T[w.zustand] or "", C[ZUSTAND_FARBE[w.zustand] or "grau"], true, 112 * s)
+  if v.phaseName then pille(v.phaseName, C.hblau, false, nil, W * (L.klein and 0.3 or 0.24), C.weiss) end
+  if w.schalterModus then
+    if v.motorAus == false then pille(T.scharf, C.blau, true) else pille(T.motorAus, C.gruen, false) end
+  end
+  if not L.klein then
+    for i = 1, 2 do
+      local n = c["sw" .. i .. "Name"]
+      if v["sw" .. i] and type(n) == "string" and n ~= "" then pille(n, C.blau, true) end
+    end
+  end
+  local xr = W - 10 * s
+  if not L.klein then xr = Z.senderakku(L, v, C.bg, xr, sb) end
+  local a = w.akt
+  local teile = {}
+  if not L.klein then teile[#teile + 1] = tostring(w.modell or w.name) end
+  teile[#teile + 1] = Z.zeit(a and a[2] or 0)
+  if v.rssi then
+    teile[#teile + 1] = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f", v.rssi - (v.dbm and 120 or 0)) .. (v.dbm and " dBm" or " dB")
+  elseif v.lq then
+    teile[#teile + 1] = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.lq)
+  end
+  teile[#teile + 1] = (L.klein and "" or (T["seite" .. w.seite] .. " ")) .. w.seite .. "/" .. (w.seiten or 2)
+  local rest = xr - x - 6 * s
+  local rt = table.concat(teile, "    ")
+  if #teile > 3 and Z.breite(L, rt, 16) > rest then
+    table.remove(teile, 1)                         -- zu eng: Modellname weglassen
+    rt = table.concat(teile, "    ")
+  end
+  Z.text(L, xr, sb / 2, rt, 16, C.weiss, RIGHT, max(40, rest))
+
+  local mt, mf, tf
+  local hw = w.sHinweis or w.kopfGrund
+  if w.stufe > 0 and w.meldText then
+    mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.auf or C.dunkel
+  elseif w.hinweis then
+    mt, mf, tf = w.hinweis, C.blau, C.dunkel
+  elseif hw then
+    mt, mf, tf = hw, C.grundHinweis, C.hinweisSchrift
+    if Z.breite(L, mt, 16) > W - 2 * L.gp - 16 * s then mt = mt:gsub(" %(.*%)$", "") end
+  end
+  if mt then
+    Z.rund(L.gp, L.top, W - 2 * L.gp, L.mh, 8 * s, mf)
+    Z.text(L, W / 2, L.top + L.mh / 2, mt, 16, tf, CENTERED, W - 2 * L.gp - 16 * s)
+  end
 end
 
--- Kopfzeile wie Heli RF: Modellname, Flugzeit, eigene Schalter, Motor, Empfangsbalken, Senderakku.
--- Hintergrund orange bei Warnung, rot bei Alarm.
-function Z.kopf(w, L)
-  local C, s, W, kh = Z.C, L.s, L.W, L.kh
-  local v, c, T = w.v, w.cfg, w.T
-  local grund = w.stufe == 2 and C.rot or (w.stufe == 1 and C.orange or C.bg)
-  Z.rechteck(0, 0, W, kh, grund)
-  local kt = grund == C.bg and C.weiss or (grund == C.rot and C.auf or C.aufOrange)   -- 0.12.0: auf Rot dunkel schwarz / hell weiss, auf Orange schwarz
+-- 0.13.0 (Bauart 1): Kompaktleiste wie Glider (kompakt.lua leiste): links Flugzeit, rechts Empfang, dazwischen
+-- Pillen Zustand / Flugphase / Motor; eine Warnung, ein Alarm oder ein Hinweis ersetzt die Pillen.
+local function leisteB1(w, L)
+  local C, s, W, T, v = Z.C, L.s, L.W, w.T, w.v
+  local sb = L.kh
+  Z.rechteck(0, 0, W, sb, C.kachel)
+  local x = 8 * s
   local a = w.akt
-  local zx, x
-  if L.kompakt then
-    -- schmale Leiste: Modellname und Senderakku stehen in der Ethos-Kopfzeile, hier nur Flugzeit, Pillen, Empfang
-    local zb = Z.breite(L, "00:00", 34) + 16 * s
-    Z.text(L, 12 * s, kh / 2, Z.zeit(a and a[2] or 0), 34, kt, LEFT, zb, true)
-    zx = 12 * s + zb - 60 * s
-    local pt = (w.stufe == 2 and w.alarmGrund) or v.phaseName   -- 0.12.0: im Alarm der Grund statt der Flugphase
-    if pt and not (w.sHinweis or w.kopfGrund) then   -- 0.10.0: Flugphase rechts neben der Flugzeit
-      Z.text(L, 12 * s + zb + 10 * s, kh / 2, pt, 14, kt, LEFT, W * 0.35, true)
-    end
-    x = W - 12 * s
-  else
-    local ag = w.stufe == 2 and w.alarmGrund        -- 0.12.0: im Alarm steht der Grund statt des Modellnamens
-    local name = ag or tostring(w.modell or w.name)
-    zx = W * 0.42
-    local ph = (not ag) and v.phaseName                          -- 0.10.0 (Issue #1): Flugphase klein unter dem Modellnamen
-    if ph then
-      Z.text(L, 12 * s, kh * 0.36, name, 24, kt, LEFT, zx - 60 * s - 12 * s, true)
-      Z.text(L, 12 * s, kh * 0.80, ph, 12, kt, LEFT, zx - 60 * s - 12 * s)
-    else
-      Z.text(L, 12 * s, kh / 2, name, 30, kt, LEFT, zx - 60 * s - 12 * s, true)
-    end
-    Z.text(L, zx, kh / 2, Z.zeit(a and a[2] or 0), 34, kt, CENTERED, 120 * s)
-    x = W - 12 * s
+  local zt = Z.zeit(a and a[2] or 0)
+  Z.text(L, x, sb / 2, zt, 22, C.weiss, LEFT)
+  x = x + Z.breite(L, zt, 22) + 12 * s
+  local rt
+  if v.rssi then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f", v.rssi - (v.dbm and 120 or 0)) .. (v.dbm and " dBm" or " dB")
+  elseif v.lq then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.lq) end
+  local rb = 0
+  if rt then
+    rb = Z.breite(L, rt, 16)
+    Z.text(L, W - 8 * s, sb / 2, rt, 16, C.weiss, RIGHT)
   end
-  -- Studio-Hinweis (0.7.1, A1): in der eigenen Kopfzeile statt unten über den Plätzen, Werte bleiben frei.
-  -- Vollbild: anstelle des Modellnamens; Kompakt: rechts neben der Flugzeit.
+  local rest = W - 8 * s - rb - 12 * s
+  local ph = max(18, floor(sb - 10 * s))
+  local py = floor((sb - ph) / 2)
+  local gr = ph * 0.92 / (1.25 * s)
+  local mt, mf, tf
   local hw = w.sHinweis or w.kopfGrund
-  if hw then
-    local x0 = L.kompakt and (12 * s + Z.breite(L, "00:00", 34) + 22 * s) or 8 * s
-    local b0 = L.kompakt and (W * 0.6 - x0) or (zx - 60 * s - 8 * s)
-    Z.rund(x0, 3, b0, kh - 6, floor(5 * s), C.grundHinweis)
-    if Z.breite(L, hw, 14) > b0 - 8 then hw = hw:gsub(" %(.*%)$", "") end   -- zu lang: ohne Dateinamen (steht in der Info-Datei)
-    Z.text(L, x0 + b0 / 2, kh / 2, hw, 14, C.hinweisSchrift, CENTERED, b0 - 8, true)
+  if w.stufe > 0 and w.meldText then
+    mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.auf or C.dunkel
+  elseif w.hinweis then
+    mt, mf, tf = w.hinweis, C.blau, C.dunkel
+  elseif hw then
+    mt, mf, tf = hw, C.grundHinweis, C.hinweisSchrift
+    if Z.breite(L, mt, 16) > rest - x - 12 * s then mt = mt:gsub(" %(.*%)$", "") end
   end
-  if w.sAusruf and not hw then x = x - 22 end   -- Platz für das «!» der Studio-Datei oben rechts
-  if not L.kompakt then x = Z.senderakku(L, v, grund, x, kh) end
-  Z.empfangUndPillen(w, L, x, kh, zx)
-  Z.rechteck(0, kh, W, max(1, floor(2 * s)), C.linie)
+  if mt and rest - x > 40 then
+    Z.rund(x, py, rest - x, ph, ph / 2, mf)
+    Z.text(L, x + (rest - x) / 2, sb / 2, mt, 16, tf, CENTERED, rest - x - 12 * s)
+    return
+  end
+  local ab = max(4, floor(6 * s))
+  local function pille(t, fb, voll, mind, tf2)
+    local b = max(mind or 0, Z.breite(L, t, gr) + ph * 0.8)
+    if x + b > rest then b = rest - x end
+    if b < ph * 1.5 then return end
+    pilleB1(L, x, py, b, ph, t, fb, voll, gr, tf2)
+    x = x + b + ab
+  end
+  pille(T[w.zustand] or "", C[ZUSTAND_FARBE[w.zustand] or "grau"], true, 80 * s)
+  if v.phaseName then pille(v.phaseName, C.hblau, false, nil, C.weiss) end
+  if w.schalterModus then
+    if v.motorAus == false then pille(T.scharf, C.blau, true) else pille(T.motorAus, C.gruen, false) end
+  end
+end
+
+function Z.kopf(w, L)
+  if not L.kompakt then return kopfB1(w, L) end
+  return leisteB1(w, L)
 end
 
 function Z.senderakku(L, v, grund, x, kh)
@@ -444,43 +514,12 @@ function Z.senderakku(L, v, grund, x, kh)
   return x - bb - 12 * s
 end
 
--- Empfangsbalken, dann von rechts nach links Motor und eigene Schalter (bis zur Grenze zx + 60 * s)
-function Z.empfangUndPillen(w, L, x, kh, zx)
-  local C, s, v, c, T = Z.C, L.s, w.v, w.cfg, w.T
-  -- Empfangsbalken aus RSSI (0 … 100)
-  local stufen = 0
-  if v.rssi then
-    local r = v.rssi
-    stufen = (r >= 75 and 4) or (r >= 55 and 3) or (r >= 40 and 2) or (r > 0 and 1) or 0
-  end
-  for i = 4, 1, -1 do
-    local h = (6 + 5 * i) * s
-    Z.rechteck(x - 7 * s, kh / 2 + 13 * s - h, 6 * s, h, i <= stufen and C.gruen or C.linie)
-    x = x - 9 * s
-  end
-  x = x - 8 * s
-  -- Motor (nur mit Motorschalter) und eigene Schalter (nur wenn eingeschaltet), von rechts nach links
-  local frei = x - (zx + 60 * s)
-  if w.schalterModus then
-    local an = v.motorAus == false
-    local b = pille(L, x, kh / 2, an and T.scharf or T.motorAus, an and C.gruen or C.grau, an, frei)
-    x, frei = x - b - 6 * s, frei - b - 6 * s
-  end
-  for i = 2, 1, -1 do
-    if v["sw" .. i] then
-      local b = pille(L, x, kh / 2, tostring(c["sw" .. i .. "Name"] or ""), C.gruen, true, frei)
-      if b == 0 then break end
-      x, frei = x - b - 6 * s, frei - b - 6 * s
-    end
-  end
-end
-
 -- Studio-Hinweis (Lua-Studio-Format v1): ein Band unten, 24 Pixel hoch, dunkel, über den Plätzen; danach «!» oben
 -- rechts bis zum nächsten Modellwechsel
 function Z.studioHinweis(w, L)
   if not w.sAusruf then return end
   local C, W, H = Z.C, L.W, L.H
-  if w.sHinweis or w.kopfGrund then return end      -- steht in der Kopfzeile (Z.kopf)
+  if w.sHinweis or w.kopfGrund or not L.kompakt then return end   -- steht in der Kopf-/Meldezeile (Z.kopf)
   do
     local r = 9
     local ym = max(r + 2, floor(L.kh / 2))
@@ -492,7 +531,7 @@ end
 
 -- Kurzer Hinweis in der Akzentfarbe unten über der Seite (3 s)
 function Z.hinweis(w, L)
-  if not w.hinweis then return end
+  if not w.hinweis or not L.kompakt then return end   -- 0.13.0: im Vollbild in der Meldezeile (Z.kopf)
   local C, s, W, H = Z.C, L.s, L.W, L.H
   local h = max(36 * s, 26)
   local b = min(W - 16, Z.breite(L, w.hinweis, 16) + 40 * s)

@@ -5,7 +5,8 @@ return function(w, F, fertig, suche, aktion)
   local c = w.cfg
   local name = tostring(w.name)
   local sp, T = w.sp or 1, w.T or {}       -- Sprache beim Öffnen; ein Wechsel gilt im Menü ab dem nächsten Öffnen
-  local function tx(t) return F.text(t, sp) end
+  -- wie F.text, aber ohne zweiten Aufruf (rund 200 Texte je Öffnen; Befehlsgrenze configure < 10'000, 0.12.3)
+  local function tx(t) if type(t) == "table" then return t[sp] or t[1] end return t end
 
   local function frage(titel, zeile, ja, id, arg)
     if not form.openDialog then return end
@@ -92,36 +93,52 @@ return function(w, F, fertig, suche, aktion)
   -- nach einer Suche mit mehreren passenden Sensoren der Hinweis «n Sensoren passen».
   local pz = form.addExpansionPanel(T.mZuordnung or "Zuordnung")
   pcall(pz.open, pz, false)
-  -- Zahl als Hex-Text, nur wenn sie eine glaubhafte ganze Zahl ist (sonst «?»)
-  local function hx(x, stellen)
+  -- Zahl als Hex-Text, nur wenn sie eine glaubhafte ganze Zahl ist (sonst «?»); fmt "%02X" oder "%04X"
+  local fmt, tostr, floor = string.format, tostring, math.floor
+  local function hx(x, muster)
     if type(x) ~= "number" or x ~= x or x < 0 or x > 65535 then return "?" end
-    return string.format("%0" .. stellen .. "X", math.floor(x))
+    return fmt(muster, floor(x))
   end
+  local istQuelle, keiner = F.istQuelle, T.mKeiner or "-"
   local function info(q)
-    if not F.istQuelle(q) then return T.mKeiner or "-" end
-    local function r(f) local okf, v = pcall(q[f], q) if okf then return v end return nil end
-    local nm, ph, id = r("name"), r("physId"), r("appId")
-    local t = tostring(nm or "?")
-    if type(id) == "number" then
-      t = t .. "  P" .. hx(ph, 2) .. " / " .. hx(id, 4)
+    if not istQuelle(q) then return keiner end
+    local ok1, nm = pcall(q.name, q)         -- Befehlsgrenze 0.12.3: ohne Hilfsfunktion je Abfrage
+    local ok3, id = pcall(q.appId, q)
+    local t = tostr(ok1 and nm or "?")
+    if ok3 and type(id) == "number" then
+      local ok2, ph = pcall(q.physId, q)
+      t = t .. "  P" .. hx(ok2 and ph, "%02X") .. " / " .. hx(id, "%04X")
     end
     return t
   end
-  for _, f in ipairs(F.gruppen[1][2]) do
+  local hinweise, passt = w.suchHinweis, T.mPasst
+  local zuordnung = F.gruppen[1][2]
+  for fi = 1, #zuordnung do
+    local f = zuordnung[fi]
     form.addStaticText(form.addLine(tx(f[3]), pz), nil, info(c[f[1]]))
-    local h = w.suchHinweis and w.suchHinweis[f[1]]
-    if h and T.mPasst then
-      local gew = tostring(h[2]) .. " P" .. hx(h[3], 2) .. "/" .. tostring(h[4])
-      form.addStaticText(form.addLine("", pz), nil, string.format(T.mPasst, tostring(h[1]), gew))
+    local h = hinweise and hinweise[f[1]]
+    if h and passt then
+      local gew = tostr(h[2]) .. " P" .. hx(h[3], "%02X") .. "/" .. tostr(h[4])
+      form.addStaticText(form.addLine("", pz), nil, fmt(passt, tostr(h[1]), gew))
     end
   end
 
-  for _, g in ipairs(F.gruppen) do
+  -- Befehlsgrenze 0.12.3: häufige Namen als lokale Werte, Zahl- und Auswahlfelder zuerst geprüft, tx eingebaut
+  local fertigWahl = {}
+  local pcall, type, addLine = pcall, type, form.addLine
+  local addNumber, addChoice = form.addNumberField, form.addChoiceField
+  local gruppen = F.gruppen
+  for gi = 1, #gruppen do
+    local g = gruppen[gi]
     local panel = form.addExpansionPanel(tx(g[1]))
     pcall(panel.open, panel, false)
-    for _, f in ipairs(g[2]) do
+    local felder = g[2]
+    for fi = 1, #felder do
+      local f = felder[fi]
       local feld, art = f[1], f[2]
-      local line = form.addLine(tx(f[3]), panel)
+      local text = f[3]
+      if type(text) == "table" then text = text[sp] or text[1] end
+      local line = addLine(text, panel)
       local function get() return c[feld] end
       local function set(v)
         if art == "q" and not F.istQuelle(v) then v = nil end
@@ -133,24 +150,35 @@ return function(w, F, fertig, suche, aktion)
         c[feld] = v
         fertig()
       end
-      if art == "q" then
-        form.addSourceField(line, nil, get, set)
-      elseif art == "b" then
-        form.addBooleanField(line, nil, get, set)
-      elseif art == "t" then
-        if form.addTextField then form.addTextField(line, nil, get, set) end
-      elseif art == "w" then
-        local wahl = {}
-        for i, a in ipairs(f[5]) do wahl[i] = { tx(a[1]), a[2] } end
-        form.addChoiceField(line, nil, wahl, get, set)
-      elseif art == "z" then
-        local fe = form.addNumberField(line, nil, f[5], f[6], get, set)
+      if art == "z" then
+        local fe = addNumber(line, nil, f[5], f[6], get, set)
         if fe then
           if f[7] and f[7] > 0 then pcall(fe.decimals, fe, f[7]) end
           if f[8] then pcall(fe.suffix, fe, f[8]) end
           if f[9] then pcall(fe.step, fe, f[9]) end
           pcall(fe.default, fe, f[4])
         end
+      elseif art == "w" then
+        -- gleiche Auswahl (INHALT bei 11 Tacho-/Feld-Zeilen) nur einmal bauen, tx eingebaut (Befehlsgrenze 0.12.3)
+        local quelle = f[5]
+        local wahl = fertigWahl[quelle]
+        if not wahl then
+          wahl = {}
+          for i = 1, #quelle do
+            local a = quelle[i]
+            local t = a[1]
+            if type(t) == "table" then t = t[sp] or t[1] end
+            wahl[i] = { t, a[2] }
+          end
+          fertigWahl[quelle] = wahl
+        end
+        addChoice(line, nil, wahl, get, set)
+      elseif art == "b" then
+        form.addBooleanField(line, nil, get, set)
+      elseif art == "q" then
+        form.addSourceField(line, nil, get, set)
+      elseif art == "t" then
+        if form.addTextField then form.addTextField(line, nil, get, set) end
       end
     end
   end

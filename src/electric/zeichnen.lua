@@ -336,15 +336,25 @@ function Z.feld(L, x, y, b, h, k)
   Z.kachel(L, x, y, b, h, alarm and C.rot or nil)
   Z.rechteck(x, y + 6 * s, max(2, floor(4 * s)), h - 12 * s, stufenFarbe(k.st, C.akzent))
   Z.text(L, x + 14 * s, y + 16 * s, k.titel, 14, alarm and C.titelAlarm or C.titel, LEFT, b - 22 * s)
-  Z.wert(L, x + b - 10 * s, y + h * (k.balken and 0.42 or 0.50), k.wert, k.gr or 34, stufenSchrift(k.st, k.farbe or C.weiss), RIGHT, b - 24 * s, true)
-  if k.balken then                                       -- grosses Feld: Balken über dem Zusatz
+  -- 0.14.1: Kompaktansicht: das Feld ist zu niedrig für Zahl und Balken übereinander. Balken links unten wie im
+  -- Feld Zelle, Zahl in normaler Grösse rechts; Zahl und Zusatz enden links vor dem Balken (keine Überlappung).
+  local kb = k.balken and L.kompakt and b * (L.klein and 0.34 or 0.40)
+  local rb = kb and b - kb - 32 * s or b - 24 * s
+  Z.wert(L, x + b - 10 * s, y + h * ((k.balken and not kb) and 0.42 or 0.50), k.wert, kb and 34 or k.gr or 34, stufenSchrift(k.st, k.farbe or C.weiss), RIGHT, rb, true)
+  if kb then
+    local bh = max(7, floor(10 * s))
+    local by = y + h - 15 * s - bh / 2
+    Z.rund(x + 14 * s, by, kb, bh, 2 * s, C.spur)
+    local f = max(0, min(1, k.balken))
+    if f > 0 then Z.rund(x + 14 * s, by, max(2, kb * f), bh, 2 * s, stufenFarbe(k.st, k.balkenFarbe or C.hblau)) end
+  elseif k.balken then                                   -- grosses Feld: Balken über dem Zusatz
     local bh = max(6, floor(12 * s))
     local by = y + h - 34 * s - bh
     Z.rund(x + 14 * s, by, b - 28 * s, bh, 3 * s, C.spur)
     local f = max(0, min(1, k.balken))
     if f > 0 then Z.rund(x + 14 * s, by, max(2, (b - 28 * s) * f), bh, 3 * s, stufenFarbe(k.st, k.balkenFarbe or C.hblau)) end
   end
-  if k.zusatz then Z.text(L, x + b - 10 * s, y + h - 15 * s, k.zusatz, 12, k.zusatzFarbe or C.titel, RIGHT, k.links and b * 0.5 or b - 24 * s) end
+  if k.zusatz then Z.text(L, x + b - 10 * s, y + h - 15 * s, k.zusatz, 12, k.zusatzFarbe or C.titel, RIGHT, kb and rb or k.links and b * 0.5 or b - 24 * s) end
   if k.links then Z.text(L, x + 14 * s, y + h - 15 * s, k.links, 12, k.linksFarbe or C.gelb, LEFT, b * 0.45, true) end
 end
 
@@ -391,6 +401,38 @@ function Z.kurz(t, n)
   return k .. "."
 end
 
+-- 0.14.1: Warnung/Alarm und Studio-Hinweis/-Grund zugleich: links der Alarm (volle Schrift, mindestens die halbe Breite),
+-- rechts daneben der Hinweis (Schrift darf kleiner werden). Passt der Hinweis nicht ganz daneben, steht der Alarm
+-- allein. Der Alarm wird nie gekürzt oder verdrängt. Rückgabe true = gezeichnet.
+function Z.geteilt(L, x, y, b, h, r, at, af, atf, ht)
+  local C, s = Z.C, L.s
+  local ab, pad = max(4, floor(6 * s)), 12 * s
+  local bt = Z.breite(L, at, 16) + 2 * pad
+  local ba = max(bt, b * 0.5)
+  if Z.breite(L, ht, 1) + 2 * pad > b - ba - ab then ht = ht:gsub(" %(.*%)$", "") end
+  local hb = Z.breite(L, ht, 1) + 2 * pad
+  if ba + ab + hb > b then                               -- schmales Display: Alarm nur so breit wie sein Text
+    ba = max(bt, b - ab - hb)
+    if ba + ab + hb > b then return false end
+  end
+  local bh = b - ba - ab
+  Z.rund(x, y, ba, h, r, af)
+  Z.text(L, x + ba / 2, y + h / 2, at, 16, atf, CENTERED, ba - pad)
+  Z.rund(x + ba + ab, y, bh, h, r, C.grundHinweis)
+  Z.text(L, x + ba + ab + bh / 2, y + h / 2, ht, 16, C.hinweisSchrift, CENTERED, bh - pad)
+  return true
+end
+
+-- Vollbild: Meldezeile geteilt, wenn eine Warnung/ein Alarm und ein Studio-Hinweis (oder der Grund der
+-- Standardanzeige) zugleich anstehen; sonst zeichnet kopf.lua die Zeile wie bisher
+function Z.meldungGeteilt(w, L)
+  local hw = w.sHinweis or w.kopfGrund
+  if (w.nAktiv or 0) == 0 or not hw or not w.meldText then return false end
+  local C = Z.C
+  return Z.geteilt(L, L.gp, L.top, L.W - 2 * L.gp, L.mh, 8 * L.s, w.meldText, w.stufe == 2 and C.rot or C.orange,
+    w.stufe == 2 and C.aufRot or C.dunkel, hw)
+end
+
 -- Meldezeile, wenn kopf.lua nichts zeigt (keine Warnung, kein Hinweis): Studio-Hinweis bzw. Grund der Standardanzeige
 function Z.meldungRest(w, L)
   if (w.nAktiv or 0) > 0 or w.hinweis then return end
@@ -429,6 +471,8 @@ local function leisteB1(w, L)
   local hw = w.sHinweis or w.kopfGrund
   if w.stufe > 0 and w.meldText then
     mt, mf, tf = w.meldText, w.stufe == 2 and C.rot or C.orange, w.stufe == 2 and C.auf or C.dunkel
+    -- 0.14.1: Studio-Hinweis bzw. Grund der Standardanzeige neben dem Alarm statt unsichtbar
+    if hw and rest - x > 40 and Z.geteilt(L, x, py, rest - x, ph, ph / 2, mt, mf, tf, hw) then return end
   elseif w.hinweis then
     mt, mf, tf = w.hinweis, C.blau, C.dunkel
   elseif hw then

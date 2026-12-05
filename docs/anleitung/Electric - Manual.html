@@ -48,7 +48,7 @@
 <body>
 
 <h1>Electric</h1>
-<div class="unter">Display for electric planes · Manual · Version 0.14.0 · 30 Nov 2026</div>
+<div class="unter">Display for electric planes · Manual · Version 0.14.1 · 5 Dec 2026</div>
 
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Electric on the radio"></div>
 
@@ -63,7 +63,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>An electric model with telemetry, sensors already discovered (Model › Telemetry › Discover sensors). At least the pack
       voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.</li>
   <li>A computer with FrSky Suite and a USB cable.</li>
-  <li>The file <code>Electric-0.14.0.zip</code>. It is inside <code>Electric-0.14.0-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
+  <li>The file <code>Electric-0.14.1.zip</code>. It is inside <code>Electric-0.14.1-share.zip</code>. Unzip only the outer ZIP, not the inner one.</li>
 </ul>
 
 <h2>2. Install</h2>
@@ -72,7 +72,7 @@ display except where noted; the English display uses the same layout.</p>
   <li>The radio shows a choice. Select <b>Ethos Suite</b>.</li>
   <li>Open <b>FrSky Suite</b> on the computer. The radio appears at the top.</li>
   <li>Click <b>Lua library</b>, then <b>Install from local ZIP</b>.</li>
-  <li>Select <code>Electric-0.14.0.zip</code>. The Suite copies everything to the right place.</li>
+  <li>Select <code>Electric-0.14.1.zip</code>. The Suite copies everything to the right place.</li>
   <li>Unplug the cable and restart the radio.</li>
 </ol>
 <p class="klein">Without the Suite: connect the radio as «USB storage» and copy the folder <code>electric</code> from the ZIP into
@@ -164,7 +164,7 @@ battery type) and then counts down with the used mAh and the capacity. «REST» 
 <h3>Compact view</h3>
 <p>If you choose the layout with top and bottom bars (chapter 3), Electric notices it and shows a compact view: a narrow
 bar with flight time, ARMED / MOTOR OFF and signal (model name and radio battery are in the Ethos top bar), below it the
-four gauges and eight fields: the large field (THROTTLE by default, here without bar), fields 1 to 6 and FLIGHTS. Tap FLIGHTS to open the
+four gauges and eight fields: the large field (THROTTLE by default, small bar at the bottom left), fields 1 to 6 and FLIGHTS. Tap FLIGHTS to open the
 flight list. Everything else works as in the full screen.</p>
 <div class="bild"><img src="../bilder-simulator/Electric - Sim 784x316 30 Kompakt Normal mit Gas.png" alt="compact view"></div>
 <p class="klein">Compact view on X20 and X18RS (784 × 316). On X14 and X18 / Twin X Lite it is smaller accordingly.</p>
@@ -316,8 +316,9 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <li><b>Menu › Studio file › Reset:</b> with a file «Back to Studio settings» (your changes on the radio are
   deleted), without a file «Back to defaults» (factory settings and limits; sensors and flights stay). Both ask first.</li>
   <li><b>Messages:</b> if the file is broken, too new or contains invalid entries, a band at the bottom shows it for
-  8 seconds (e.g. «Studio file broken - default»), then an orange «!» stays at the top right. Electric always keeps
-  running, if in doubt with the built-in display.</li>
+  8 seconds (e.g. «Studio file broken - default»), then an orange «!» stays at the top right. If a warning or an
+  alarm is active at the same time, the message appears to the right of the alarm; the alarm stays fully visible.
+  Electric always keeps running, if in doubt with the built-in display.</li>
   <li>Electric also writes <code>…electric.info.json</code> with model name, radio and sensor list. Only Lua-Studio reads it.</li>
 </ul>
 
@@ -352,7 +353,7 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td></tr>
   <tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td></tr>
 </table>
-<p class="klein">Electric version 0.14.0 · 30 Nov 2026</p>
+<p class="klein">Electric version 0.14.1 · 5 Dec 2026</p>
 
 </body>
 </html>

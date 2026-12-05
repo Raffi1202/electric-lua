@@ -4,6 +4,7 @@
 
 All changes are listed in [CHANGELOG.md](../../CHANGELOG.md). Versions:
 
+- 0.14.1 (5.12.2026): compact view: throttle bar beside the value, Studio notice next to an alarm / Kompaktansicht: Gas-Balken neben dem Wert, Studio-Hinweis neben einem Alarm
 - 0.14.0 (30.11.2026): selectable top bar, every call < 10,000 instructions / Kopfleiste wählbar, jeder Aufruf < 10 000 Befehle
 - 0.13.0 (30.11.2026): top bar like all Lua scripts, message line, safe saving in steps, < 10,000 instructions / Kopfzeile wie alle Luas, Meldezeile, sicheres Speichern in Schritten, < 10 000 Befehle
 - 0.12.1 (30.11.2026): review fixes (English terms RPM / TO 0, docs, tests) / Prüfbefunde (englische Begriffe, Doku, Tests)

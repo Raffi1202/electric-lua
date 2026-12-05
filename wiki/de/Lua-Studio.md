@@ -22,7 +22,7 @@ Mit dem PC-Programm **Lua-Studio** gestaltest du die Anzeige je Modell frei: Fü
 
 - **Menü › Studio-Datei › Zurück:** mit Datei «Zurück auf Studio-Stand» (deine Änderungen an der Funke werden gelöscht), ohne Datei «Zurück auf Standard» (Einstellungen und Grenzwerte ab Werk; Sensoren und Flüge bleiben). Beides fragt nach.
 
-- **Hinweise:** Ist die Datei kaputt, zu neu oder enthält sie ungültige Angaben, steht 8 Sekunden lang unten ein Band (z. B. «Studio-Datei kaputt - Standard»), danach oben rechts ein oranges «!». Electric läuft immer weiter, im Zweifel mit der eingebauten Anzeige.
+- **Hinweise:** Ist die Datei kaputt, zu neu oder enthält sie ungültige Angaben, steht 8 Sekunden lang unten ein Band (z. B. «Studio-Datei kaputt - Standard»), danach oben rechts ein oranges «!». Steht gleichzeitig eine Warnung oder ein Alarm an, steht der Hinweis rechts neben dem Alarm; der Alarm bleibt vollständig sichtbar. Electric läuft immer weiter, im Zweifel mit der eingebauten Anzeige.
 
 - Electric schreibt dazu die Datei `…electric.info.json` mit Modellname, Sender und Sensorliste. Nur Lua-Studio liest sie.
 

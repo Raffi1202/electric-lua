@@ -1472,7 +1472,7 @@ function K.zeichne(w)
   if L.kompakt or KOPF == nil then Z.kopf(w, L)
   else
     KOPF.zeichne(w, L, Z)                          -- 0.14.0: Kopfleiste wählbar (kopf.lua)
-    KOPF.meldung(w, L, Z)
+    if not Z.meldungGeteilt(w, L) then KOPF.meldung(w, L, Z) end   -- 0.14.1: Alarm + Studio-Hinweis nebeneinander
     Z.meldungRest(w, L)
   end
   Z.hinweis(w, L)

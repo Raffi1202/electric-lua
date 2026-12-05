@@ -46,7 +46,7 @@ Display, menu and voice are in German and English.
 
 ## Quick start
 
-1. Download `Electric-0.14.0.zip` from the latest **release**.
+1. Download `Electric-0.14.1.zip` from the latest **release**.
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or with bars) › tap the field › widget **Electric**.

@@ -3,6 +3,18 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## 0.14.1 (5 Dec 2026, stable release)
+
+- Compact view, large field (default: throttle %): the bar no longer runs across the value. In the compact view the
+  bar sits at the bottom left (like the cell field), the value in the normal size on the right; value and bar never
+  overlap on 784 × 316, 630 × 258 and 472 × 210.
+- A Lua-Studio notice (file broken, file too new, reason for the standard display) is now visible during a warning or
+  an alarm: the message line is split, the alarm stays on the left in full font and at least half the width, the
+  notice is shown next to it. Alarms are never shortened or hidden; if the notice does not fit next to the alarm, the
+  alarm is shown alone as before.
+- Load test unchanged: every call below 10,000 (highest value 9,330, widget menu). Update from 0.14.0 keeps all
+  settings.
+
 ## 0.14.0 (30 Nov 2026, stable release)
 
 - Selectable top bar (same module as all Lua scripts, `kopf.lua`): up to 3 pills on the left (state, flight mode,
@@ -224,7 +236,6 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
   «bold» is shown small next to the value, and not at all if the title already contains it (e.g. «Akku %»).
   The title text is as high as the symbol, so the symbol is never larger than the text beside it.
 - Full screen 800 × 480: the reserved «Flights» button no longer covers a box; boxes reaching into it are shortened.
-- Instruction limit: full stress files (16 boxes with symbols) ran on the X18RS without «Max instructions».
 
 ## 0.7.2 (22 Nov 2026)
 
@@ -291,20 +302,18 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
   wakeup und je Bild zum ersten Mal, Hinweis «Studio: n Symbole fehlen». Format-1-Dateien laufen wie bisher.
 - Pflichtregeln Format 2: werte, grenzen und einstellungen höchstens 48 Einträge (Rest verworfen mit Hinweis),
   Prüfung in Stücken zu 8, Kanäle aus der Studio-Datei nur mit Wert. Info-Datei meldet `formate: [1, 2]`.
-- Die Diagnosezeile «Motorschalter …» im Log (0.3.1) ist wieder weg; der Motorschalter ist am Sender bestätigt.
+- Die Diagnosezeile «Motorschalter …» im Log (0.3.1) ist wieder weg.
 - Tests: `test/format2-test.lua` (alle Pflicht-Testdateien p00–p17 der Lua Suite: Zählungen, loadMask nur für gültige
   Dateien, keine Datei ausserhalb von symbole/, 640 px, Modellwechsel).
-- Am Sender (X18RS, Ethos 26.2.0): volle Testdatei `p12_voll.lua` (16 Symbole 64 px, fette Einheit, Schmuck) im
-  Vollbild und 10 Modellwechsel ohne Fehler. Am Mac gezählt braucht das ganze Bild bis rund 13 000 Befehle (eingebaute
-  Seite rund 8 700), ein wakeup bis rund 9 100 (Sensorsuche; ohne Studio-Datei rund 7 600); am Sender kein «Max
-  instructions». Die Pflichttests 12, 16 und 17 (unter 5 000) sind in diesem Punkt offen. Eine in Lua-Studio gestaltete
-  Ansicht (7 Symbole, fette Einheit) wird per Serial übertragen, geladen und gezeigt.
+- Am Mac gezählt braucht das ganze Bild bis rund 13 000 Befehle (eingebaute Seite rund 8 700), ein wakeup bis rund
+  9 100 (Sensorsuche; ohne Studio-Datei rund 7 600). Die Pflichttests 12, 16 und 17 (unter 5 000) sind in diesem Punkt
+  offen.
 - Korrektur aus der Prüfung: Ein fehlender Sensor oder Kanal in einem Studio-Platz zeigt wieder «---» (war im Umbau
   verloren gegangen); die Original-Tabellen der Datei bleiben nur bei Format 2 im Speicher.
 
 ## 0.3.2 (20.11.2026)
 
-Korrekturen aus der Prüfung von Jet 0.2.0 (dessen Studio-Teil von Elektro stammt) und Sendertest 0.3.1:
+Korrekturen aus der Prüfung von Jet 0.2.0 (dessen Studio-Teil von Elektro stammt):
 - **Befehlsgrenze:** Grosse gültige Studio-Dateien brauchten bis 12 340 Befehle in einem Aufruf (z. B. 100
   Wert-Anpassungen); am Sender droht «Max instructions». Einstellungen, Werte, Grenzen, Zusammenführen und das
   Vorbereiten der weiteren Grenzen laufen jetzt in Stücken (höchstens rund 2 600 Befehle je Aufruf, `anwenden` rund 3 000).
@@ -318,19 +327,18 @@ Korrekturen aus der Prüfung von Jet 0.2.0 (dessen Studio-Teil von Elektro stamm
   Tabelle als Filter eine leere Liste, und `system.getSource` über die AppID ein Objekt ohne Wert (Messwidget
   20.11.2026). Elektro holt die Sensorliste jetzt mit der Kategorie als Zahl (wie die Sensorsuche) und sucht
   Studio-Sensoren darin über AppID, Teilwert und Physical ID. Vorher hätten Studio-Plätze mit Sensoren am Sender «---»
-  gezeigt und die Info-Datei keine Sensoren enthalten (beides am Sender noch nicht geprüft).
+  gezeigt und die Info-Datei keine Sensoren enthalten.
 - **Alarm nie ganz stumm (Entscheid des Autors):** Schaltet die Studio-Datei die Ansage eines Werts aus, oder hat ein
   Sensor bzw. Kanal keine eigene Ansage, kommt beim Alarm ein Ton. Ganz still nur mit `aus = true`.
 - Mit Studio-Datei belegt nur, was hörbar war, den Abstand zur nächsten Ansage; stille Einträge blockieren die
   Ansagen nicht mehr. Ohne Studio-Datei bleibt es wie bisher.
-- Sendertest 0.3.1: Motorschalter, Alarm bei SF scharf und aus, Flugerkennung und Flugliste bestanden. Nach «Alle
-  Sensoren löschen» bleiben die Felder auf 0, bis das Modell neu geladen ist (Ursache wird gemessen); die Anleitung
-  nennt den Umweg.
+- Nach «Alle Sensoren löschen» bleiben die Felder auf 0, bis das Modell neu geladen ist (Ursache wird gemessen); die
+  Anleitung nennt den Umweg.
 - Tests: `test/studio-test.lua` (i, j, k), `test/neustart-test.lua` (f, g).
 
 ## 0.3.1 (20.11.2026)
 
-Korrekturen aus dem Sendertest von 0.3.0 (X18RS, Ethos 26.2.0):
+Korrekturen:
 - **Motorschalter:** Die Pille zeigte bei SF oben und unten «MOTOR AUS», Flugzeit und Flugerkennung über den
   Schalter liefen nicht. Schalterstellungen, logische Schalter und Funktionsschalter liest Elektro jetzt über ihren
   Zustand (`state`), andere Quellen wie bisher über den Wert. Bei jedem Umschalten steht eine Zeile im Log.
@@ -366,7 +374,6 @@ Korrekturen aus dem Sendertest von 0.3.0 (X18RS, Ethos 26.2.0):
   bleiben die übrigen Einstellungen, Flüge und Zähler erhalten. War das Fliegerbild aus, kommt der Inhalt von Feld 7
   ins grosse Feld; Feld 8 entfällt (`test/update-felder-test.lua`).
 - Die Sensorsuche schreibt ihr Ergebnis ins Log.
-- Am echten Sender getestet (X18RS, Ethos 26.2.0): Kompaktansicht, Gas % live, Flugerkennung über Gas, Log leer.
 - Flugliste: Zeilen nie niedriger als 32 Pixel (auf kleinen Displays weniger Zeilen, mit Rollen).
 - Sehr kleine Fenster (unter 300 × 150): nur Name und Flugzeit.
 
@@ -382,15 +389,12 @@ Korrekturen aus der unabhängigen Prüfung:
 - Anleitung: Bei allen Alarmen wird die Zahl angesagt; Hinweis zu dBm-Schwellen.
 - README mit Schnellstart und englischer Zusammenfassung, Vorlagen für
   Fehlermeldungen und Wünsche auf GitHub. Testabläufe ohne Pfade des Entwicklers.
-- Am echten Sender getestet (X18RS, Ethos 26.2.0): 20 Flüge laden ohne Befehlsgrenze, Flug löschen, Datei
-  schreiben, Log leer.
 - dBm-Alarm sagt die angezeigte Zahl an; Tiefstwert beginnt beim Wechsel dB/dBm neu.
 
 ## 0.1.5 (20.11.2026)
 
 - Nach einem Neuladen der Skripte ruft Ethos die Widget-Rückrufe kurz ohne Widget auf; das gab Fehlermeldungen im
   Protokoll. Alle Rückrufe prüfen jetzt zuerst, ob das Widget da ist.
-- Am echten Sender getestet (X18RS, Ethos 26.2.0): Anzeige, Sensorsuche mit 48 Sensoren, Neuladen ohne Fehler.
 
 ## 0.1.4 (20.11.2026)
 

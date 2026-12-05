@@ -27,7 +27,7 @@
 **Remove:** first take the widget off the screen (Model › Screens), then uninstall it in FrSky Suite under Lua library.
 
 ### Lua memory («too much RAM»)
-All Lua scripts on the radio share one Lua memory (about 2048 KB on the X18RS). If Ethos reports «too much RAM» or not enough Lua memory, switch the radio off and on again. From version 0.5.0 Electric frees its memory when you change to a model without Electric (about 5 KB stay, measured in the simulator).
+All Lua scripts on the radio share one Lua memory (about 2048 KB on the X18RS). If Ethos reports «too much RAM» or not enough Lua memory, switch the radio off and on again. From version 0.5.0 Electric frees its memory when you change to a model without Electric (about 5 KB stay).
 
 ---
 [← Home](../Home.md) | [Previous](FAQ.md) | [Next →](Changelog.md)

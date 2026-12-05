@@ -27,7 +27,7 @@
 **Entfernen:** Zuerst das Widget vom Bildschirm nehmen (Modell › Bildschirme), dann in der FrSky Suite unter Lua-Bibliothek deinstallieren.
 
 ### Lua-Speicher («too much RAM»)
-Alle Lua-Skripte der Funke teilen sich einen Lua-Speicher (rund 2048 KB auf der X18RS). Meldet Ethos «too much RAM» bzw. zu wenig Lua-Speicher, die Funke aus- und wieder einschalten. Ab Version 0.5.0 gibt Electric seinen Speicher frei, wenn du auf ein Modell ohne Electric wechselst (es bleiben rund 5 KB, im Simulator gemessen).
+Alle Lua-Skripte der Funke teilen sich einen Lua-Speicher (rund 2048 KB auf der X18RS). Meldet Ethos «too much RAM» bzw. zu wenig Lua-Speicher, die Funke aus- und wieder einschalten. Ab Version 0.5.0 gibt Electric seinen Speicher frei, wenn du auf ein Modell ohne Electric wechselst (es bleiben rund 5 KB).
 
 ---
 [← Start](../Home.md) | [Zurück](FAQ.md) | [Weiter →](Versionen.md)

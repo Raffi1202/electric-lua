@@ -12,7 +12,11 @@ Ethos-Widget für Elektroflieger auf FrSky-Sendern mit Farbdisplay. Es zeigt auf
 Strom, Drehzahl, Reglertemperatur, Verbrauch, Leistung, Höhe, Speed und Empfang. Dazu kommen Warnungen und Alarme
 mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf Deutsch und Englisch.
 
-![Electric auf 800 × 480 (Ethos-Simulator)](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2004%20Normal.png)
+![Electric auf 800 × 480, dunkel (Ethos-Simulator)](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2004%20Normal.png)
+
+![Electric auf 800 × 480, hell](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2050%20Hell.png)
+
+![Electric auf 800 × 480, Alarm](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2006%20Alarm.png)
 
 - **Vier Tachos:** Akku %, Strom, Drehzahl und Reglertemperatur.
 - **Sechs Felder:** Zelle, Verbraucht, Leistung, Höhe, Speed und Empfang, dazu ein grosses Feld **Gas %** (aus dem
@@ -43,7 +47,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
   Modellwechsel freigegeben (es bleiben rund 5 KB statt über 100 KB), Studio-Datei lädt schneller und zeigt
   «Studio-Datei wird geladen ...» statt kurz der Standardanzeige.
 
-**Status:** öffentliche Vorabversion (pre-release / public beta). Lizenz: GPL-3.0, siehe unten.
+**Status:** stabile Version (stable release). Lizenz: GPL-3.0, siehe unten.
 
 ## Schnellstart in 5 Schritten
 

@@ -10,10 +10,10 @@
 
 | Nr. | Was du siehst | Was es bedeutet |
 |---|---|---|
-| 1 | Kopfzeile und Meldezeile | Statusleiste oben wie bei allen Luas: Pillen für Zustand (OK, WARNUNG, ALARM, KEINE DATEN), Flugphase, SCHARF / MOTOR AUS und eigene Schalter; rechts Modellname, Flugzeit, Empfang, Senderakku und Seitenzähler («Werte 1/2»). Darunter erscheint bei einer Warnung eine orange, bei einem Alarm eine rote Meldezeile mit dem Grund im Klartext (z. B. «AKKU TIEF»), sonst für Hinweise. |
-| 2 | Flugzeit | Dauer des laufenden Flugs in Minuten:Sekunden. Sie läuft nur, solange der Motor an ist. |
-| 3 | SCHARF / MOTOR AUS | Stellung des Motorschalters (nur wenn einer eingestellt ist). Links davon erscheinen deine eigenen Schalter als grüne Pille, solange sie eingeschaltet sind (z. B. «FAHRWERK»). Ist zu wenig Platz, fällt die vordere weg. |
-| 4 | Balken, Akkusymbol | Empfangsstärke (RSSI) in vier Stufen und der Akku des Senders. |
+| 1 | Kopfzeile und Meldezeile | Statusleiste oben wie bei allen Luas: links bis 3 Pillen (ab Werk Zustand und Motor), rechts bis 3 Felder (ab Werk VFR und Senderakku) und der Seitenzähler («1/2»). Was dort steht, wählst du im Menü unter Anzeige (Kopfleiste Pille 1–3, Feld 1–3). Darunter erscheint bei einer Warnung eine orange, bei einem Alarm eine rote Meldezeile mit dem Grund im Klartext (z. B. «AKKU TIEF»), sonst für Hinweise. |
+| 2 | Pille Zustand | OK, WARNUNG, ALARM oder KEINE DATEN. Bei einem Alarm blinkt sie. |
+| 3 | SCHARF / MOTOR AUS | Stellung des Motorschalters (nur wenn einer eingestellt ist). Deine eigenen Schalter erscheinen als Pille, solange sie eingeschaltet sind (z. B. «FAHRWERK»), wenn du im Menü unter Anzeige «Schalter 1» oder «Schalter 2» als Kopfleisten-Pille wählst (nicht auf Displays unter 560 Pixel Breite). |
+| 4 | VFR, Akkusymbol, Seitenzähler | Ab Werk die Empfangsqualität VFR in % und der Akku des Senders, ganz rechts die Seite («1/2»). Als Feld wählbar sind auch RSSI, LQ, Empfängerakku, Empfangsbalken, Flugzeit (Minuten:Sekunden, läuft nur, solange der Motor an ist), Uhrzeit, Modellname und Flugnummer. |
 | 5 | Vier Tachos | Ab Werk AKKU (Akkustand in %, darunter Zellenzahl und Gesamtspannung), STROM in Ampere, DREHZAHL in U/min und REGLERTEMP. in °C. «MAX» darunter ist der höchste gemessene Wert mit diesem Akku, keine Grenze. |
 | 6 | GAS | Gas in % aus dem Gaskanal, darunter der Strom dazu («bei 46 A») und ein Balken. Steht dort orange «Gaskanal wählen», im Menü unter Flug den Gaskanal wählen. Im Menü (Felder › Grosses Feld) wählst du auch einen anderen Inhalt. |
 | 7 | «8 Flüge» | Zahl der Flüge dieses Modells, der laufende mitgezählt, sobald er zählt (Kapitel 7). Antippen öffnet die Flugliste. |

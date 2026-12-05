@@ -13,7 +13,11 @@ with a colour display. It shows battery %, cells (with or without a cell sensor)
 capacity, power, altitude, speed and signal, with warnings and alarms with voice announcements and a flight list.
 Display, menu and voice are in German and English.
 
-![Electric on 800 × 480 (Ethos simulator)](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2012%20Englisch.png)
+![Electric on 800 × 480, dark (Ethos simulator)](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2014%20Englisch%20Normal.png)
+
+![Electric on 800 × 480, light](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2051%20Hell%20Englisch.png)
+
+![Electric on 800 × 480, alarm](docs/bilder-simulator/Electric%20-%20Sim%20800x480%2012%20Englisch.png)
 
 - **Four gauges:** battery %, current, RPM and ESC temperature.
 - **Six fields:** cell, used, power, altitude, speed and signal, plus a large **throttle %** field. You choose what goes where in the menu.
@@ -38,7 +42,7 @@ Display, menu and voice are in German and English.
 - **New in 0.5.0:** «alarm also with motor off» per value (menu and Lua-Studio, on by default), memory is freed on model
   change (about 5 KB stay instead of over 100 KB), the Studio file loads faster and shows «Loading Studio file ...».
 
-**Status:** public pre-release (public beta). 0.14.0 is tested in the Ethos simulator and with Mac tests; the transmitter test on the
+**Status:** stable release. 0.14.0 is tested in the Ethos simulator and with Mac tests; the transmitter test on the
 X18RS follows. Use at your own risk. License: GPL-3.0, see below.
 
 ## Quick start

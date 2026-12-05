@@ -129,9 +129,9 @@ field shows «Cell count?» in orange and the battery gauge «Set cell count».<
 <div class="bild">
   <img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Display with numbers">
   <span class="nr" style="left:2%;top:12%">1</span>
-  <span class="nr" style="left:50%;top:5%">2</span>
-  <span class="nr" style="left:79%;top:5%">3</span>
-  <span class="nr" style="left:93%;top:5%">4</span>
+  <span class="nr" style="left:8%;top:10.5%">2</span>
+  <span class="nr" style="left:22%;top:10.5%">3</span>
+  <span class="nr" style="left:88%;top:10.5%">4</span>
   <span class="nr" style="left:3%;top:17%">5</span>
   <span class="nr" style="left:3%;top:60%">6</span>
   <span class="nr" style="left:3%;top:93%">7</span>
@@ -142,13 +142,13 @@ field shows «Cell count?» in orange and the battery gauge «Set cell count».<
   <span class="nr" style="left:75%;top:80%">12</span>
   <span class="nr" style="left:97%;top:80%">13</span>
 </div>
-<p class="klein">This picture shows an alarm (red frames; from 0.13.0 the reason is in a red line under the top bar, the picture still shows the older red top bar).</p>
+<p class="klein">This picture shows an alarm (red frames; the reason is in the red message line under the top bar).</p>
 <table>
   <tr><th style="width:9mm">No.</th><th>What you see</th><th>What it means</th></tr>
-  <tr><td><span class="n">1</span></td><td>Top bar and message line</td><td>Status bar at the top as in all Lua scripts: pills for state (OK, WARNING, ALARM, NO DATA), flight mode, ARMED / MOTOR OFF and own switches; on the right model name, flight time, signal, radio battery and page counter («Values 1/2»). Below it an orange message line appears on a warning and a red one on an alarm, with the reason in plain text (e.g. «BATTERY LOW»), otherwise for hints.</td></tr>
-  <tr><td><span class="n">2</span></td><td>Flight time</td><td>Duration of the current flight in minutes:seconds. It runs only while the motor is on.</td></tr>
-  <tr><td><span class="n">3</span></td><td>ARMED / MOTOR OFF</td><td>Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out.</td></tr>
-  <tr><td><span class="n">4</span></td><td>Bars, battery icon</td><td>Signal strength (RSSI) in four steps and the radio's own battery.</td></tr>
+  <tr><td><span class="n">1</span></td><td>Top bar and message line</td><td>Status bar at the top as in all Lua scripts: up to 3 pills on the left (by default state and motor), up to 3 fields on the right (by default VFR and radio battery) and the page counter («1/2»). You choose what is shown in the menu under Display (Header pill 1–3, field 1–3). Below it an orange message line appears on a warning and a red one on an alarm, with the reason in plain text (e.g. «BATTERY LOW»), otherwise for hints.</td></tr>
+  <tr><td><span class="n">2</span></td><td>State pill</td><td>OK, WARNING, ALARM or NO DATA. It flashes on an alarm.</td></tr>
+  <tr><td><span class="n">3</span></td><td>ARMED / MOTOR OFF</td><td>Position of the motor switch (only if one is set). Your own switches appear as a pill while switched on (e.g. «GEAR») if you choose «Switch 1» or «Switch 2» as a header pill in the menu under Display (not on displays less than 560 pixels wide).</td></tr>
+  <tr><td><span class="n">4</span></td><td>VFR, battery icon, page counter</td><td>By default the signal quality VFR in % and the radio's own battery, at the far right the page («1/2»). Also selectable as a field: RSSI, LQ, receiver battery, signal bars, flight time (minutes:seconds, runs only while the motor is on), clock, model name and flight number.</td></tr>
   <tr><td><span class="n">5</span></td><td>Four gauges</td><td>By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, RPM in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit.</td></tr>
   <tr><td><span class="n">6</span></td><td>THROTTLE</td><td>Throttle in % from the throttle channel, below it the current at that moment («at 46 A») and a bar. If it shows «Select throttle» in orange, choose the <b>Throttle channel</b> in the menu under Flight. In the menu (Fields › Large field) you can also choose another content.</td></tr>
   <tr><td><span class="n">7</span></td><td>«8 flights»</td><td>Number of flights of this model, the current one included once it counts (chapter 7). Tap to open the flight list.</td></tr>
@@ -194,8 +194,8 @@ Set both in the menu group <b>Limits</b>; 0 switches a limit off. Defaults:</p>
 <p class="klein">The cell limits are for LiPo and LiHV. If you choose another battery type while the cell limits are still at
 their defaults, Electric changes them: LiFe 3.00/2.80 V, Li-Ion 3.20/3.00 V, NiMH 1.10/1.00 V.</p>
 <div class="halb">
-  <div><img src="../bilder-simulator/Electric - Sim 800x480 05 Warnung.png" alt="warning"><div class="t">Warning: top bar and value orange, no tone</div></div>
-  <div><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="alarm"><div class="t">Alarm: top bar red, red frame, tone and voice</div></div>
+  <div><img src="../bilder-simulator/Electric - Sim 800x480 05 Warnung.png" alt="warning"><div class="t">Warning: pill, message line and value orange, no tone</div></div>
+  <div><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="alarm"><div class="t">Alarm: pill and message line red, red frame, tone and voice</div></div>
 </div>
 <p>A warning appears when the value is beyond the limit for 1 second and disappears when it is good again for 3 seconds. An
 alarm beeps, announces the value and repeats every 10 seconds («Repeat alarm every») as long as it lasts. There are always at

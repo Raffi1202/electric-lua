@@ -17,6 +17,11 @@
    "scripts/electric/kern.lua",
    "  local W, H = lcd.getWindowSize()\n",
    "  local W, H = 784, 316\n"
+  ],
+  [
+   "scripts/electric/kern.lua",
+   "  v.vfr24, v.vfr900, v.rxvfr = s(c.vfr), s(c.vfr2), s(c.rxvfr)\n",
+   "  v.vfr24, v.vfr900, v.rxvfr = s(c.vfr), s(c.vfr2), s(c.rxvfr)\n  if tele and TEST and TEST.v then v.vfr24 = 98 end\n"
   ]
  ],
  "schritte": [

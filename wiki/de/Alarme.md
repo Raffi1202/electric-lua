@@ -2,7 +2,7 @@
 
 # Alarme
 
-> **Vorabversion:** Version 0.14.0 ist im Ethos-Simulator getestet, der Sendertest an der X18RS folgt. Nutzung auf eigene Verantwortung.
+> **Stabile Version:** Version 0.14.0 ist im Ethos-Simulator getestet, der Sendertest an der X18RS folgt. Nutzung auf eigene Verantwortung.
 
 
 ## 6. Warnungen und Alarme
@@ -25,10 +25,10 @@ Jeder überwachte Wert hat zwei Grenzen: Warnung (orange, nur Anzeige) und Alarm
 Die Zellen-Grenzen gelten für LiPo und LiHV. Wählst du eine andere Akkuart und stehen die Zellen-Grenzen noch auf dem Werkwert, stellt Electric sie passend um: LiFe 3,00/2,80 V, Li-Ion 3,20/3,00 V, NiMH 1,10/1,00 V.
 
 ![Warnung](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2005%20Warnung.png)
-*Warnung: Kopf und Wert orange, kein Ton*
+*Warnung: Pille, Meldezeile und Wert orange, kein Ton*
 
 ![Alarm](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2006%20Alarm.png)
-*Alarm: Kopf rot, roter Rahmen, Ton und Ansage*
+*Alarm: Pille und Meldezeile rot, roter Rahmen, Ton und Ansage*
 
 Eine Warnung erscheint, wenn der Wert 1 Sekunde lang jenseits der Grenze liegt, und verschwindet, wenn er 3 Sekunden lang wieder gut ist. Ein Alarm piept, sagt den Wert an und wiederholt das alle 10 Sekunden («Alarm wiederholen alle»), solange er besteht. Zwischen zwei Ansagen liegen immer mindestens 3 Sekunden.
 

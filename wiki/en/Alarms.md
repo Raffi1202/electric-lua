@@ -2,7 +2,7 @@
 
 # Alarms
 
-> **Pre-release:** version 0.14.0 is tested in the Ethos simulator; the transmitter test on the X18RS follows. Use at your own risk.
+> **Stable release:** version 0.14.0 is tested in the Ethos simulator; the transmitter test on the X18RS follows. Use at your own risk.
 
 
 ## 6. Warnings and alarms
@@ -25,10 +25,10 @@ Every monitored value has two limits: warning (orange, display only) and alarm (
 The cell limits are for LiPo and LiHV. If you choose another battery type while the cell limits are still at their defaults, Electric changes them: LiFe 3.00/2.80 V, Li-Ion 3.20/3.00 V, NiMH 1.10/1.00 V.
 
 ![warning](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2005%20Warnung.png)
-*Warning: top bar and value orange, no tone*
+*Warning: pill, message line and value orange, no tone*
 
 ![alarm](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2012%20Englisch.png)
-*Alarm: top bar red, red frame, tone and voice*
+*Alarm: pill and message line red, red frame, tone and voice*
 
 A warning appears when the value is beyond the limit for 1 second and disappears when it is good again for 3 seconds. An alarm beeps, announces the value and repeats every 10 seconds («Repeat alarm every») as long as it lasts. There are always at least 3 seconds between two announcements.
 

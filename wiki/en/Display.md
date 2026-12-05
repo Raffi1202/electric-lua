@@ -8,14 +8,14 @@
 
 *The numbers of the table are drawn into this picture in the PDF manual.*
 
-This picture shows an alarm (red frames; from 0.13.0 the reason is in a red line under the top bar, the picture still shows the older red top bar).
+This picture shows an alarm (red frames; the reason is in the red message line under the top bar).
 
 | No. | What you see | What it means |
 |---|---|---|
-| 1 | Top bar and message line | Status bar at the top as in all Lua scripts: pills for state (OK, WARNING, ALARM, NO DATA), flight mode, ARMED / MOTOR OFF and own switches; on the right model name, flight time, signal, radio battery and page counter («Values 1/2»). Below it an orange message line appears on a warning and a red one on an alarm, with the reason in plain text (e.g. «BATTERY LOW»), otherwise for hints. |
-| 2 | Flight time | Duration of the current flight in minutes:seconds. It runs only while the motor is on. |
-| 3 | ARMED / MOTOR OFF | Position of the motor switch (only if one is set). To its left your own switches appear as green pills while switched on (e.g. «GEAR»). If there is not enough room, the front one is left out. |
-| 4 | Bars, battery icon | Signal strength (RSSI) in four steps and the radio's own battery. |
+| 1 | Top bar and message line | Status bar at the top as in all Lua scripts: up to 3 pills on the left (by default state and motor), up to 3 fields on the right (by default VFR and radio battery) and the page counter («1/2»). You choose what is shown in the menu under Display (Header pill 1–3, field 1–3). Below it an orange message line appears on a warning and a red one on an alarm, with the reason in plain text (e.g. «BATTERY LOW»), otherwise for hints. |
+| 2 | State pill | OK, WARNING, ALARM or NO DATA. It flashes on an alarm. |
+| 3 | ARMED / MOTOR OFF | Position of the motor switch (only if one is set). Your own switches appear as a pill while switched on (e.g. «GEAR») if you choose «Switch 1» or «Switch 2» as a header pill in the menu under Display (not on displays less than 560 pixels wide). |
+| 4 | VFR, battery icon, page counter | By default the signal quality VFR in % and the radio's own battery, at the far right the page («1/2»). Also selectable as a field: RSSI, LQ, receiver battery, signal bars, flight time (minutes:seconds, runs only while the motor is on), clock, model name and flight number. |
 | 5 | Four gauges | By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, RPM in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit. |
 | 6 | THROTTLE | Throttle in % from the throttle channel, below it the current at that moment («at 46 A») and a bar. If it shows «Select throttle» in orange, choose the Throttle channel in the menu under Flight. In the menu (Fields › Large field) you can also choose another content. |
 | 7 | «8 flights» | Number of flights of this model, the current one included once it counts (chapter 7). Tap to open the flight list. |

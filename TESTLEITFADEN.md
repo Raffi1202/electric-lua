@@ -80,7 +80,7 @@ Notiere dir für die Meldung: Sender, Ethos-Version (System › Info) und welche
 ### 6. Motorschalter (Kapitel 7, «Flüge erkennen»)
 - [ ] Prüfen, dass im Menü › Schalter «Motor aus bei» **SF↑** steht (oder deinen Motorschalter wählen). Propeller ab!
 - [ ] Motor scharf schalten, dann wieder aus.
-- **Erwartet:** Oben grüne Pille **SCHARF**, beim Ausschalten graue Pille **MOTOR AUS** und die Ansage «Motor aus».
+- **Erwartet:** Oben die Pille **SCHARF**, beim Ausschalten die Pille **MOTOR AUS** und die Ansage «Motor aus».
 
 ### 7. Flug am Boden, Rückfrage (Kapitel 7)
 - [ ] Motor scharf, etwas über 30 Sekunden laufen lassen (wenig Gas genügt), dann Motor aus.

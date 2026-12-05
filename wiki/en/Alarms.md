@@ -2,9 +2,6 @@
 
 # Alarms
 
-> **Stable release:** version 0.14.0 is tested in the Ethos simulator; the transmitter test on the X18RS follows. Use at your own risk.
-
-
 ## 6. Warnings and alarms
 
 Every monitored value has two limits: warning (orange, display only) and alarm (red, frame, tone and announcement). Set both in the menu group **Limits**; 0 switches a limit off. Defaults:

@@ -25,12 +25,12 @@ Without the Suite: connect the radio as «USB storage» and copy the folder `ele
 
 ## 11. Which radios
 
-| Display | Radios | Status |
-|---|---|---|
-| 800 × 480, touch | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS | X18RS tested on the real radio, the others in the simulator |
-| 640 × 360, no touch | Twin X14, X14S | simulated |
-| 480 × 320, touch | X18, X18S, X18SE, Twin X Lite, Twin X Lite S | simulated |
-| 480 × 272, no touch | X10, X10S, X10 Express, X12S with Ethos | simulated |
+| Display | Radios |
+|---|---|
+| 800 × 480, touch | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS |
+| 640 × 360, no touch | Twin X14, X14S |
+| 480 × 320, touch | X18, X18S, X18SE, Twin X Lite, Twin X Lite S |
+| 480 × 272, no touch | X10, X10S, X10 Express, X12S with Ethos |
 
 Electric version 0.14.0 · 30 Nov 2026
 

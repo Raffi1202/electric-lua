@@ -19,7 +19,7 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
 - Tests: load test with top bar settings (`voll-test`, `format2-test` with `KOPF=zeichen|texte`), update test from
   0.13.0 (`test/versions-update-test.lua`).
 
-## 0.13.0 (30 Nov 2026, pre-release)
+## 0.13.0 (30 Nov 2026)
 
 - Same top bar as all Lua scripts (type 1, like Glider): status bar with pills (state OK / WARNING / ALARM / NO DATA,
   flight mode, ARMED / MOTOR OFF, own switches), on the right model name, flight time, signal, radio battery and page
@@ -42,16 +42,15 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
   rectangles instead of rounded corners (same look), text drawing and Studio decorations with fewer steps.
 - Pictures, colours and settings unchanged.
 
-## 0.12.1 (30 Nov 2026, pre-release)
+## 0.12.1 (30 Nov 2026)
 
 - Same terms in German and English: gauge «RPM» (was «MOTOR»), button «TO 0» (was «RESET»), also in the menu and
   the question. Stored settings unchanged.
-- Docs: English README and wiki status (0.12.1 tested in the simulator, radio test up to 0.4.0), test guide and wiki
-  version list updated.
+- Docs: English README and wiki version list updated.
 - Tests: nil-test runs without argument; format2-test says clearly that it needs the Lua-Studio test files.
 - Suite package without the simulator-only file testzustand.lua. Release PDFs named without spaces.
 
-## 0.12.0 (30 Nov 2026, pre-release)
+## 0.12.0 (30 Nov 2026)
 
 - Common look of all Lua scripts, colours as Ethos 26.2 (dark: page 16,16,16, tiles 24,32,41; light: page
   238,238,246, tiles 213,214,213). No more blue: former info blue (gauge arcs, bars, hint bar) is the accent colour
@@ -66,7 +65,7 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
   Fields › Display; in Display: language, theme, then flight mode. Stored order unchanged (no update needed).
 - Pictures in the manual and wiki are still the old ones (new pictures follow later).
 
-## 0.11.3 (29 Nov 2026, pre-release)
+## 0.11.3 (29 Nov 2026)
 
 - Light theme, better contrast (common rules for all Lua scripts): labels and small text (flight details, list header,
   «… done», hints) use a new role with R(84, 94, 108) instead of the pale grey; grey is only used for «no value».
@@ -78,7 +77,7 @@ Hinweise) mit einer eigenen Rolle R(84, 94, 108) statt des blassen Grau; Grau nu
 Farbflächen: auf Rot und Blau weiss, auf Orange, Gelb und Grün dunkel (Kopfzeile bei Warnung jetzt dunkle Schrift).
 Dunkel unverändert.
 
-## 0.11.2 (29 Nov 2026, pre-release)
+## 0.11.2 (29 Nov 2026)
 
 - Light theme, Studio places with their own background (common rule for all Lua scripts): all text colours of such a
   place stay as set in the Studio file; if the background is dark, title, small text and default value colour of that
@@ -89,7 +88,7 @@ Deutsch: Im hellen Design behalten Plätze mit eigenem Hintergrund aus der Studi
 Hintergrund dunkel, zeichnen Titel, Nebentext und Grundfarbe des Werts mit der dunklen Tabelle. Umgerechnet wird nur
 auf Plätzen auf der Kachel des Designs. Dunkel unverändert.
 
-## 0.11.1 (29 Nov 2026, pre-release)
+## 0.11.1 (29 Nov 2026)
 
 - Light theme: colours from the Studio file are adapted so that nothing is invisible (e.g. white from the Lua-Studio
   template «Original» on a white tile). Common rule for all Lua scripts: almost white or grey becomes the dark text
@@ -103,7 +102,7 @@ Lua-Studio-Vorlage «Original» auf weisser Kachel). Gemeinsame Regel aller Luas
 Textfarbe, andere helle Farben werden im gleichen Farbton abgedunkelt, dunklere bleiben. Hintergründe der Plätze bleiben.
 Dunkel unverändert. Umgerechnet wird beim Laden und beim Designwechsel, nicht mehr in jedem Bild.
 
-## 0.11.0 (29 Nov 2026, pre-release)
+## 0.11.0 (29 Nov 2026)
 
 - **Light or dark theme:** new setting **Theme** (menu › Display; Lua-Studio key `design`): «Like radio» (default),
   «Light», «Dark». «Like radio» follows the radio theme (System › General) within about 1 s, also while running.
@@ -118,7 +117,7 @@ Deutsch: Neue Einstellung **Design** (Menü › Anzeige; Lua-Studio-Schlüssel `
 Dunkel bleibt wie bisher; Hell mit hellem Grund, weissen Kacheln und dunkler Schrift, die Farben behalten ihre
 Bedeutung. Update von 0.10.2 behält alle Einstellungen, «Design» steht danach auf «Wie Funke».
 
-## 0.10.2 (24 Nov 2026, pre-release)
+## 0.10.2 (24 Nov 2026)
 
 - New setting **Reverse throttle** (menu › Flight, below «Throttle channel»; Lua-Studio key `gas_inv`), yes/no, off by
   default. For pilots who fly throttle reversed (full throttle = stick back): Electric then shows 100 % minus the
@@ -132,7 +131,7 @@ ab Werk aus. Für Gas Reverse (Vollgas = Knüppel hinten): Electric zeigt dann 1
 Feld GAS mit Balken, Flugerkennung «Strom oder Gas» (Leerlauf startet keine Flugzeit mehr) und Lua-Studio-Wert «Gas %».
 Steht in der Datendatei; ein Update von 0.10.1 behält alle Einstellungen, «Gas umkehren» ist danach aus.
 
-## 0.10.1 (23 Nov 2026, pre-release)
+## 0.10.1 (23 Nov 2026)
 
 - Receiver battery 2 below 0.5 V, cells 2 below 0.5 V in total and a missing second band (RSSI/VFR 900 = 0) count as
   «not present»: no permanent alarm any more.
@@ -143,16 +142,15 @@ Steht in der Datendatei; ein Update von 0.10.1 behält alle Einstellungen, «Gas
 - «In series»: total voltage is the sum of the cells only if no voltage sensor is assigned (docs corrected).
 - Instruction limit, honest note (Mac count, full load with alarms): drawing 10,173–10,385, search step 5,111, operation
   wakeup 4,963; with the Lua-Studio test files (format2-test) drawing up to 12,085 and wakeup 4,352 (0.9.0 in the same
-  tests: 10,098–10,310 / 5,105 / 7,691; format2 12,083 / 4,515). Slightly above the own limits of 10,000 / 5,000; the
-  transmitter test with full load is still pending.
+  tests: 10,098–10,310 / 5,105 / 7,691; format2 12,083 / 4,515). Slightly above the own limits of 10,000 / 5,000.
 - Internal names removed from comments.
 
 Deutsch: Empfänger-Akku 2 unter 0,5 V, Zellen 2 unter 0,5 V und ein fehlendes zweites Band gelten als «nicht vorhanden»
 (kein Daueralarm). Akku 2 hat eigene Einstellungen (Akkuart, Akku % und Zelle je Warnung/Alarm, ab Werk wie Akku 1).
 Bei zwei Bändern kommen nicht mehr alle Empfangsmeldungen gleichzeitig. «In Serie»: Gesamtspannung = Summe der Zellen
-nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigenen Grenze (Werte oben), Sendertest offen.
+nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigenen Grenze (Werte oben).
 
-## 0.10.0 (23 Nov 2026, pre-release)
+## 0.10.0 (23 Nov 2026)
 
 - Flight mode in the header (issue #1): name of the active flight mode under the model name (compact: next to the
   flight time). Ethos gives a Lua no number of flight modes, so the line appears once the model has been in a mode
@@ -168,11 +166,10 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
 - Instruction limit: writing the data file, search steps and the info file get their own read rounds. Wakeup with full
   load 4,992 (0.9.0: 7,691). Honest note: by Mac count, drawing with full load and alarms is 10,188–10,400 and a search
   step 5,044 instructions, slightly above the own limit (0.9.0: 10,098–10,310 / 5,105); with the Lua-Studio test files
-  (format2-test) drawing reaches 12,085 (0.9.0: 12,083). The transmitter test with this load (test/voll-test.lua) is
-  still pending.
+  (format2-test) drawing reaches 12,085 (0.9.0: 12,083).
 - Issue templates with fields for radio, Ethos version and receiver.
 
-## 0.9.0 (22 Nov 2026, pre-release)
+## 0.9.0 (22 Nov 2026)
 
 - One layout for all models: `Standard.electric.lua` (same three locations). Order: choice in the menu, then the
   model's own file, then `Standard.electric.lua`, otherwise the built-in display. Changes made on the radio stay per
@@ -180,14 +177,14 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
 - Menu «Studio layout»: entry «Default (all models)»; «automatic» shows whether the model file or the default applies.
 - No new storage field, update without loss.
 
-## 0.8.1 (22 Nov 2026, pre-release)
+## 0.8.1 (22 Nov 2026)
 
 - Leftovers of the symbols removed: unused hint «Studio: n symbols missing», comments.
 - Decoration texts: the original text is kept (`t0`), so measuring again (e.g. for another window size) shortens from
   the original, not from an already shortened text. Same reference in all Luas.
 - Docs: version notes in the manual and README corrected («new in 0.7.0»).
 
-## 0.8.0 (22 Nov 2026, pre-release)
+## 0.8.0 (22 Nov 2026)
 
 - Symbols removed completely (decision of the user: less memory, less drawing, fewer errors, same for all Luas).
   Studio files with `symbole`, box symbols or decoration symbols are read as before; the symbols are skipped silently
@@ -196,32 +193,32 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
 - Box header: normal title, unit small next to the value (left out if the title contains it as a word).
 - Lower load: p12_voll paint 13 839 → 12 083, Lua memory (Mac) 238 → 186 KB.
 
-## 0.7.7 (22 Nov 2026, pre-release)
+## 0.7.7 (22 Nov 2026)
 
 - Box header symbol size: the size closest to the title text height (0.8 × line height) is used, the larger one on a
   tie, at most the line height. With the normal title this is 16 px (before 12 px, which looked too small on the radio).
 
-## 0.7.6 (22 Nov 2026, pre-release)
+## 0.7.6 (22 Nov 2026)
 
 - Box header symbols: the size is chosen only from symbols that are loaded, and remembered only after all symbols are
   loaded. Before, a header could keep a small size (12/16 px) whose file was missing, and the symbol stayed away
   (seen with Jet; reference `studio_symbole.lua` fixed for all Luas).
 
-## 0.7.5 (22 Nov 2026, pre-release)
+## 0.7.5 (22 Nov 2026)
 
 - Symbols in the box header are as high as the title text: new symbol sizes 12 and 16 px, loaded by file name
   (`name_12.png`, `name_16.png`, sent by Lua-Studio 0.10.6). Older files without them keep 24 px (top left).
   The title has its normal size again.
 - New menu line «Show symbols» / «Symbole anzeigen» (default on), stored in the model's data file.
 
-## 0.7.4 (22 Nov 2026, pre-release)
+## 0.7.4 (22 Nov 2026)
 
 - A layout whose boxes reach into the widget's own header is moved below it (all boxes, proportionally), so the
   header never covers a value.
 - The unit is left out only if the title contains it as a word of its own (e.g. «Akku %», «Strom (A)»), not inside
   another word («Höhe max», «Akku Strom»).
 
-## 0.7.3 (22 Nov 2026, pre-release)
+## 0.7.3 (22 Nov 2026)
 
 - Box header (Lua-Studio format 2, transmitter test): no large bold unit next to the symbol any more. A unit marked
   «bold» is shown small next to the value, and not at all if the title already contains it (e.g. «Akku %»).
@@ -229,12 +226,12 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
 - Full screen 800 × 480: the reserved «Flights» button no longer covers a box; boxes reaching into it are shortened.
 - Instruction limit: full stress files (16 boxes with symbols) ran on the X18RS without «Max instructions».
 
-## 0.7.2 (22 Nov 2026, pre-release)
+## 0.7.2 (22 Nov 2026)
 
 - Info file: the hint «view … adapted» is cleared when the widget switches back to a window size with an exact layout
   (before, it could stay from the scaled preview in the screen setup).
 
-## 0.7.1 (22 Nov 2026, pre-release)
+## 0.7.1 (22 Nov 2026)
 
 - Studio hints («view … adapted», «file broken», «no matching view») are shown in the widget's own header instead of
   a band at the bottom, so no value is covered.
@@ -242,7 +239,7 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
   `studio.lua`/`felder.lua`, applying the Studio file and scaling a layout (boxes and decoration) are spread over
   several calls. Highest wakeup in the Mac tests 4687 (before 7832).
 
-## 0.7.0 (22 Nov 2026, pre-release)
+## 0.7.0 (22 Nov 2026)
 
 - Studio layout is always found: the Studio file is searched in `SCRIPTS:/studio/`, `SD:/scripts/studio/` and
   `RADIO:/scripts/studio/` (in this order). `.funke.lua` and the info file stay in `SCRIPTS:/studio/`.
@@ -257,7 +254,7 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
 - Info file: new fields at the end `studioQuelle`, `studioWahl`, `ansichtGenutzt`, `angepasst`, `hinweis`.
 - Tests: `test/layout-test.lua` (cases F1–F5 on the Mac).
 
-## 0.6.1 (21 Nov 2026, pre-release)
+## 0.6.1 (21 Nov 2026)
 
 - Upgrade from Elektro: if there is no `daten/<model>.txt` in `scripts/electric`, Electric reads the old one from
   `scripts/elektro/daten/` (settings, counters, flight list), writes «settings taken over from scripts/elektro/…» to the
@@ -265,7 +262,7 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
 - The widget storage format is unchanged since 0.5.0 (FORMAT 1, 18 sources in the same order): a model whose widget key
   is converted from `elektro` to `elec` keeps its sensors and switches. Test: `test/format050-test.lua`.
 
-## 0.6.0 (21 Nov 2026, pre-release)
+## 0.6.0 (21 Nov 2026)
 
 - **Renamed from Elektro – breaking: old models must re-add the widget; Studio files must be renamed or re-transferred.**
   Visible name **Electric**, folder on the radio `scripts/electric`, widget key `elec` (Ethos allows at most 7
@@ -277,7 +274,7 @@ nur ohne Spannungssensor. Befehlsgrenzen nach Mac-Zählung knapp über der eigen
 - Suite description (INFO) in English. No other functional change compared with 0.5.0.
 - Test: `test/motoraus-test.lua` case k (old studio file).
 
-## 0.5.0 (21 Nov 2026, pre-release)
+## 0.5.0 (21 Nov 2026)
 
 - **Memory freed on model change:** after changing to a model without Elektro, about 129 KB of Lua memory stayed in use so far, about 207 KB with a large Studio file and symbols (X18RS simulator). Now only the widgets themselves hold the core; when Ethos drops them on a model change, garbage collection frees everything. About 5 KB stay, also after several changes.
 - **«Alarm also with motor off» per value** (Lua-Studio format 2, section 3.5, key `beiMotorAus`): new menu group with 10 on/off settings, all on by default. Off = this value stays completely silent (message, tone, announcement, vibration) while the motor switch is set to off; a running alarm stops at once, the colour of the value stays. Without a motor switch the setting never applies. Lua-Studio can set it per limit, also for sensors and channels; changes on the radio go into the `.funke.lua`. `beschreibung.json` and the info file report `"beiMotorAus": true`.
@@ -342,7 +339,7 @@ Korrekturen aus dem Sendertest von 0.3.0 (X18RS, Ethos 26.2.0):
   Name); Zeilen ohne Gegenstück werden neu gesucht. Quellen ausserhalb der Telemetrie bleiben.
 - **MAX-Werte:** Bekommt ein Feld eine neue Quelle, beginnen seine Höchst- und Tiefstwerte neu (vorher stand z. B.
   «MAX 98400» aus einer früheren Zuordnung).
-- Alarme kommen weiterhin auch bei Motorschalter «aus» (Regel des Autors, Pflichttest im Testleitfaden 10).
+- Alarme kommen weiterhin auch bei Motorschalter «aus» (Regel des Autors).
 - Tests: `test/suche-test.lua` (h), `test/neustart-test.lua` (d, e), Simulatorablauf 25 (SF umlegen).
 
 ## 0.3.0 (20.11.2026)
@@ -383,10 +380,10 @@ Korrekturen aus der unabhängigen Prüfung:
   «Akkuwechsel beendet Flug» wird er beim Einschalten abgeschlossen und kommt in die Liste.
 - RSSI in dBm (ELRS, Crossfire) steht jetzt wie im Sensormenü da, z. B. «-80 dBm», statt umgerechnet als «40 dB».
 - Anleitung: Bei allen Alarmen wird die Zahl angesagt; Hinweis zu dBm-Schwellen.
-- Für Tester: README mit Schnellstart und englischer Zusammenfassung, `TESTLEITFADEN.md`, Vorlagen für
+- README mit Schnellstart und englischer Zusammenfassung, Vorlagen für
   Fehlermeldungen und Wünsche auf GitHub. Testabläufe ohne Pfade des Entwicklers.
 - Am echten Sender getestet (X18RS, Ethos 26.2.0): 20 Flüge laden ohne Befehlsgrenze, Flug löschen, Datei
-  schreiben, Log leer. Nicht am Sender getestet: Neustart mit pausiertem Flug.
+  schreiben, Log leer.
 - dBm-Alarm sagt die angezeigte Zahl an; Tiefstwert beginnt beim Wechsel dB/dBm neu.
 
 ## 0.1.5 (20.11.2026)

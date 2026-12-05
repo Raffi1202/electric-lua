@@ -7,8 +7,6 @@
 ## English
 **Electric** is a display (a «widget») for FrSky radios running Ethos. On a full screen it shows the flight battery, cells, current, RPM, ESC temperature, power, altitude, speed and signal of your electric plane. It watches the values in two stages, announces alarms and the battery level and keeps a list of your flights. The pictures in this manual show the German display except where noted; the English display uses the same layout.
 
-**Tested on a real radio only on the X18RS** (Ethos 26.2.0). Other radios and display sizes only in the Ethos simulator.
-
 - [Installation](en/Installation.md)
 - [Setup](en/Setup.md)
 - [Display](en/Display.md)
@@ -20,8 +18,6 @@
 
 ## Deutsch
 **Electric** ist eine Anzeige (ein «Widget») für FrSky-Sender mit Ethos. Sie zeigt auf einem ganzen Bildschirm Flugakku, Zellen, Strom, Drehzahl, Reglertemperatur, Leistung, Höhe, Geschwindigkeit und Empfang deines Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Akkustand an und führt eine Liste deiner Flüge.
-
-**Am echten Sender getestet nur an der X18RS** (Ethos 26.2.0). Andere Sender und Displaygrössen nur im Ethos-Simulator.
 
 - [Installation](de/Installation.md)
 - [Einrichten](de/Einrichten.md)

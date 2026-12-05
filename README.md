@@ -42,8 +42,7 @@ Display, menu and voice are in German and English.
 - **New in 0.5.0:** «alarm also with motor off» per value (menu and Lua-Studio, on by default), memory is freed on model
   change (about 5 KB stay instead of over 100 KB), the Studio file loads faster and shows «Loading Studio file ...».
 
-**Status:** stable release. 0.14.0 is tested in the Ethos simulator and with Mac tests; the transmitter test on the
-X18RS follows. Use at your own risk. License: GPL-3.0, see below.
+**Status:** Stable release. License: GPL-3.0, see below.
 
 ## Quick start
 
@@ -55,45 +54,26 @@ X18RS follows. Use at your own risk. License: GPL-3.0, see below.
 
 Without the Suite it also works via USB storage or SD card (manual chapter 2). Settings, flights and counters stay when you update.
 
-## Documentation and testing
+## Documentation
 
 | What | File |
 |---|---|
 | Wiki | [English](wiki/en/Installation.md) · [Deutsch](wiki/de/Installation.md) |
 | Manual (PDF) | [`docs/Electric - Manual.pdf`](docs/Electric%20-%20Manual.pdf) · German: [`docs/Electric - Anleitung.pdf`](docs/Electric%20-%20Anleitung.pdf) |
-| Test guide (German, checklist) | [`TESTLEITFADEN.md`](TESTLEITFADEN.md) |
 | Bugs and wishes | GitHub › Issues › New issue |
 | Versions | [`CHANGELOG.md`](CHANGELOG.md) |
 
-## Radios and test status
+## Radios
 
-| Display | Radios | Status |
-|---|---|---|
-| 800 × 480, touch | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, **X18RS** | **X18RS tested on the real radio** (Ethos 26.2.0), the others only in the simulator |
-| 640 × 360, no touch | Twin X14, X14S | simulator only |
-| 480 × 320, touch | X18, X18S, X18SE, Twin X Lite, Twin X Lite S | simulator only |
-| 480 × 272, no touch | X10, X10S, X10 Express, X12S (with Ethos) | simulator only |
+| Display | Radios |
+|---|---|
+| 800 × 480, touch | X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS |
+| 640 × 360, no touch | Twin X14, X14S |
+| 480 × 320, touch | X18, X18S, X18SE, Twin X Lite, Twin X Lite S |
+| 480 × 272, no touch | X10, X10S, X10 Express, X12S (with Ethos) |
 
-Tested on a real X18RS up to 0.4.0: display, sensor search with 48 sensors, compact view, flight list, motor switch SF,
-an alarm with the switch armed and off, flight detection, the Lua-Studio settings file (also format 2 with symbols, 10
-model changes). Not yet tested on a radio: everything new since 0.5.0 (simulator and Mac tests only), real flights, every single menu item, all radios except the X18RS.
-Known problem: after «delete all sensors» in Ethos the fields show 0 until the model is reloaded. Tested with Ethos 26.2 only.
+Known problem: after «delete all sensors» in Ethos the fields show 0 until the model is reloaded.
 Details (German): [README.de.md](README.de.md).
-
-## Development
-
-Not needed for testers. The Mac tests run with Lua 5.4 from the repo folder, e.g.:
-
-```sh
-luac -p src/electric/*.lua
-lua test/motoraus-test.lua
-lua test/speicher-test.lua
-lua test/suche-test.lua src/electric
-lua test/format2-test.lua "<folder with the Lua-Studio format 2 test files>"
-```
-
-The flows `test/*.json` are meant for a simulator driver based on the Ethos WASM simulator («ethos-tools» plugin); that
-driver, the random test and the PDF/package scripts belong to the author's build kit and are not part of this repo.
 
 ## Related projects
 

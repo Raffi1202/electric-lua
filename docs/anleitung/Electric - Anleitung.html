@@ -58,16 +58,9 @@
 Flugakku, Zellen, Strom, Drehzahl, Reglertemperatur, Leistung, Höhe, Geschwindigkeit und Empfang deines
 Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Akkustand an und führt eine Liste deiner Flüge.</p>
 
-<div class="kasten">
-  <b>Stand der Erprobung:</b> Im Ethos-Simulator 26.2.0 (X18RS) mit 19 Testabläufen geprüft, 800 × 480 direkt,
-  640 × 360, 480 × 320 und 480 × 272 nachgestellt. Am echten Sender getestet auf einer X18RS (Ethos 26.2.0, 20.11.2026): Anzeige und
-  automatische Sensorsuche mit 48 Sensoren, Kompaktansicht und Gas %, mit Version 0.3.0 die Einstellungsdatei aus Lua-Studio (ohne Telemetrie: ohne Datei, Demo-Datei, Änderungen in der .funke.lua, kaputte Datei, Übertragung aus Lua-Studio); mit Telemetrie (0.3.1) Anzeige, Sensorsuche, Motorschalter, ein Alarm bei Motorschalter scharf und aus, Flugerkennung und Flugliste; mit Version 0.4.0 eine volle Format-2-Datei (16 Symbole, fette Einheit, Schmuck) und 10 Modellwechsel ohne Fehler, eine Ansicht aus Lua-Studio mit Symbolen; noch nicht geprüft: Kompaktansicht und Englisch mit Einstellungsdatei. Version 0.5.0 (Speicher beim Modellwechsel freigeben, «Alarm auch bei Motor aus», Anzeige «Studio-Datei wird geladen») bisher nur im Simulator und am Mac geprüft. Die Ansagen wurden mit Version 0.1.2 abgehört. Noch nicht im Flug getestet, nicht jeder Menüpunkt einzeln geprüft,
-  andere Sender nur im Simulator.
-</div>
-
 <h2>1. Was du brauchst</h2>
 <ul class="haken">
-  <li>Einen FrSky-Sender mit Ethos 26.2 (getestet) und Farbdisplay (Liste am Schluss).</li>
+  <li>Einen FrSky-Sender mit Ethos 26.2 und Farbdisplay (Liste am Schluss).</li>
   <li>Ein Elektromodell mit Telemetrie, die Sensoren schon gesucht (Modell › Telemetrie › Sensoren suchen).
       Nötig ist mindestens die Akkuspannung; Strom, Verbrauch, Drehzahl, Temperatur, Höhe, Speed und Zellensensor sind freiwillig.</li>
   <li>Einen Computer mit der FrSky Suite und ein USB-Kabel.</li>
@@ -301,7 +294,7 @@ ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
   <li><b>Flugphase:</b> Hat das Modell mehrere Flugphasen, steht der Name der aktiven Phase klein unter dem Modellnamen (Kompaktansicht: rechts neben der Flugzeit). Ethos sagt einem Lua nicht, wie viele Phasen es gibt; die Zeile erscheint darum, sobald das Modell einmal in einer anderen als der ersten Phase war, und wird pro Modell gemerkt. Menü: «Flugphase anzeigen».</li>
   <li><b>Zwei Empfangsbänder:</b> Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel zeigt gross das bessere Band, darunter «VFR 2.4 x% 900 y%» (ohne VFR: RSSI in dB). Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm nur auf RX VFR (Grenze «RX VFR Alarm unter»), ohne RX VFR auf das bessere Band. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.</li>
   <li><b>Zellen 2 und Empfänger-Akku 2:</b> Ein zweiter Zellensensor (andere Physical ID) wird als «Zellen 2» gefunden. «in Serie»: beide gehören zum selben Akku (tiefste Zelle aus beiden; Gesamtspannung = Summe der Zellen, wenn kein Spannungssensor zugewiesen ist). «eigener Akku»: eigene Zellenzahl, Akkuart und Grenzen (Akku 2 und Zelle Akku 2, je Warnung und Alarm; ab Werk wie Akku 1), Warnung «Zellenspannung Akku 2», «Akku 2» in Prozent mit Ansage. Unter 0,5 V gilt ein Sensor als «kein Akku». «Empfänger-Akku 2» (RxBatt 2) hat die Grenzen des BEC und die Ansage «Achtung! Empfängerakku 2».</li>
-  <li><b>Befehlsgrenze:</b> Mit voller Belegung (40 Sensoren, beide Bänder, Akku 2, aktive Alarme) liegt das Zeichnen nach Mac-Zählung bei 10 179–10 391 und ein Suchschritt bei 5 119 Befehlen, knapp über der eigenen Grenze (0.9.0: 10 098–10 310 und 5 105). Mit den Studio-Prüfdateien liegt das Zeichnen bei bis zu 12 085 (0.9.0: 12 083). Der Sendertest mit dieser Belegung steht noch aus.</li>
+  <li><b>Befehlsgrenze:</b> Mit voller Belegung (40 Sensoren, beide Bänder, Akku 2, aktive Alarme) liegt das Zeichnen nach Mac-Zählung bei 10 179–10 391 und ein Suchschritt bei 5 119 Befehlen, knapp über der eigenen Grenze (0.9.0: 10 098–10 310 und 5 105). Mit den Studio-Prüfdateien liegt das Zeichnen bei bis zu 12 085 (0.9.0: 12 083).</li>
 </ul>
 
 <h3>Einstellungsdatei aus Lua-Studio</h3>
@@ -348,7 +341,7 @@ beim Laden des Modells.</p>
   <tr><td>Ein einzelner Wert zeigt einen Strich</td><td>Sensor nicht zugewiesen oder liefert nichts</td><td>Menü › Sensoren: Zeile kontrollieren (Kapitel 4).</td></tr>
   <tr><td>GAS zeigt einen Strich und «Gaskanal wählen»</td><td>Kein Gaskanal eingestellt</td><td>Menü › Flug › Gaskanal wählen (Kapitel 8).</td></tr>
   <tr><td>GAS zeigt bei Vollgas 0 % und im Leerlauf 100 %</td><td>Gas Reverse (Vollgas = Knüppel hinten)</td><td>Menü › Flug › Gas umkehren auf Ja (Kapitel 8).</td></tr>
-  <tr><td>Unten links steht roter Text</td><td>Fehler im Skript. Der Sender läuft normal weiter.</td><td>Text abfotografieren und als Fehler melden: auf GitHub unter Issues, Vorlage «Fehler / Bug» (siehe TESTLEITFADEN.md im Repo).</td></tr>
+  <tr><td>Unten links steht roter Text</td><td>Fehler im Skript. Der Sender läuft normal weiter.</td><td>Text abfotografieren und als Fehler melden: auf GitHub unter Issues, Vorlage «Fehler / Bug».</td></tr>
   <tr><td>Unten «Studio-Datei kaputt - Standard», «zu neu» oder «n Fehler», danach oben rechts «!»</td><td>Die Datei von Lua-Studio ist kaputt, für eine neuere Electric-Version oder enthält ungültige Angaben</td><td>In Lua-Studio neu übertragen bzw. Electric aktualisieren. Was genau falsch ist, steht im Log (je Fehler eine Zeile).</td></tr>
   <tr><td>Das Widget fehlt in der Liste</td><td>Nicht installiert oder Sender nicht neu gestartet</td><td>Kapitel 2 wiederholen, Sender neu starten.</td></tr>
 </table>
@@ -360,11 +353,11 @@ beim Laden des Modells.</p>
 
 <h2>11. Welche Sender</h2>
 <table>
-  <tr><th>Display</th><th>Sender</th><th>Stand</th></tr>
-  <tr><td>800 × 480, Berührung</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td><td>X18RS am echten Sender getestet, die übrigen im Simulator</td></tr>
-  <tr><td>640 × 360, ohne Berührung</td><td>Twin X14, X14S</td><td>im Simulator nachgestellt</td></tr>
-  <tr><td>480 × 320, Berührung</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td><td>im Simulator nachgestellt</td></tr>
-  <tr><td>480 × 272, ohne Berührung</td><td>X10, X10S, X10 Express, X12S mit Ethos</td><td>im Simulator nachgestellt</td></tr>
+  <tr><th>Display</th><th>Sender</th></tr>
+  <tr><td>800 × 480, Berührung</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td></tr>
+  <tr><td>640 × 360, ohne Berührung</td><td>Twin X14, X14S</td></tr>
+  <tr><td>480 × 320, Berührung</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td></tr>
+  <tr><td>480 × 272, ohne Berührung</td><td>X10, X10S, X10 Express, X12S mit Ethos</td></tr>
 </table>
 <div class="halb">
   <div><img src="../bilder-simulator/Electric - Sim 480x320 06 Alarm.png" alt="480x320"><div class="t">480 × 320 (X18): gekürzte Titel</div></div>

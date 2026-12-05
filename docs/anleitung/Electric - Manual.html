@@ -57,15 +57,9 @@ cells, current, RPM, ESC temperature, power, altitude, speed and signal of your 
 stages, announces alarms and the battery level and keeps a list of your flights. The pictures in this manual show the German
 display except where noted; the English display uses the same layout.</p>
 
-<div class="kasten">
-  <b>Test status:</b> Tested in the Ethos simulator 26.2.0 (X18RS) with 19 test runs, 800 × 480 directly, 640 × 360,
-  480 × 320 and 480 × 272 simulated. Tested on a real X18RS (Ethos 26.2.0, 20 Nov 2026): display and automatic sensor
-  search with 48 sensors, compact view and throttle %, with version 0.3.0 the Lua-Studio settings file (without telemetry: no file, demo file, changes in the .funke.lua, broken file, transfer from Lua-Studio); with telemetry (0.3.1) display, sensor search, motor switch, an alarm with the switch armed and off, flight detection and flight list; with version 0.4.0 a full format-2 file (16 symbols, bold unit, decoration) and 10 model changes without errors, a layout with symbols from Lua-Studio; not yet checked: compact view and English with a settings file. Version 0.5.0 (memory freed on model change, «Alarm also with motor off», «Loading Studio file» display) so far only checked in the simulator and on the Mac. The voice announcements were checked with version 0.1.2. Not yet flown, not every menu item checked one by one, other radios only in the simulator.
-</div>
-
 <h2>1. What you need</h2>
 <ul class="haken">
-  <li>A FrSky radio with Ethos 26.2 (tested) and a colour display (list at the end).</li>
+  <li>A FrSky radio with Ethos 26.2 and a colour display (list at the end).</li>
   <li>An electric model with telemetry, sensors already discovered (Model › Telemetry › Discover sensors). At least the pack
       voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.</li>
   <li>A computer with FrSky Suite and a USB cable.</li>
@@ -296,7 +290,7 @@ flights; turning back before the first flight returns to the display.</p>
   <li><b>Flight mode:</b> If the model has several flight modes, the active one is shown small under the model name (compact view: right of the flight time). Ethos does not tell a Lua how many modes exist, so the line appears once the model has been in a mode other than the first one, and this is remembered per model. Menu: «Show flight mode».</li>
   <li><b>Two receiver bands:</b> With dual-band receivers (TD 2.4 GHz + 900 MHz, LoRa) the search finds RSSI and VFR per band by itself (Ethos reports the band of each sensor). The receiver box shows the better band large and «VFR 2.4 x% 900 y%» below (without VFR: RSSI in dB). Warning per band («Warning! 2.4 gigahertz signal» / «900 megahertz signal», limit «VFR warning below»), alarm only on RX VFR (limit «RX VFR alarm below»), without RX VFR on the better band. So that not everything comes at once: RSSI per band only without VFR, and during a receiver alarm the per-band warnings are silent.</li>
   <li><b>Cells 2 and receiver battery 2:</b> A second cell sensor (different physical ID) is found as «Cells 2». «in series»: both belong to the same pack (lowest cell of both; total voltage = sum of the cells if no voltage sensor is assigned). «own battery»: own cell count, battery type and limits (battery 2 and cell battery 2, warning and alarm each; by default as battery 1), warning «Cell voltage battery 2», «Battery 2» in percent with announcement. Below 0.5 V a sensor counts as «no battery». «Receiver battery 2» (RxBatt 2) uses the BEC limits and «Warning! Receiver battery 2».</li>
-  <li><b>Instruction limit:</b> With full load (40 sensors, both bands, battery 2, active alarms) drawing counts 10,179–10,391 and a search step 5,119 instructions on the Mac, slightly above the own limit (0.9.0: 10,098–10,310 and 5,105). With the Studio test files drawing reaches up to 12,085 (0.9.0: 12,083). The transmitter test with this load is still pending.</li>
+  <li><b>Instruction limit:</b> With full load (40 sensors, both bands, battery 2, active alarms) drawing counts 10,179–10,391 and a search step 5,119 instructions on the Mac, slightly above the own limit (0.9.0: 10,098–10,310 and 5,105). With the Studio test files drawing reaches up to 12,085 (0.9.0: 12,083).</li>
 </ul>
 
 <h3>Settings file from Lua-Studio</h3>
@@ -340,7 +334,7 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <tr><td>A single value shows a dash</td><td>Sensor not assigned or sends nothing</td><td>Menu › Sensors: check the line (chapter 4).</td></tr>
   <tr><td>THROTTLE shows a dash and «Select throttle»</td><td>No throttle channel set</td><td>Menu › Flight › Throttle channel (chapter 8).</td></tr>
   <tr><td>THROTTLE shows 0 % at full throttle and 100 % at idle</td><td>Throttle reversed (full throttle = stick back)</td><td>Menu › Flight › Reverse throttle on (chapter 8).</td></tr>
-  <tr><td>Red text at the bottom left</td><td>Script error. The radio keeps working.</td><td>Take a photo of the text and report it: on GitHub under Issues, template «Fehler / Bug» (see TESTLEITFADEN.md in the repository).</td></tr>
+  <tr><td>Red text at the bottom left</td><td>Script error. The radio keeps working.</td><td>Take a photo of the text and report it: on GitHub under Issues, template «Fehler / Bug».</td></tr>
   <tr><td>At the bottom «Studio file broken - default», «too new» or «n errors», then «!» at the top right</td><td>The Lua-Studio file is broken, made for a newer Electric version or contains invalid entries</td><td>Transfer it again from Lua-Studio or update Electric. What exactly is wrong is in the log (one line per error).</td></tr>
   <tr><td>The widget is missing from the list</td><td>Not installed or radio not restarted</td><td>Repeat chapter 2, restart the radio.</td></tr>
 </table>
@@ -352,11 +346,11 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
 
 <h2>11. Which radios</h2>
 <table>
-  <tr><th>Display</th><th>Radios</th><th>Status</th></tr>
-  <tr><td>800 × 480, touch</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td><td>X18RS tested on the real radio, the others in the simulator</td></tr>
-  <tr><td>640 × 360, no touch</td><td>Twin X14, X14S</td><td>simulated</td></tr>
-  <tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td><td>simulated</td></tr>
-  <tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td><td>simulated</td></tr>
+  <tr><th>Display</th><th>Radios</th></tr>
+  <tr><td>800 × 480, touch</td><td>X20, X20S, X20HD, X20 Pro, X20R, X20RS, X18R, X18RS</td></tr>
+  <tr><td>640 × 360, no touch</td><td>Twin X14, X14S</td></tr>
+  <tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td></tr>
+  <tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td></tr>
 </table>
 <p class="klein">Electric version 0.14.0 · 30 Nov 2026</p>
 

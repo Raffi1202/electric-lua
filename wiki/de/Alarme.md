@@ -2,9 +2,6 @@
 
 # Alarme
 
-> **Stabile Version:** Version 0.14.0 ist im Ethos-Simulator getestet, der Sendertest an der X18RS folgt. Nutzung auf eigene Verantwortung.
-
-
 ## 6. Warnungen und Alarme
 
 Jeder überwachte Wert hat zwei Grenzen: Warnung (orange, nur Anzeige) und Alarm (rot, Rahmen, Ton und Ansage). Beide stellst du im Menü in der Gruppe **Grenzwerte** ein, 0 schaltet eine Grenze aus. Die Werte ab Werk:

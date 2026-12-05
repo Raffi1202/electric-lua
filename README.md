@@ -30,8 +30,8 @@ Display, menu and voice are in German and English.
 - **Sensors** are assigned automatically on first start. What you choose by hand stays.
 - **Lua-Studio:** a settings file per model from the PC app Lua-Studio designs the display freely (boxes with number,
   gauge, bar, graph or status, own colours; symbols removed from 0.8.0) and sets settings and limits. Without this file everything works as before.
-- **New in 0.14.0:** selectable top bar (up to 3 pills and 3 fields, e.g. VFR, signal bars, flight time, clock, radio battery) in the widget menu › Display; page counter always on the right; every call below 10,000 instructions.
-- **New in 0.13.0:** same top bar as all Lua scripts (status pills, signal, page counter), alarm and warning reason in its own line under it; loading and saving in small steps and safely; every call below 10,000 instructions.
+- **New in 0.14.0:** selectable top bar (up to 3 pills and 3 fields, e.g. VFR, signal bars, flight time, clock, radio battery) in the widget menu › Display; page counter always on the right.
+- **New in 0.13.0:** same top bar as all Lua scripts (status pills, signal, page counter), alarm and warning reason in its own line under it; loading and saving in small steps and safely.
 - **New in 0.12.0:** look like Ethos 26.2 (page and tile colours, accent colour instead of blue), alarm reason in plain text in the red top bar, «MIN» instead of «LOW», new menu order (Flight right after Battery).
 - **New in 0.11.0:** light or dark like the radio (System › General), or fixed in the menu (Display › Theme).
 - **New in 0.10.2:** «Reverse throttle» for throttle reversed (full throttle = stick back): display and flight detection follow it.

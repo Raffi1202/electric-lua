@@ -294,7 +294,6 @@ ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
   <li><b>Flugphase:</b> Hat das Modell mehrere Flugphasen, steht der Name der aktiven Phase klein unter dem Modellnamen (Kompaktansicht: rechts neben der Flugzeit). Ethos sagt einem Lua nicht, wie viele Phasen es gibt; die Zeile erscheint darum, sobald das Modell einmal in einer anderen als der ersten Phase war, und wird pro Modell gemerkt. Menü: «Flugphase anzeigen».</li>
   <li><b>Zwei Empfangsbänder:</b> Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel zeigt gross das bessere Band, darunter «VFR 2.4 x% 900 y%» (ohne VFR: RSSI in dB). Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm nur auf RX VFR (Grenze «RX VFR Alarm unter»), ohne RX VFR auf das bessere Band. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.</li>
   <li><b>Zellen 2 und Empfänger-Akku 2:</b> Ein zweiter Zellensensor (andere Physical ID) wird als «Zellen 2» gefunden. «in Serie»: beide gehören zum selben Akku (tiefste Zelle aus beiden; Gesamtspannung = Summe der Zellen, wenn kein Spannungssensor zugewiesen ist). «eigener Akku»: eigene Zellenzahl, Akkuart und Grenzen (Akku 2 und Zelle Akku 2, je Warnung und Alarm; ab Werk wie Akku 1), Warnung «Zellenspannung Akku 2», «Akku 2» in Prozent mit Ansage. Unter 0,5 V gilt ein Sensor als «kein Akku». «Empfänger-Akku 2» (RxBatt 2) hat die Grenzen des BEC und die Ansage «Achtung! Empfängerakku 2».</li>
-  <li><b>Befehlsgrenze:</b> Mit voller Belegung (40 Sensoren, beide Bänder, Akku 2, aktive Alarme) liegt das Zeichnen nach Mac-Zählung bei 10 179–10 391 und ein Suchschritt bei 5 119 Befehlen, knapp über der eigenen Grenze (0.9.0: 10 098–10 310 und 5 105). Mit den Studio-Prüfdateien liegt das Zeichnen bei bis zu 12 085 (0.9.0: 12 083).</li>
 </ul>
 
 <h3>Einstellungsdatei aus Lua-Studio</h3>
@@ -321,8 +320,10 @@ beim Laden des Modells.</p>
   <li><b>Menü › Studio-Datei › Zurück:</b> mit Datei «Zurück auf Studio-Stand» (deine Änderungen an der Funke werden
   gelöscht), ohne Datei «Zurück auf Standard» (Einstellungen und Grenzwerte ab Werk; Sensoren und Flüge bleiben).
   Beides fragt nach.</li>
-  <li><b>Hinweise:</b> Ist die Datei kaputt, zu neu oder enthält sie ungültige Angaben, steht 8 Sekunden lang unten
-  ein Band (z. B. «Studio-Datei kaputt - Standard»), danach oben rechts ein oranges «!». Steht gleichzeitig eine Warnung oder ein
+  <li><b>Hinweise:</b> Ist die Datei kaputt, zu neu oder enthält sie ungültige Angaben, steht 8 Sekunden lang oben
+  in der Kopfleiste bzw. Meldezeile ein Hinweis (z. B. «Studio-Datei kaputt - Standard»). Zeigt Electric deshalb die
+  eingebaute Anzeige, bleibt danach dort der Grund stehen (z. B. «Studio: Datei fehlerhaft»), sonst erscheint in der
+  Kompaktansicht oben rechts ein oranges «!». Steht gleichzeitig eine Warnung oder ein
   Alarm an, steht der Hinweis rechts neben dem Alarm; der Alarm bleibt vollständig sichtbar. Electric läuft immer
   weiter, im Zweifel mit der eingebauten Anzeige.</li>
   <li>Electric schreibt dazu die Datei <code>…electric.info.json</code> mit Modellname, Sender und Sensorliste. Nur
@@ -343,7 +344,7 @@ beim Laden des Modells.</p>
   <tr><td>GAS zeigt einen Strich und «Gaskanal wählen»</td><td>Kein Gaskanal eingestellt</td><td>Menü › Flug › Gaskanal wählen (Kapitel 8).</td></tr>
   <tr><td>GAS zeigt bei Vollgas 0 % und im Leerlauf 100 %</td><td>Gas Reverse (Vollgas = Knüppel hinten)</td><td>Menü › Flug › Gas umkehren auf Ja (Kapitel 8).</td></tr>
   <tr><td>Unten links steht roter Text</td><td>Fehler im Skript. Der Sender läuft normal weiter.</td><td>Text abfotografieren und als Fehler melden: auf GitHub unter Issues, Vorlage «Fehler / Bug».</td></tr>
-  <tr><td>Unten «Studio-Datei kaputt - Standard», «zu neu» oder «n Fehler», danach oben rechts «!»</td><td>Die Datei von Lua-Studio ist kaputt, für eine neuere Electric-Version oder enthält ungültige Angaben</td><td>In Lua-Studio neu übertragen bzw. Electric aktualisieren. Was genau falsch ist, steht im Log (je Fehler eine Zeile).</td></tr>
+  <tr><td>Oben «Studio-Datei kaputt - Standard», «zu neu» oder «n Fehler», danach «Studio: Datei fehlerhaft» oder oben rechts «!»</td><td>Die Datei von Lua-Studio ist kaputt, für eine neuere Electric-Version oder enthält ungültige Angaben</td><td>In Lua-Studio neu übertragen bzw. Electric aktualisieren. Was genau falsch ist, steht im Log (je Fehler eine Zeile).</td></tr>
   <tr><td>Das Widget fehlt in der Liste</td><td>Nicht installiert oder Sender nicht neu gestartet</td><td>Kapitel 2 wiederholen, Sender neu starten.</td></tr>
 </table>
 

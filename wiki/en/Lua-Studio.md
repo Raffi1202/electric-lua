@@ -22,7 +22,7 @@ With the PC program **Lua-Studio** you design the display freely for each model:
 
 - **Menu › Studio file › Reset:** with a file «Back to Studio settings» (your changes on the radio are deleted), without a file «Back to defaults» (factory settings and limits; sensors and flights stay). Both ask first.
 
-- **Messages:** if the file is broken, too new or contains invalid entries, a band at the bottom shows it for 8 seconds (e.g. «Studio file broken - default»), then an orange «!» stays at the top right. If a warning or an alarm is active at the same time, the message appears to the right of the alarm; the alarm stays fully visible. Electric always keeps running, if in doubt with the built-in display.
+- **Messages:** if the file is broken, too new or contains invalid entries, a notice appears at the top in the header bar or message line for 8 seconds (e.g. «Studio file broken - default»). If Electric therefore uses the built-in display, the reason then stays there (e.g. «Studio: file broken»), otherwise an orange «!» appears at the top right in the compact view. If a warning or an alarm is active at the same time, the message appears to the right of the alarm; the alarm stays fully visible. Electric always keeps running, if in doubt with the built-in display.
 
 - Electric also writes `…electric.info.json` with model name, radio and sensor list. Only Lua-Studio reads it.
 

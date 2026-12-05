@@ -4,7 +4,7 @@
 
 ## 1. What you need
 
-- A FrSky radio with Ethos 26.2 (tested) and a colour display (list at the end).
+- A FrSky radio with Ethos 26.2 and a colour display (list at the end).
 
 - An electric model with telemetry, sensors already discovered (Model › Telemetry › Discover sensors). At least the pack voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.
 

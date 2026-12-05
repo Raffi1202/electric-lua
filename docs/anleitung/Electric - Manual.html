@@ -290,7 +290,6 @@ flights; turning back before the first flight returns to the display.</p>
   <li><b>Flight mode:</b> If the model has several flight modes, the active one is shown small under the model name (compact view: right of the flight time). Ethos does not tell a Lua how many modes exist, so the line appears once the model has been in a mode other than the first one, and this is remembered per model. Menu: «Show flight mode».</li>
   <li><b>Two receiver bands:</b> With dual-band receivers (TD 2.4 GHz + 900 MHz, LoRa) the search finds RSSI and VFR per band by itself (Ethos reports the band of each sensor). The receiver box shows the better band large and «VFR 2.4 x% 900 y%» below (without VFR: RSSI in dB). Warning per band («Warning! 2.4 gigahertz signal» / «900 megahertz signal», limit «VFR warning below»), alarm only on RX VFR (limit «RX VFR alarm below»), without RX VFR on the better band. So that not everything comes at once: RSSI per band only without VFR, and during a receiver alarm the per-band warnings are silent.</li>
   <li><b>Cells 2 and receiver battery 2:</b> A second cell sensor (different physical ID) is found as «Cells 2». «in series»: both belong to the same pack (lowest cell of both; total voltage = sum of the cells if no voltage sensor is assigned). «own battery»: own cell count, battery type and limits (battery 2 and cell battery 2, warning and alarm each; by default as battery 1), warning «Cell voltage battery 2», «Battery 2» in percent with announcement. Below 0.5 V a sensor counts as «no battery». «Receiver battery 2» (RxBatt 2) uses the BEC limits and «Warning! Receiver battery 2».</li>
-  <li><b>Instruction limit:</b> With full load (40 sensors, both bands, battery 2, active alarms) drawing counts 10,179–10,391 and a search step 5,119 instructions on the Mac, slightly above the own limit (0.9.0: 10,098–10,310 and 5,105). With the Studio test files drawing reaches up to 12,085 (0.9.0: 12,083).</li>
 </ul>
 
 <h3>Settings file from Lua-Studio</h3>
@@ -315,8 +314,10 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   them over on request.</li>
   <li><b>Menu › Studio file › Reset:</b> with a file «Back to Studio settings» (your changes on the radio are
   deleted), without a file «Back to defaults» (factory settings and limits; sensors and flights stay). Both ask first.</li>
-  <li><b>Messages:</b> if the file is broken, too new or contains invalid entries, a band at the bottom shows it for
-  8 seconds (e.g. «Studio file broken - default»), then an orange «!» stays at the top right. If a warning or an
+  <li><b>Messages:</b> if the file is broken, too new or contains invalid entries, a notice appears at the top in the
+  header bar or message line for 8 seconds (e.g. «Studio file broken - default»). If Electric therefore uses the built-in
+  display, the reason then stays there (e.g. «Studio: file broken»), otherwise an orange «!» appears at the top right in
+  the compact view. If a warning or an
   alarm is active at the same time, the message appears to the right of the alarm; the alarm stays fully visible.
   Electric always keeps running, if in doubt with the built-in display.</li>
   <li>Electric also writes <code>…electric.info.json</code> with model name, radio and sensor list. Only Lua-Studio reads it.</li>
@@ -336,7 +337,7 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <tr><td>THROTTLE shows a dash and «Select throttle»</td><td>No throttle channel set</td><td>Menu › Flight › Throttle channel (chapter 8).</td></tr>
   <tr><td>THROTTLE shows 0 % at full throttle and 100 % at idle</td><td>Throttle reversed (full throttle = stick back)</td><td>Menu › Flight › Reverse throttle on (chapter 8).</td></tr>
   <tr><td>Red text at the bottom left</td><td>Script error. The radio keeps working.</td><td>Take a photo of the text and report it: on GitHub under Issues, template «Fehler / Bug».</td></tr>
-  <tr><td>At the bottom «Studio file broken - default», «too new» or «n errors», then «!» at the top right</td><td>The Lua-Studio file is broken, made for a newer Electric version or contains invalid entries</td><td>Transfer it again from Lua-Studio or update Electric. What exactly is wrong is in the log (one line per error).</td></tr>
+  <tr><td>At the top «Studio file broken - default», «too new» or «n errors», then «Studio: file broken» or «!» at the top right</td><td>The Lua-Studio file is broken, made for a newer Electric version or contains invalid entries</td><td>Transfer it again from Lua-Studio or update Electric. What exactly is wrong is in the log (one line per error).</td></tr>
   <tr><td>The widget is missing from the list</td><td>Not installed or radio not restarted</td><td>Repeat chapter 2, restart the radio.</td></tr>
 </table>
 

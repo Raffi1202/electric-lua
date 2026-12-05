@@ -34,8 +34,8 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
   Grenzwerte. Ohne diese Datei läuft alles wie bisher.
 - **Schmuck (neu in 0.4.0, Lua-Studio-Format 2):** frei platzierte Texte, Linien und Rahmen. Symbole sind ab 0.8.0
   entfernt (ältere Dateien mit Symbolen laufen weiter, die Symbole werden still überlesen). Format-1-Dateien laufen unverändert.
-- **Neu in 0.14.0:** Kopfleiste wählbar (bis 3 Pillen und 3 Felder, z. B. VFR, Empfangsbalken, Flugzeit, Uhrzeit, Senderakku) im Widget-Menü › Anzeige; Seitenzähler immer rechts; jeder Aufruf unter 10 000 Befehlen.
-- **Neu in 0.13.0:** gleiche Kopfzeile wie alle Luas (Zustands-Pillen, Empfang, Seitenzähler), Grund von Alarm und Warnung in einer eigenen Zeile darunter; Laden und Speichern in kleinen Schritten und sicher; jeder Aufruf unter 10 000 Befehlen.
+- **Neu in 0.14.0:** Kopfleiste wählbar (bis 3 Pillen und 3 Felder, z. B. VFR, Empfangsbalken, Flugzeit, Uhrzeit, Senderakku) im Widget-Menü › Anzeige; Seitenzähler immer rechts.
+- **Neu in 0.13.0:** gleiche Kopfzeile wie alle Luas (Zustands-Pillen, Empfang, Seitenzähler), Grund von Alarm und Warnung in einer eigenen Zeile darunter; Laden und Speichern in kleinen Schritten und sicher.
 - **Neu in 0.12.0:** Erscheinungsbild wie Ethos 26.2 (Farben der Seite und Kacheln, Akzentfarbe statt Blau), Alarmgrund im Klartext im roten Kopf, «MIN» statt «TIEF», neue Menüfolge (Flug direkt nach Akku).
 - **Neu in 0.11.0:** hell oder dunkel wie der Sender (System › Design), oder fest im Menü (Anzeige › Design).
 - **Neu in 0.10.2:** «Gas umkehren» für Gas Reverse (Vollgas = Knüppel hinten): Anzeige und Flugerkennung richten sich danach.
@@ -81,9 +81,6 @@ Einstellungen, Flüge und Zähler erhalten.
 
 **Bekannte Grenzen:**
 - Kompaktansicht (neu in 0.2.0): Fenstergrössen 784 × 316 (X20, X18RS), 630 × 258 (X14), 472 × 210 (X18, Twin X Lite).
-- Befehle je Aufruf (Lua-Studio-Format 2 verlangt unter 5 000): am Mac gezählt braucht das Zeichnen bis rund 13 000
-  (volle Format-2-Datei; eingebaute Seite rund 8 700) und ein wakeup bis rund 9 100 (Sensorsuche; ohne Studio-Datei
-  rund 7 600).
 - Nach «Alle Sensoren löschen» und neuer Suche in Ethos zeigen die Felder 0, auch nach «Suchen» im Widget. Umweg:
   Modell neu laden (anderes Modell wählen und zurück), dann im Widget-Menü «Suchen».
 - Der Lua-Speicher liegt bei rund 133 KB. Mit vielen anderen Lua-Widgets auf dem Sender kann er knapp werden.

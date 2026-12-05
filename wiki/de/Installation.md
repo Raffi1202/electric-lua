@@ -4,7 +4,7 @@
 
 ## 1. Was du brauchst
 
-- Einen FrSky-Sender mit Ethos 26.2 (getestet) und Farbdisplay (Liste am Schluss).
+- Einen FrSky-Sender mit Ethos 26.2 und Farbdisplay (Liste am Schluss).
 
 - Ein Elektromodell mit Telemetrie, die Sensoren schon gesucht (Modell › Telemetrie › Sensoren suchen). Nötig ist mindestens die Akkuspannung; Strom, Verbrauch, Drehzahl, Temperatur, Höhe, Speed und Zellensensor sind freiwillig.
 

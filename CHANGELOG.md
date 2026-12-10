@@ -5,6 +5,7 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
 
 ## Unreleased (Unveröffentlicht)
 
+- Deleted sensor: detected by name «---» and missing AppID (no category check; Ethos reports category 0 after deleting). VFR permission is checked per band (band 1 no longer falls back to the RSSI field of band 2).
 - Signal display, one rule everywhere: with VFR the display shows «VFR 97 %», without VFR «RSSI 80 dB» (dBm sensors:
   «RSSI -85 dBm»), in the signal field, the compact bar and the top bar (field «VFR» falls back to RSSI in dB, field
   «RSSI» now shows dB instead of a percent sign). The field title stays «Signal».

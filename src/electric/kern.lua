@@ -582,6 +582,30 @@ local function empfangMerker(w)
   return a ~= 0
 end
 
+-- Korrektur 3 (10.12.2026): Ist ein Telemetriesensor in Ethos gelöscht, meldet die gemerkte Quelle name() == "---"
+-- (gemessen 26.2.0; auch ein gleichnamiger neuer Sensor wird nie wieder getroffen). Dann wird das Feld leer (und
+-- gespeichert), der Merker «RSSI von der Suche» fällt weg. Gedrosselt: ein Feld je Leserunde (nicht in der schweren Runde). Fehlt nur das
+-- Signal, bleibt der Name erhalten: Telemetrieverlust leert nie ein Feld. Schalter, Geber und Kanäle bleiben.
+local TELE_FELDER = { "uGes", "zellen", "strom", "mah", "proz", "rpm", "temp", "bec", "hoehe", "vario", "speed", "rssi",
+  "lq", "rssi2", "vfr", "vfr2", "rxvfr", "zellen2", "bec2" }
+local function geloeschtPruefen(w)
+  local i = (w.iGel or 0) % #TELE_FELDER + 1
+  w.iGel = i
+  local f, c = TELE_FELDER[i], w.cfg
+  local q = c[f]
+  if q == nil or type(q.name) ~= "function" or type(q.category) ~= "function" then return end
+  local okK, kat = pcall(q.category, q)
+  if not okK or kat ~= CATEGORY_TELEMETRY_SENSOR then return end
+  local okN, n = pcall(q.name, q)
+  if okN and n == "---" then
+    c[f] = nil
+    if w.qAlt then w.qAlt[f] = nil end
+    if f == "rssi" and (w.rssiAuto or 0) & 1 ~= 0 then w.rssiAuto = w.rssiAuto & ~1
+    elseif f == "rssi2" and (w.rssiAuto or 0) & 2 ~= 0 then w.rssiAuto = w.rssiAuto & ~2 end
+    if model and model.dirty then pcall(model.dirty) end
+  end
+end
+
 -- Eine Warnung führen: kommt nach AN_S, geht nach AUS_S (so flattert sie an der Grenze nicht).
 local function melde(w, now, name, stufe, bed, wav, wert, einh, dez)
   local m = w.meld[name]
@@ -1267,6 +1291,7 @@ function K.wecke(w)
       w.tE = now
       liesEinheiten(w)
     end
+    geloeschtPruefen(w)
     warnungen(w, now)
     flug(w, now, dt)
     ansagen(w, now)
@@ -1355,9 +1380,10 @@ function K.wecke(w)
             if model and model.dirty then pcall(model.dirty) end
           end
           if auto and (n > 0 or (w.nAuto or 0) >= 10) then w.autoOffen = false end
-          -- Entscheid 10.12.2026: nur RSSI gefunden (Merker gesetzt) -> automatische Suche bleibt offen (alle 30 s),
-          -- bis VFR erscheint; die Anzeige wechselt dann selbst auf VFR (v.vfr hat Vorrang vor RSSI)
-          if empfangMerker(w) then w.autoOffen, w.autoWarte = true, 30 else w.autoWarte = nil end
+          -- Korrektur 3 (10.12.2026): im Betrieb wechselt die Empfangsquelle nie. Die Hintergrundsuche füllt VFR nie
+          -- neben ein belegtes RSSI (suche.lua); VFR statt RSSI gibt es nur beim Einrichten und bei «Suchen».
+          empfangMerker(w)
+          w.autoWarte = nil
         else
           print(tostring(w.name) .. ": Fehler in der Sensorsuche: " .. tostring(n))
           w.fehler = "Suche: " .. tostring(n)
@@ -1722,7 +1748,7 @@ function K.lies(w)
     w.offen = nil
   end
   w.autoOffen = not w.gelesen
-  if (w.rssiAuto or 0) ~= 0 and empfangMerker(w) then w.autoOffen, w.autoWarte = true, 30 end   -- weiter nach VFR suchen
+  if (w.rssiAuto or 0) ~= 0 then empfangMerker(w) end   -- Merker aufräumen; keine Hintergrundsuche nach VFR (Korrektur 3)
   grenzen(w)
 end
 

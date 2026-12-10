@@ -95,7 +95,7 @@ end
 
 -- Start: Sensorliste holen, kennung.lua laden und indizieren (eine Liste von Einträgen je Bereich)
 local function start(w)
-  local J = { schritt = "lesen", i = 0, S = {}, nach = {}, n = 0, regel = 0 }
+  local J = { schritt = "lesen", i = 0, S = {}, nach = {}, n = 0, regel = 0, modus = w.suche }
   w.suchHinweis = {}
   if system.getSources and CATEGORY_TELEMETRY_SENSOR then
     local ok, liste = pcall(system.getSources, CATEGORY_TELEMETRY_SENSOR)
@@ -128,8 +128,22 @@ local function schluessel(J, s)
   return erster
 end
 
-local function setze(J, c, feld, s)
+-- Entscheid 10.12.2026 (Korrektur 3): Im Betrieb wechselt die Empfangsquelle nie. VFR/RX VFR (bzw. VFR 2. Band) darf
+-- nur eingetragen werden, wenn kein RSSI-Feld belegt ist, wenn RSSI in dieser Suche eingetragen wurde (Einrichten),
+-- oder bei «Suchen» (Menü), solange das RSSI von einer Suche stammt (Merker). Die Hintergrundsuche füllt VFR nie
+-- neben ein belegtes RSSI; von Hand gewähltes RSSI (kein Merker) bleibt auch bei «Suchen».
+local function vfrErlaubt(w, J, c, feld)
+  local bit = (feld == "vfr" or feld == "rxvfr") and 1 or (feld == "vfr2" and 2 or 0)
+  if bit == 0 then return true end
+  if (bit == 1 and c.rssi or c.rssi2) == nil then return true end
+  if (J.auto or 0) & bit ~= 0 then return true end
+  if J.modus == "auto" then return false end
+  return (w.rssiAuto or 0) & bit ~= 0
+end
+
+local function setze(J, c, feld, s, w)
   if c[feld] ~= nil or s.vergeben then return false end
+  if w and not vfrErlaubt(w, J, c, feld) then return false end
   c[feld] = s.q
   s.vergeben = true
   J.n = J.n + 1
@@ -244,7 +258,7 @@ return function(w)
             end
           end
           if beste then
-            if setze(J, c, feld, beste) and anz > 1 then
+            if setze(J, c, feld, beste, w) and anz > 1 then
               local h = { anz, beste.roh, beste.phys, hex(beste.id) }
               -- 0.14.0: Menütext schon hier (configure < 10'000 mit Kopfleiste); gleich wie menue.lua
               local ph, passt = h[3], w.T and w.T.mPasst

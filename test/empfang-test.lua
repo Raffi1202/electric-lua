@@ -1,6 +1,7 @@
 -- Electric: Empfang (Entscheide des Besitzers 10.12.2026): VFR in % hat Vorrang, ohne VFR RSSI in dB, überall gleich
 -- beschriftet (Kachel, Kompaktleiste, Kopfleiste), Alarm und Ansage mit derselben Grenze wie die rote Farbe,
--- automatische Suche bleibt offen, solange nur RSSI da ist (Merker «RSSI von der Suche», Speicher FORMAT 4).
+-- Hintergrundsuche ersetzt nie eine belegte Quelle (nur Einrichten und «Suchen» nehmen VFR statt RSSI; Merker, Speicher FORMAT 4),
+-- gelöschter Telemetriesensor leert das Feld, Telemetrieverlust nie.
 -- Aufruf aus dem Repo-Ordner:  lua test/empfang-test.lua   (Lua 5.4)
 -- Läuft in einer Kopie von src/electric in einem temporären Ordner, schreibt nichts ins Repo.
 local quelle = arg[0]:gsub("test/empfang%-test%.lua$", "") .. "src/electric"
@@ -157,11 +158,39 @@ w.cfg.uGes = Q("u", 0x0210)
 werte.u = 12
 lauf(30)
 pruefe(w.cfg.rssi ~= nil and w.cfg.vfr == nil, "e) Suche trägt RSSI ein, VFR fehlt noch")
-pruefe(w.rssiAuto == 1 and w.autoOffen == true, "e) Merker «RSSI von der Suche» gesetzt, Suche bleibt offen (Merker " .. tostring(w.rssiAuto) .. ", offen " .. tostring(w.autoOffen) .. ")")
+pruefe(w.rssiAuto == 1 and w.autoOffen == false, "e) Merker «RSSI von der Suche» gesetzt, keine Hintergrundsuche nach VFR (Merker " .. tostring(w.rssiAuto) .. ", offen " .. tostring(w.autoOffen) .. ")")
 SENS = { Sensor("RSSI", 0xF101, 80), Sensor("VFR", 0xF010, 97, UNIT_PERCENT) }
 lauf(80)
-pruefe(w.cfg.vfr ~= nil, "e) später erscheint VFR: die automatische Suche trägt es ein")
-pruefe((w.rssiAuto or 0) == 0 and w.autoOffen == false, "e) Merker gelöscht, Suche beendet (Merker " .. tostring(w.rssiAuto) .. ")")
+pruefe(w.cfg.vfr == nil and w.cfg.rssi ~= nil, "e) später erscheint VFR: die Hintergrundsuche lässt das Feld RSSI (Korrektur 3: im Betrieb wechselt die Quelle nie)")
+pruefe(w.autoOffen == false and w.rssiAuto == 1, "e) keine Hintergrundsuche mehr, Merker bleibt für «Suchen» (Merker " .. tostring(w.rssiAuto) .. ")")
+-- e2) «Suchen» (Menü): jetzt wird VFR eingetragen, der Merker fällt weg
+w.suche, w.suchJob = "menue", nil
+lauf(40)
+pruefe(w.cfg.vfr ~= nil and (w.rssiAuto or 0) == 0, "e2) «Suchen» nimmt VFR statt des von der Suche gesetzten RSSI (Merker " .. tostring(w.rssiAuto) .. ")")
+pruefe(w.v.empT == "VFR 97 %", "e2) Anzeige «VFR 97 %» (" .. tostring(w.v.empT) .. ")")
+
+-- e3) beim Einrichten: RSSI und VFR gleichzeitig da -> beide eingetragen (VFR gilt)
+start()
+w.cfg.erkennung = 1
+SENS = { Sensor("RSSI", 0xF101, 80), Sensor("VFR", 0xF010, 97, UNIT_PERCENT) }
+w.cfg.uGes = Q("u", 0x0210)
+werte.u = 12
+lauf(30)
+pruefe(w.cfg.rssi ~= nil and w.cfg.vfr ~= nil, "e3) Einrichten: RSSI und VFR gleich bei der ersten Suche eingetragen")
+
+-- e4) Hintergrundsuche füllt leere Felder weiter (Spannung kommt später), nimmt aber kein VFR neben belegtes RSSI
+start()
+w.cfg.erkennung = 1
+SENS = { Sensor("RSSI", 0xF101, 80) }
+w.cfg.rssi = SENS[1]
+w.rssiAuto = 1
+w.cfg.uGes = Q("u", 0x0210)
+werte.u = 12
+SENS = { Sensor("RSSI", 0xF101, 80), Sensor("VFR", 0xF010, 97, UNIT_PERCENT), Sensor("RxBt", 0x0219, 5, UNIT_VOLT) }
+w.autoOffen = true
+lauf(60)
+pruefe(w.cfg.vfr == nil and w.cfg.rxvfr == nil, "e4) Hintergrundsuche (Feld RSSI mit Merker): VFR wird nicht eingetragen")
+-- Gegenprobe der Vorgabe 2 weiter unten (Löschen)
 
 -- f) von Hand gewählt: Merker weg, Suche endet, die Wahl bleibt
 start()
@@ -183,6 +212,17 @@ SET["VFR 2.4"](nil)                             -- von Hand auf «keine» gestel
 pruefe((w.rssiAuto or 0) == 0, "f) Wahl von Hand löscht den Merker (" .. tostring(w.rssiAuto) .. ")")
 lauf(60)
 pruefe(w.autoOffen == false and w.cfg.vfr == nil, "f) Suche endet, die Wahl «keine» bleibt (kein VFR eingetragen)")
+-- f2) Wahl von Hand RSSI bleibt auch bei «Suchen», selbst wenn VFR da ist
+start()
+w.cfg.erkennung = 1
+w.cfg.uGes = Q("u", 0x0210)
+werte.u = 12
+SENS = { Sensor("RSSI", 0xF101, 80), Sensor("VFR", 0xF010, 97, UNIT_PERCENT) }
+w.cfg.rssi = SENS[1]                            -- von Hand gewählt: kein Merker
+w.rssiAuto, w.autoOffen = 0, false
+w.suche, w.suchJob = "menue", nil
+lauf(40)
+pruefe(w.cfg.rssi ~= nil and w.cfg.vfr == nil, "f2) von Hand gewähltes RSSI bleibt bei «Suchen», VFR wird nicht daneben gesetzt")
 
 -- g) Speichern und Laden: Merker überlebt (FORMAT 4)
 start()
@@ -194,7 +234,39 @@ LESE = 0
 local w2 = K.neu()
 K.lies(w2)
 pruefe(w2.rssiAuto == 1 and F.FORMAT == 4, "g) Merker wird gespeichert und gelesen (FORMAT " .. tostring(F.FORMAT) .. ", Merker " .. tostring(w2.rssiAuto) .. ")")
-pruefe(w2.autoOffen == true, "g) nach dem Laden sucht das Lua weiter nach VFR")
+pruefe(w2.autoOffen == false, "g) nach dem Laden keine Hintergrundsuche nach VFR")
+
+
+-- h) Vorgabe 2: gelöschter Telemetriesensor (Quelle meldet «---») -> Feld leer, Merker weg, Schalter bleiben
+SENS = {}
+start()
+w.cfg.erkennung = 1
+local gel = { name = "Spannung" }
+local function QG(n) local q = Q(n, 0x0210) q.name = function() return gel[n] or n end return q end
+w.cfg.uGes, w.cfg.rssi = QG("uGes"), QG("rssi")
+w.cfg.swMotor = { name = function() return "---" end, category = function() return 7 end, value = function() return 0 end }
+w.rssiAuto = 1
+werte.uGes, werte.rssi = 12, 80
+lauf(10)
+pruefe(w.cfg.uGes ~= nil and w.cfg.rssi ~= nil, "h) vorhandene Sensoren bleiben")
+gel.uGes, gel.rssi = "---", "---"
+lauf(40)
+pruefe(w.cfg.uGes == nil and w.cfg.rssi == nil, "h) gelöschter Sensor: Felder leer (uGes " .. tostring(w.cfg.uGes) .. ", rssi " .. tostring(w.cfg.rssi) .. ")")
+pruefe((w.rssiAuto or 0) == 0, "h) Merker «RSSI von der Suche» gelöscht")
+pruefe(w.cfg.swMotor ~= nil, "h) Schalter bleibt (auch mit Name «---»: nur Telemetriesensoren)")
+local ok = pcall(K.zeichne, w)
+pruefe(ok, "h) Zeichnen mit leeren Feldern ohne Fehler")
+
+-- i) Telemetrieverlust im Flug (Sensor da, keine Daten, Name bleibt) leert nie ein Feld
+SENS = {}
+start()
+w.cfg.erkennung = 1
+w.cfg.uGes, w.cfg.rssi, w.cfg.vfr = Q("uGes", 0x0210), Q("rssi", 0xF101), Q("vfr", 0xF010, UNIT_PERCENT)
+werte.uGes, werte.rssi, werte.vfr = 12, 80, 97
+lauf(5)
+werte.uGes, werte.rssi, werte.vfr = nil, nil, nil
+lauf(120)
+pruefe(w.cfg.uGes ~= nil and w.cfg.rssi ~= nil and w.cfg.vfr ~= nil, "i) Telemetrieverlust (Name bleibt) leert kein Feld, 120 s lang")
 
 os.execute("rm -rf '" .. tmp .. "'")
 print(fehler == 0 and "ERGEBNIS: kein Fehler" or ("ERGEBNIS: " .. fehler .. " Fehler"))

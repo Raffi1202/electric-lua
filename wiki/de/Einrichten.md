@@ -2,17 +2,17 @@
 
 # Einrichten
 
-## 3. Bildschirm einrichten
+## 4. Bildschirm einrichten
 
 1. Tippe unten auf das Symbol **Bildschirme** (zwei Rechtecke).
 2. Tippe oben rechts auf **+**.
-3. Wische nach unten bis zum Layout **Vollbild** (ein einziges grosses Feld) und tippe es an. Willst du die Ethos-Kopf- und Fussleiste behalten, wähle das Layout mit **einem Feld und den Leisten** (im Auswahlraster unten in der Mitte); Electric zeigt dann die Kompaktansicht (Kapitel 5).
+3. Wische nach unten bis zum Layout mit der Aufschrift **Vollbild** (englisch «Full screen») und tippe es an: ein einziges Feld ohne Ethos-Leisten, Electric zeigt die volle Ansicht. Ein Layout mit einem grossen Feld **ohne** diese Aufschrift hat die Ethos-Kopf- und Fussleiste; wählst du es, zeigt Electric die Kompaktansicht (Kapitel 7).
 4. Tippe in das leere Feld, dann auf **Widget**.
 5. Wische in der Liste ganz nach unten und wähle **Electric**. Die Anzeige erscheint sofort.
 
 Das Menü des Widgets erreichst du später jederzeit über Modell › Bildschirme › den Bildschirm wählen › Widget antippen.
 
-## 4. Sensoren und Akku einstellen
+## 5. Sensoren und Akku einstellen
 
 1. Schalte das Modell ein, damit die Telemetrie läuft. Beim ersten Mal sucht Electric die Sensoren selbst; unten erscheint kurz in der Akzentfarbe «… Sensoren automatisch zugewiesen».
 2. Öffne das Menü und die Gruppe **Sensoren**. Kontrolliere jede Zeile. Was leer oder falsch ist, wählst du von Hand. Eine leere Zeile ist erlaubt, das Feld zeigt dann einen Strich.
@@ -29,7 +29,7 @@ Das Menü des Widgets erreichst du später jederzeit über Modell › Bildschirm
 | Akku % (Regler) | Nur wenn dein Regler den Akkustand in % liefert, z. B. «Fuel», «Bat%». |
 | Drehzahl, Reglertemperatur, BEC-Spannung | Die gleichnamigen Werte des Reglers. |
 | Höhe, Vario, Geschwindigkeit | Vom Vario oder GPS (z. B. «Alt», «VSpd», «GSpd»). |
-| RSSI, LQ | Empfangsstärke «RSSI», bei ELRS und ähnlichen die Verbindungsqualität «LQ». |
+| RSSI, LQ | Empfangsstärke «RSSI» (dB), bei ELRS und ähnlichen die Verbindungsqualität «LQ». Dazu «VFR 2.4», «VFR 900 (2. Band)» und «RX VFR» (in %): Mit VFR zeigt Electric VFR, sonst RSSI. |
 
 **Zellen mit und ohne Zellensensor.** Hast du einen Zellensensor, zeigt das Feld «ZELLE MIN» die schwächste Zelle, darunter einen kleinen Balken je Zelle (die schwächste in der Akzentfarbe) und «Δ» = Unterschied zwischen stärkster und schwächster Zelle. Ohne Zellensensor zeigt «ZELLE Ø» die mittlere Zelle = Gesamtspannung ÷ Zellenzahl, darunter einen Balken mit der Gesamtspannung. Dafür muss die **Zellenzahl** eingestellt sein; Electric rät sie nie aus der Spannung. Steht sie auf 0 (automatisch) und es gibt keinen Zellensensor, steht im Feld orange «Zellenzahl?» und im Akku-Tacho «Zellenzahl einstellen».
 
@@ -39,14 +39,14 @@ Das Menü des Widgets erreichst du später jederzeit über Modell › Bildschirm
 ![Zellenzahl fehlt](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2011%20nur%20ein%20Teil%20der%20Sensoren.png)
 *Ohne Zellensensor und ohne Zellenzahl: «Zellenzahl einstellen»*
 
-## 8. Alle Einstellungen
+## 6. Alle Einstellungen
 
 Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget antippen. Jede Änderung gilt sofort und bleibt gespeichert.
 
 | Gruppe | Einstellung | Ab Werk | Was sie bewirkt |
 |---|---|---|---|
 | oben | Akku % kommt von | – | Zeigt, woher der Akkustand gerade kommt: Regler, gerechnet oder kein Wert. |
-| Sensoren | 13 Zeilen | leer | Siehe Kapitel 4. |
+| Sensoren | 19 Zeilen | leer | Siehe Kapitel 5. |
 | Akku | Akkuart | LiPo | LiPo, LiHV, LiFe, Li-Ion oder NiMH. Bestimmt die Kennlinie für Akku % und die Balken. |
 | Zellenzahl (0 = auto) | 0 | Zellen in Serie. 0 = vom Zellensensor; ohne Zellensensor bitte einstellen. |
 | Kapazität | 4500 mAh | Kapazität des Flugakkus. Für Akku % und die Grenze «Verbraucht». 0 = Akku % nur aus der Spannung. |
@@ -60,8 +60,8 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 | Pause nach | 20 s | So lange ohne Strom und Gas, bis die Frage «Flug beendet?» kommt. |
 | Flug zählt ab | 30 s | Kürzere Läufe kommen nicht in die Liste. |
 | Akkuwechsel beendet Flug | ein | Ein pausierter Flug endet, wenn die Telemetrie über 30 s weg ist. |
-| Grenzwerte | je Wert Warnung und Alarm | siehe Kapitel 6 | 0 = aus. |
-| Alarm auch bei Motor aus | je Wert ein/aus (10 Zeilen) | ein | Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 6). |
+| Grenzwerte | je Wert Warnung und Alarm | siehe Kapitel 9 | 0 = aus. |
+| Alarm auch bei Motor aus | je Wert ein/aus (10 Zeilen) | ein | Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 9). |
 | Schalter | Motor aus bei | SF↑ | Schalterstellung, in der der Motor aus ist. |
 | Ansage bei | SG↓ | Schalterstellung für die Ansage. |
 | Schalter 1 und 2 | leer | Eigene Schalter, die in der Kopfzeile erscheinen, solange sie eingeschaltet sind. |

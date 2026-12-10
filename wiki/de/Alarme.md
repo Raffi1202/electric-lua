@@ -2,7 +2,7 @@
 
 # Alarme
 
-## 6. Warnungen und Alarme
+## 9. Warnungen und Alarme
 
 Jeder überwachte Wert hat zwei Grenzen: Warnung (orange, nur Anzeige) und Alarm (rot, Rahmen, Ton und Ansage). Beide stellst du im Menü in der Gruppe **Grenzwerte** ein, 0 schaltet eine Grenze aus. Die Werte ab Werk:
 
@@ -16,7 +16,8 @@ Jeder überwachte Wert hat zwei Grenzen: Warnung (orange, nur Anzeige) und Alarm
 | Verbraucht (in % der Kapazität) | über 70 % | über 80 %, «Achtung! Kapazität» und die Zahl |
 | BEC-Spannung | aus | aus |
 | Höhe | über 110 m | über 120 m, «Höhe» und die Zahl |
-| RSSI (bei dBm-Werten: Schwelle = dBm + 120, z. B. 40 = -80 dBm) | unter 45 dB | unter 40 dB, «Achtung! Empfang» und die Zahl |
+| VFR (angezeigter Wert, je Band; steht nur RX VFR da, gilt es ebenso) | unter 70 % | unter 50 %, «Achtung! Empfang» und die Zahl |
+| RSSI (nur ohne VFR; bei dBm-Werten: Schwelle = dBm + 120, z. B. 40 = -80 dBm) | unter 45 dB | unter 40 dB, «Achtung! Empfang» und die Zahl |
 | LQ | unter 70 % | unter 50 %, «Achtung! Empfang» und die Zahl |
 
 Die Zellen-Grenzen gelten für LiPo und LiHV. Wählst du eine andere Akkuart und stehen die Zellen-Grenzen noch auf dem Werkwert, stellt Electric sie passend um: LiFe 3,00/2,80 V, Li-Ion 3,20/3,00 V, NiMH 1,10/1,00 V.

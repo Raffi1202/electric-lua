@@ -2,17 +2,17 @@
 
 # Setup
 
-## 3. Set up the screen
+## 4. Set up the screen
 
 1. Tap the **Screens** icon at the bottom (two rectangles).
 2. Tap **+** at the top right.
-3. Swipe down to the layout **Full screen** (one large field) and tap it. To keep the Ethos top and bottom bars, choose the layout with **one field and the bars** instead (bottom centre of the layout grid); Electric then shows the compact view (chapter 5).
+3. Swipe down to the layout labelled **Full screen** and tap it: one single field without the Ethos bars, Electric shows the full view. A layout with one large field **without** that label has the Ethos top and bottom bars; if you choose it, Electric shows the compact view (chapter 7).
 4. Tap the empty field, then **Widget**.
 5. Swipe to the bottom of the list and select **Electric**. The display appears at once.
 
 You reach the widget menu any time through Model › Screens › select the screen › tap the widget.
 
-## 4. Sensors and battery
+## 5. Sensors and battery
 
 1. Switch the model on so telemetry runs. The first time, Electric finds the sensors itself; a short note in the accent colour «… sensors assigned automatically» appears.
 2. Open the menu and the group **Sensors**. Check every line and select missing or wrong ones by hand. An empty line is allowed; the field then shows a dash.
@@ -29,7 +29,7 @@ You reach the widget menu any time through Model › Screens › select the scre
 | Battery % (ESC) | Only if your ESC sends the battery level in %, e.g. «Fuel», «Bat%». |
 | RPM, ESC temperature, BEC voltage | The matching values of the ESC. |
 | Altitude, Vario, Speed | From a vario or GPS (e.g. «Alt», «VSpd», «GSpd»). |
-| RSSI, LQ | Signal strength «RSSI»; with ELRS and similar the link quality «LQ». |
+| RSSI, LQ | Signal strength «RSSI» (dB); with ELRS and similar the link quality «LQ». Also «VFR 2.4», «VFR 900 (2nd band)» and «RX VFR» (in %): with VFR Electric shows VFR, otherwise RSSI. |
 
 **Cells with and without a cell sensor.** With a cell sensor the field «CELL MIN» shows the weakest cell, below it a small bar per cell (the weakest in the accent colour) and «Δ» = difference between strongest and weakest cell. Without a cell sensor «CELL Ø» shows the average cell = pack voltage ÷ cell count, with a bar for the pack voltage. For this the
 **Cell count** must be set; Electric never guesses it from the voltage. If it is 0 (auto) and there is no cell sensor, the field shows «Cell count?» in orange and the battery gauge «Set cell count».
@@ -40,14 +40,14 @@ You reach the widget menu any time through Model › Screens › select the scre
 ![cell count missing](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2011%20nur%20ein%20Teil%20der%20Sensoren.png)
 *No cell sensor, no cell count: «Set cell count»*
 
-## 8. All settings
+## 6. All settings
 
 Open the menu: Model › Screens › select the screen › tap the widget. Every change applies at once and is saved.
 
 | Group | Setting | Default | Effect |
 |---|---|---|---|
 | top | Battery % from | – | Shows where the battery level comes from now: ESC, calculated or no value. |
-| Sensors | 13 lines | empty | See chapter 4. |
+| Sensors | 19 lines | empty | See chapter 5. |
 | Battery | Battery type | LiPo | LiPo, LiHV, LiFe, Li-Ion or NiMH. Sets the curve for battery % and the bars. |
 | Cell count (0 = auto) | 0 | Cells in series. 0 = from the cell sensor; without one please set it. |
 | Capacity | 4500 mAh | Capacity of the flight pack, for battery % and the «Used» limit. 0 = battery % from voltage only. |
@@ -61,8 +61,8 @@ Open the menu: Model › Screens › select the screen › tap the widget. Every
 | Pause after | 20 s | Time without current and throttle until «Flight ended?» appears. |
 | Flight counts from | 30 s | Shorter runs do not go into the list. |
 | Battery change ends flight | on | A paused flight ends when telemetry is gone for over 30 s. |
-| Limits | warning and alarm per value | see chapter 6 | 0 = off. |
-| Alarm also with motor off | on/off per value (10 lines) | on | Off = this value stays silent while the motor is off (chapter 6). |
+| Limits | warning and alarm per value | see chapter 9 | 0 = off. |
+| Alarm also with motor off | on/off per value (10 lines) | on | Off = this value stays silent while the motor is off (chapter 9). |
 | Switches | Motor off at | SF↑ | Switch position in which the motor is off. |
 | Announce at | SG↓ | Switch position for the announcement. |
 | Switch 1 and 2 | empty | Own switches shown in the top bar while switched on. |

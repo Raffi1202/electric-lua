@@ -2,7 +2,7 @@
 
 # Alarms
 
-## 6. Warnings and alarms
+## 9. Warnings and alarms
 
 Every monitored value has two limits: warning (orange, display only) and alarm (red, frame, tone and announcement). Set both in the menu group **Limits**; 0 switches a limit off. Defaults:
 
@@ -16,7 +16,8 @@ Every monitored value has two limits: warning (orange, display only) and alarm (
 | Used (% of capacity) | above 70 % | above 80 %, «Warning! Capacity» and the number |
 | BEC voltage | off | off |
 | Altitude | above 110 m | above 120 m, «Altitude» and the number |
-| RSSI (for dBm values: limit = dBm + 120, e.g. 40 = -80 dBm) | below 45 dB | below 40 dB, «Warning! Signal» and the number |
+| VFR (displayed value, per band; if only RX VFR is present the same limits apply) | below 70 % | below 50 %, «Warning! Signal» and the number |
+| RSSI (only without VFR; for dBm values: limit = dBm + 120, e.g. 40 = -80 dBm) | below 45 dB | below 40 dB, «Warning! Signal» and the number |
 | LQ | below 70 % | below 50 %, «Warning! Signal» and the number |
 
 The cell limits are for LiPo and LiHV. If you choose another battery type while the cell limits are still at their defaults, Electric changes them: LiFe 3.00/2.80 V, Li-Ion 3.20/3.00 V, NiMH 1.10/1.00 V.

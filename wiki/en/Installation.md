@@ -6,7 +6,7 @@
 
 - A FrSky radio with Ethos 26.2 and a colour display (list at the end).
 
-- An electric model with telemetry, sensors already discovered (Model › Telemetry › Discover sensors). At least the pack voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.
+- An electric model with telemetry, sensors already discovered (Ethos 26.2: Model › Telemetry › menu ⋮ › Discover new sensors; without this step Electric finds no sensors either). At least the pack voltage is needed; current, consumption, RPM, temperature, altitude, speed and a cell sensor are optional.
 
 - A computer with FrSky Suite and a USB cable.
 
@@ -21,9 +21,11 @@
 5. Select `Electric-0.14.1.zip`. The Suite copies everything to the right place.
 6. Unplug the cable and restart the radio.
 
+**From the source code:** copy the folder `src/electric` of the repository to `scripts/electric` on the SD card, restart the radio, choose the widget **Electric**.
+
 Without the Suite: connect the radio as «USB storage» and copy the folder `electric` from the ZIP into `scripts`. If your radio loads scripts from the SD card (System › General › Storage location), it belongs in `scripts` on the SD card. Overwrite an existing folder, do not delete it.
 
-## 11. Which radios
+## 3. Which radios
 
 | Display | Radios |
 |---|---|

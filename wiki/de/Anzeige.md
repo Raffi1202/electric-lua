@@ -2,7 +2,7 @@
 
 # Anzeige
 
-## 5. Die Anzeige
+## 7. Die Anzeige
 
 ![Anzeige mit Nummern](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2004%20Normal.png)
 
@@ -16,15 +16,15 @@
 | 4 | VFR, Akkusymbol, Seitenzähler | Ab Werk die Empfangsqualität VFR in % und der Akku des Senders, ganz rechts die Seite («1/2»). Als Feld wählbar sind auch RSSI, LQ, Empfängerakku, Empfangsbalken, Flugzeit (Minuten:Sekunden, läuft nur, solange der Motor an ist), Uhrzeit, Modellname und Flugnummer. |
 | 5 | Vier Tachos | Ab Werk AKKU (Akkustand in %, darunter Zellenzahl und Gesamtspannung), STROM in Ampere, DREHZAHL in U/min und REGLERTEMP. in °C. «MAX» darunter ist der höchste gemessene Wert mit diesem Akku, keine Grenze. |
 | 6 | GAS | Gas in % aus dem Gaskanal, darunter der Strom dazu («bei 46 A») und ein Balken. Steht dort orange «Gaskanal wählen», im Menü unter Flug den Gaskanal wählen. Im Menü (Felder › Grosses Feld) wählst du auch einen anderen Inhalt. |
-| 7 | «8 Flüge» | Zahl der Flüge dieses Modells, der laufende mitgezählt, sobald er zählt (Kapitel 7). Antippen öffnet die Flugliste. |
-| 8 | ZELLE Ø oder ZELLE MIN | Spannung je Zelle unter Last (Kasten in Kapitel 4). «MIN» ist der tiefste Wert mit diesem Akku. |
+| 7 | «8 Flüge» | Zahl der Flüge dieses Modells, der laufende mitgezählt, sobald er zählt (Kapitel 8). Antippen öffnet die Flugliste. |
+| 8 | ZELLE Ø oder ZELLE MIN | Spannung je Zelle unter Last (Kasten in Kapitel 5). «MIN» ist der tiefste Wert mit diesem Akku. |
 | 9 | VERBRAUCHT, Knopf AUF 0 | Verbrauchte mAh seit dem Anstecken bzw. seit «AUF 0». Den Knopf brauchst du nur, wenn dein Regler beim Akkuwechsel nicht selbst bei 0 beginnt. |
 | 10 | LEISTUNG | Gesamtspannung × Strom in Watt, darunter die verbrauchte Energie in Wh mit diesem Akku. |
 | 11 | HÖHE | Höhe in Metern, darunter Steigen ↑ oder Sinken ↓ in m/s und links grau die höchste Höhe mit diesem Akku. |
 | 12 | SPEED | Geschwindigkeit in km/h, darunter der höchste Wert. |
-| 13 | EMPFANG | RSSI in dB, darunter LQ in % und der tiefste RSSI («MIN»). Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «-80 dBm». |
+| 13 | EMPFANG | Mit VFR gross «VFR 97 %», klein darunter «RSSI 80 dB». Ohne VFR gross «RSSI 80 dB» (und darunter LQ und der tiefste RSSI, «MIN»). Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «RSSI -80 dBm». Dieselbe Schreibweise gilt in der Kompaktleiste und im Kopfleisten-Feld. |
 
-Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht an oder hat keinen Sensor. Was in welchem Tacho und Feld steht, kannst du im Menü ändern (Kapitel 8, Gruppe Felder).
+Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht an oder hat keinen Sensor. Was in welchem Tacho und Feld steht, kannst du im Menü ändern (Kapitel 6, Gruppe Felder).
 
 **Akku %** kommt vom Regler, wenn er ihn liefert und «Akku % kommt von» auf «Regler, sonst gerechnet» steht. Sonst rechnet Electric: Steht das Modell 2 Sekunden ohne Strom, liest es aus der Ruhespannung den Startwert (Kennlinie der Akkuart) und zählt danach mit den verbrauchten mAh und der Kapazität herunter. Dann steht unter dem Tacho «RUHE». Was gerade gilt, steht im Menü in der Zeile «Akku % kommt von».
 
@@ -32,21 +32,25 @@ Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht
 
 ### Kompaktansicht
 
-Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 3), merkt Electric das selbst und zeigt eine kompakte Ansicht: oben eine schmale Leiste mit Flugzeit, SCHARF / MOTOR AUS und Empfang (Modellname und Senderakku stehen in der Ethos-Kopfzeile), darunter die vier Tachos und acht Felder: das grosse Feld (ab Werk GAS, Balken klein links unten), Feld 1 bis 6 und FLÜGE. Antippen von FLÜGE öffnet die Flugliste. Alles andere geht wie im Vollbild.
+Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 4), merkt Electric das selbst und zeigt eine kompakte Ansicht: oben eine schmale Leiste mit Flugzeit, SCHARF / MOTOR AUS und Empfang (Modellname und Senderakku stehen in der Ethos-Kopfzeile), darunter die vier Tachos und acht Felder: das grosse Feld (ab Werk GAS, Balken klein links unten), Feld 1 bis 6 und FLÜGE. Antippen von FLÜGE öffnet die Flugliste. Alles andere geht wie im Vollbild.
 
 ![Kompaktansicht](../../docs/bilder-simulator/Electric%20-%20Sim%20784x316%2030%20Kompakt%20Normal%20mit%20Gas.png) Kompaktansicht auf X20 und X18RS (784 × 316). Auf X14 und X18 / Twin X Lite ist sie entsprechend kleiner.
+
+### Empfangsregel (VFR oder RSSI)
+
+Die automatische Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in %, ohne VFR RSSI in dB. Hat die Suche RSSI eingetragen und erscheint später VFR, wechselt Electric selbst auf VFR: Die automatische Suche läuft weiter (alle 30 Sekunden, solange Telemetrie da ist), und «Sensoren suchen» trägt VFR ebenfalls ein. Quellen, die du von Hand im Menü wählst, bleiben so, wie du sie gewählt hast, und die automatische Suche endet.
 
 ### Flugphase, zwei Empfangsbänder, zweiter Akku (ab 0.10.0)
 
 - **Flugphase:** Hat das Modell mehrere Flugphasen, steht der Name der aktiven Phase klein unter dem Modellnamen (Kompaktansicht: rechts neben der Flugzeit). Ethos sagt einem Lua nicht, wie viele Phasen es gibt; die Zeile erscheint darum, sobald das Modell einmal in einer anderen als der ersten Phase war, und wird pro Modell gemerkt. Menü: «Flugphase anzeigen».
 - **Design (ab 0.11.0):** Steht der Sender auf Hell (System › Allgemein › Design), zeichnet Electric hell mit dunkler Schrift, nach etwa 1 s auch im Betrieb. Ab 0.12.0 sind die Farben wie in Ethos 26.2: dunkel Seite 16,16,16 und Kacheln 24,32,41, hell Seite 238,238,246 und Kacheln 213,214,213. Unter Anzeige › Design lässt sich «Hell» oder «Dunkel» fest wählen. Die Farben behalten ihre Bedeutung. Farben aus einer Studio-Datei passt Electric im hellen Design an: fast Weiss oder Grau wird dunkle Schrift, helle Farben werden abgedunkelt (ab 0.11.1). Ein Platz mit eigenem Hintergrund behält seine Schriftfarben; ist der Hintergrund dunkel, bleiben auch Titel und Nebentext hell (ab 0.11.2).
 
-- **Zwei Empfangsbänder:** Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel zeigt gross das bessere Band, darunter «VFR 2.4 x% 900 y%» (ohne VFR: RSSI in dB). Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm nur auf RX VFR (Grenze «RX VFR Alarm unter»), ohne RX VFR auf das bessere Band. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.
+- **Zwei Empfangsbänder:** Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel zeigt gross das bessere Band, darunter «VFR 2.4 x% 900 y%» (ohne VFR: RSSI in dB). Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm auf das angezeigte VFR (Grenze «VFR Alarm unter»): das bessere Band von 0xF010, sonst RX VFR 0xF011. Was rot gezeichnet wird, wird auch angesagt, mit derselben Grenze. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.
 
 - **Zellen 2 und Empfänger-Akku 2:** Ein zweiter Zellensensor (andere Physical ID) wird als «Zellen 2» gefunden. «in Serie»: beide gehören zum selben Akku (tiefste Zelle aus beiden; Gesamtspannung = Summe der Zellen, wenn kein Spannungssensor zugewiesen ist). «eigener Akku»: eigene Zellenzahl, Akkuart und Grenzen (Akku 2 und Zelle Akku 2, je Warnung und Alarm; ab Werk wie Akku 1), Warnung «Zellenspannung Akku 2», «Akku 2» in Prozent mit Ansage. Unter 0,5 V gilt ein Sensor als «kein Akku». «Empfänger-Akku 2» (RxBatt 2) hat die Grenzen des BEC und die Ansage «Achtung! Empfängerakku 2».
 
 
-## 7. Bedienen
+## 8. Bedienen
 
 ### Flüge erkennen
 

@@ -2,7 +2,7 @@
 
 # Display
 
-## 5. The display
+## 7. The display
 
 ![Display with numbers](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2012%20Englisch.png)
 
@@ -18,15 +18,15 @@ This picture shows an alarm (red frames; the reason is in the red message line u
 | 4 | VFR, battery icon, page counter | By default the signal quality VFR in % and the radio's own battery, at the far right the page («1/2»). Also selectable as a field: RSSI, LQ, receiver battery, signal bars, flight time (minutes:seconds, runs only while the motor is on), clock, model name and flight number. |
 | 5 | Four gauges | By default BATTERY (level in %, below it cell count and pack voltage), CURRENT in amps, RPM in rpm and ESC TEMP in °C. «MAX» below is the highest value measured with this pack, not a limit. |
 | 6 | THROTTLE | Throttle in % from the throttle channel, below it the current at that moment («at 46 A») and a bar. If it shows «Select throttle» in orange, choose the Throttle channel in the menu under Flight. In the menu (Fields › Large field) you can also choose another content. |
-| 7 | «8 flights» | Number of flights of this model, the current one included once it counts (chapter 7). Tap to open the flight list. |
-| 8 | CELL Ø or CELL MIN | Voltage per cell under load (box in chapter 4). «MIN» is the lowest value with this pack. |
+| 7 | «8 flights» | Number of flights of this model, the current one included once it counts (chapter 8). Tap to open the flight list. |
+| 8 | CELL Ø or CELL MIN | Voltage per cell under load (box in chapter 5). «MIN» is the lowest value with this pack. |
 | 9 | USED, button TO 0 | mAh used since plugging in or since «TO 0». You only need the button if your ESC does not start at 0 after a pack change. |
 | 10 | POWER | Pack voltage × current in watts, below it the energy used with this pack in Wh. |
 | 11 | ALTITUDE | Altitude in metres, below it climb ↑ or sink ↓ in m/s and in grey the highest altitude with this pack. |
 | 12 | SPEED | Speed in km/h, below it the highest value. |
-| 13 | SIGNAL | RSSI in dB, below it LQ in % and the lowest RSSI («MIN»). If your receiver sends RSSI in dBm (negative, e.g. ELRS, Crossfire), it is shown as in the sensor menu, e.g. «-80 dBm». |
+| 13 | SIGNAL | With VFR large «VFR 97 %», small below «RSSI 80 dB». Without VFR large «RSSI 80 dB» (below it LQ and the lowest RSSI, «MIN»). If your receiver sends RSSI in dBm (negative, e.g. ELRS, Crossfire), it is shown as in the sensor menu, e.g. «-80 dBm». The same wording is used in the compact bar and the top bar field. |
 
-A short grey dash instead of a number means: this value is not arriving or has no sensor. You choose what each gauge and field shows in the menu (chapter 8, group Fields).
+A short grey dash instead of a number means: this value is not arriving or has no sensor. You choose what each gauge and field shows in the menu (chapter 6, group Fields).
 
 **Battery %** comes from the ESC if it sends it and «Battery % from» is «ESC, else calculated». Otherwise Electric calculates: when the model rests 2 seconds without current, it takes the start value from the resting voltage (curve of the battery type) and then counts down with the used mAh and the capacity. «REST» then appears below the gauge. The menu line «Battery % from» shows what applies.
 
@@ -34,21 +34,25 @@ A short grey dash instead of a number means: this value is not arriving or has n
 
 ### Compact view
 
-If you choose the layout with top and bottom bars (chapter 3), Electric notices it and shows a compact view: a narrow bar with flight time, ARMED / MOTOR OFF and signal (model name and radio battery are in the Ethos top bar), below it the four gauges and eight fields: the large field (THROTTLE by default, small bar at the bottom left), fields 1 to 6 and FLIGHTS. Tap FLIGHTS to open the flight list. Everything else works as in the full screen.
+If you choose the layout with top and bottom bars (chapter 4), Electric notices it and shows a compact view: a narrow bar with flight time, ARMED / MOTOR OFF and signal (model name and radio battery are in the Ethos top bar), below it the four gauges and eight fields: the large field (THROTTLE by default, small bar at the bottom left), fields 1 to 6 and FLIGHTS. Tap FLIGHTS to open the flight list. Everything else works as in the full screen.
 
 ![compact view](../../docs/bilder-simulator/Electric%20-%20Sim%20784x316%2030%20Kompakt%20Normal%20mit%20Gas.png) Compact view on X20 and X18RS (784 × 316). On X14 and X18 / Twin X Lite it is smaller accordingly.
+
+### Signal rule (VFR or RSSI)
+
+The automatic search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB. If the search entered RSSI and VFR appears later, Electric switches to VFR by itself: the automatic search keeps running (every 30 seconds while telemetry is present), and «Search sensors» enters VFR too. Sources you choose by hand in the menu stay as you chose them and the automatic search ends.
 
 ### Flight mode, two receiver bands, second battery (from 0.10.0)
 
 - **Flight mode:** If the model has several flight modes, the active one is shown small under the model name (compact view: right of the flight time). Ethos does not tell a Lua how many modes exist, so the line appears once the model has been in a mode other than the first one, and this is remembered per model. Menu: «Show flight mode».
 - **Theme (from 0.11.0):** If the radio is set to Light (System › General), Electric draws light with dark text, within about 1 s also while running. From 0.12.0 the colours match Ethos 26.2: dark page 16,16,16 and tiles 24,32,41, light page 238,238,246 and tiles 213,214,213. Display › Theme can be set to «Light» or «Dark» permanently. Colours keep their meaning. In the light theme, colours from a Studio file are adapted: almost white or grey becomes dark text, light colours are darkened (from 0.11.1). A place with its own background keeps its text colours; if that background is dark, title and small text stay light too (from 0.11.2).
 
-- **Two receiver bands:** With dual-band receivers (TD 2.4 GHz + 900 MHz, LoRa) the search finds RSSI and VFR per band by itself (Ethos reports the band of each sensor). The receiver box shows the better band large and «VFR 2.4 x% 900 y%» below (without VFR: RSSI in dB). Warning per band («Warning! 2.4 gigahertz signal» / «900 megahertz signal», limit «VFR warning below»), alarm only on RX VFR (limit «RX VFR alarm below»), without RX VFR on the better band. So that not everything comes at once: RSSI per band only without VFR, and during a receiver alarm the per-band warnings are silent.
+- **Two receiver bands:** With dual-band receivers (TD 2.4 GHz + 900 MHz, LoRa) the search finds RSSI and VFR per band by itself (Ethos reports the band of each sensor). The receiver box shows the better band large and «VFR 2.4 x% 900 y%» below (without VFR: RSSI in dB). Warning per band («Warning! 2.4 gigahertz signal» / «900 megahertz signal», limit «VFR warning below»), alarm on the displayed VFR (limit «VFR alarm below»): the better band of 0xF010, otherwise RX VFR 0xF011. What is drawn red is also announced, with the same limit. So that not everything comes at once: RSSI per band only without VFR, and during a receiver alarm the per-band warnings are silent.
 
 - **Cells 2 and receiver battery 2:** A second cell sensor (different physical ID) is found as «Cells 2». «in series»: both belong to the same pack (lowest cell of both; total voltage = sum of the cells if no voltage sensor is assigned). «own battery»: own cell count, battery type and limits (battery 2 and cell battery 2, warning and alarm each; by default as battery 1), warning «Cell voltage battery 2», «Battery 2» in percent with announcement. Below 0.5 V a sensor counts as «no battery». «Receiver battery 2» (RxBatt 2) uses the BEC limits and «Warning! Receiver battery 2».
 
 
-## 7. Operation
+## 8. Operation
 
 ### Detecting flights
 

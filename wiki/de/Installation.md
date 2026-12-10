@@ -6,7 +6,7 @@
 
 - Einen FrSky-Sender mit Ethos 26.2 und Farbdisplay (Liste am Schluss).
 
-- Ein Elektromodell mit Telemetrie, die Sensoren schon gesucht (Modell › Telemetrie › Sensoren suchen). Nötig ist mindestens die Akkuspannung; Strom, Verbrauch, Drehzahl, Temperatur, Höhe, Speed und Zellensensor sind freiwillig.
+- Ein Elektromodell mit Telemetrie, die Sensoren schon gesucht (in Ethos 26.2: Modell › Telemetrie › Menü ⋮ › Neue Sensoren suchen; ohne diesen Schritt findet auch Electric keine Sensoren). Nötig ist mindestens die Akkuspannung; Strom, Verbrauch, Drehzahl, Temperatur, Höhe, Speed und Zellensensor sind freiwillig.
 
 - Einen Computer mit der FrSky Suite und ein USB-Kabel.
 
@@ -21,9 +21,11 @@
 5. Wähle die Datei `Electric-0.14.1.zip`. Die Suite kopiert alles an den richtigen Ort.
 6. Ziehe das Kabel ab und starte den Sender neu.
 
+**Aus dem Quellcode:** Den Ordner `src/electric` des Repositorys nach `scripts/electric` auf die SD-Karte kopieren, Sender neu starten, Widget **Electric** wählen.
+
 Ohne Suite: Sender als «USB-Speicher» anschliessen und den Ordner `electric` aus der ZIP in den Ordner `scripts` kopieren. Lädt dein Sender die Skripte von der SD-Karte (System › Allgemein › Speicherort), gehört er nach `scripts` auf der SD-Karte. Einen vorhandenen Ordner überschreiben, nicht löschen.
 
-## 11. Welche Sender
+## 3. Welche Sender
 
 | Display | Sender |
 |---|---|

@@ -54,6 +54,14 @@ Display, menu and voice are in German and English.
 
 Without the Suite it also works via USB storage or SD card (manual chapter 2). Settings, flights and counters stay when you update.
 
+**Install from the source code:** copy the folder `src/electric` from this repository to the SD card as `scripts/electric`, restart the radio, then choose the widget **Electric** (step 4 above).
+
+**Signal (receiver) rule:** the search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB («VFR 97 %», «RSSI 80 dB» in the signal field, the compact bar and the top bar). If the search entered RSSI and a VFR sensor appears later, Electric switches to VFR by itself (automatic search and «Search sensors»). Sources you choose by hand in the menu stay as you set them.
+
+## Tests
+
+The tests run on a computer (Lua 5.4, optionally Node.js and the Ethos simulator). Every test with its purpose, exact command and requirements is listed in [test/LIESMICH.md](test/LIESMICH.md) (German, short English summary at the end).
+
 ## Documentation
 
 | What | File |

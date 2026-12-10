@@ -3,6 +3,27 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
+## Unreleased (Unveröffentlicht)
+
+- Signal display, one rule everywhere: with VFR the display shows «VFR 97 %», without VFR «RSSI 80 dB» (dBm sensors:
+  «RSSI -85 dBm»), in the signal field, the compact bar and the top bar (field «VFR» falls back to RSSI in dB, field
+  «RSSI» now shows dB instead of a percent sign). The field title stays «Signal».
+- The signal field shows VFR large and RSSI small below it (two bands: both bands, as before).
+- VFR source order: VFR 0xF010 (the better band) first, then RX VFR 0xF011; RSSI only without VFR. Alarm, warning and
+  colour all use the displayed value with the same limits: a value drawn red is also announced. With only RX VFR the
+  VFR warning limit applies to it as well; with VFR the RSSI limits are not used. Menu text «RX VFR alarm below» is now
+  «VFR alarm below» (stored value unchanged).
+- Automatic sensor search: if the search only found RSSI, it remembers this (new stored value at the end of the widget
+  storage, storage FORMAT 4) and keeps searching every 30 s until a VFR sensor appears, then VFR is used. «Search
+  sensors» also enters VFR. A source chosen by hand in the menu stays and ends the automatic search. Update from
+  0.14.1 keeps all assignments (older versions do not read FORMAT 4).
+- Tests: new `test/empfang-test.lua`; `test/studio-test.lua` e) measures the three real wakeup calls of applying a
+  Studio file (674 / 1859 / 2574 commands, each below 5000) instead of their sum (5081); `format2-test.lua` and
+  `versions-update-test.lua` run without extra arguments (test files in `test/format2-testdateien`, previous version
+  from the git tag); simulator kit in `test/simulator`; all tests described in `test/LIESMICH.md`.
+- Docs: install from source (`src/electric` to `scripts/electric`), reception rule, alarm table with VFR limits, layout
+  «Full screen» explained, wiki chapters numbered in page order (1-11).
+
 ## 0.14.1 (5 Dec 2026, stable release)
 
 - Compact view, large field (default: throttle %): the bar no longer runs across the value. In the compact view the

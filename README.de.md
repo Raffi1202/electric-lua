@@ -60,6 +60,10 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
 Ohne Suite geht es auch per USB-Speicher bzw. SD-Karte (Anleitung Kapitel 2). Beim Aktualisieren bleiben
 Einstellungen, Flüge und Zähler erhalten.
 
+**Installation aus dem Quellcode:** Den Ordner `src/electric` dieses Repositorys auf die SD-Karte nach `scripts/electric` kopieren, den Sender neu starten und das Widget **Electric** wählen (Schritt 4 oben).
+
+**Empfangsregel:** Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Die Anzeige ist VFR in %, ohne VFR RSSI in dB («VFR 97 %», «RSSI 80 dB» im Feld Empfang, in der Kompaktleiste und in der Kopfleiste). Hat die Suche RSSI eingetragen und erscheint später ein VFR-Sensor, wechselt Electric selbst auf VFR (automatische Suche und «Sensoren suchen»). Von Hand im Menü gewählte Quellen bleiben, wie du sie gewählt hast.
+
 ## Anleitung
 
 | Was | Datei |
@@ -92,8 +96,12 @@ Einstellungen, Flüge und Zähler erhalten.
 | Skript, 1:1 so wie es auf den Sender kommt | `src/electric/` |
 | Anleitung (PDF, Quelle als HTML) | `docs/`, `docs/anleitung/` |
 | Bilder aus dem Ethos-Simulator | `docs/bilder-simulator/` |
-| Abläufe für den Simulator, Mac-Tests | `test/` |
+| Abläufe für den Simulator, Mac-Tests (Beschreibung: [test/LIESMICH.md](test/LIESMICH.md)) | `test/` |
 | Release-ZIP (nicht im Repo, als Download im GitHub-Release) | `dist/` |
+
+## Tests
+
+Die Tests laufen auf dem Computer (Lua 5.4, teils Node.js und der Ethos-Simulator). Jeder Test mit Zweck, genauem Aufruf und Voraussetzungen steht in [test/LIESMICH.md](test/LIESMICH.md).
 
 ## Weitere Projekte
 

@@ -100,7 +100,7 @@ M.gruppen = {
     { "lqW", "z", { "LQ Warnung unter", "LQ warning below" }, 70, 0, 100, 0, " %" },
     { "lqA", "z", { "LQ Alarm unter", "LQ alarm below" }, 50, 0, 100, 0, " %" },
     { "vfrW", "z", { "VFR Warnung unter (je Band)", "VFR warning below (per band)" }, 70, 0, 100, 0, " %" },
-    { "vfrA", "z", { "RX VFR Alarm unter", "RX VFR alarm below" }, 50, 0, 100, 0, " %" },
+    { "vfrA", "z", { "VFR Alarm unter", "VFR alarm below" }, 50, 0, 100, 0, " %" },
     -- 0.10.1: eigene Grenzen für Akku 2 («eigener Akku»), Werk = Wert von Akku 1 (in M.lies übernommen)
     { "akku2W", "z", { "Akku 2 Warnung unter", "Battery 2 warning below" }, nil, 0, 100, 0, " %" },
     { "akku2A", "z", { "Akku 2 Alarm unter", "Battery 2 alarm below" }, nil, 0, 100, 0, " %" },
@@ -229,8 +229,10 @@ M.folge = {
 -- 0.7.0: FORMAT 2 = Format 1 und danach am Ende die Wahl «Studio-Layout» (Text: Pfad der Datei, "" = automatisch).
 -- Ein Speicher in Format 1 (bis 0.6.1) wird weiter gelesen, die Wahl steht dann auf automatisch.
 -- 0.10.0: FORMAT 3 = 24 Quellen (dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2 am Ende), danach die Wahl «Studio-Layout» wie FORMAT 2.
-M.FORMAT = 3
-M.FORMATE = { [1] = 18, [2] = 18, [3] = 24 }   -- FORMAT 3: dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2
+-- 10.12.2026: FORMAT 4 = FORMAT 3 und danach am Ende der Merker «RSSI von der Suche eingetragen» (Zahl, Bit 1 = RSSI,
+-- Bit 2 = RSSI 2. Band): solange er gesetzt ist und noch kein VFR da ist, sucht das Lua weiter und nimmt VFR, sobald er erscheint.
+M.FORMAT = 4
+M.FORMATE = { [1] = 18, [2] = 18, [3] = 24, [4] = 24 }   -- FORMAT 3: dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2
 
 -- Feld zu einem Namen (Verzeichnis einmal aufbauen: Ethos begrenzt die Befehle je Aufruf).
 local INDEX = nil
@@ -383,6 +385,7 @@ function M.lies(w)
   local c = M.standard()
   w.cfg = c
   w.lay = ""                                       -- Studio-Layout: automatisch (Modellname)
+  w.rssiAuto = 0                                   -- Merker «RSSI von der Suche eingetragen» (FORMAT 4)
   local gefunden = false
   -- Quellen aus dem Widget-Speicher, in jedem bekannten Format
   if storage and storage.read then
@@ -398,12 +401,14 @@ function M.lies(w)
       local werte = {}
       for i = 1, anz do werte[i] = hol("q" .. i) end
       local lay = fmt >= 2 and hol("lay") or nil     -- Ethos liest nach Reihenfolge: vor «ende»
+      local auto = fmt >= 4 and hol("auto") or nil   -- FORMAT 4: Merker RSSI von der Suche (nach «lay», vor «ende»)
       if hol("ende") == fmt then
         gefunden = true
         for i, name in ipairs(q) do
           if i <= anz then c[name] = istQuelle(werte[i]) and werte[i] or nil end
         end
         if fmt >= 2 then w.lay = type(lay) == "string" and lay or "" end
+        if type(auto) == "number" and auto >= 0 and auto <= 3 then w.rssiAuto = math.floor(auto) end
       else
         print(tostring(w.name) .. ": gespeicherte Sensoren unlesbar, bitte neu zuweisen")
       end
@@ -488,6 +493,7 @@ function M.schreibe(w)
     pcall(storage.write, "q" .. i, istQuelle(v) and v or 0)
   end
   pcall(storage.write, "lay", type(w.lay) == "string" and w.lay or "")
+  pcall(storage.write, "auto", w.rssiAuto or 0)
   pcall(storage.write, "ende", M.FORMAT)
 end
 

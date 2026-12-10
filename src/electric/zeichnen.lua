@@ -455,10 +455,7 @@ local function leisteB1(w, L)
   local zt = Z.zeit(a and a[2] or 0)
   Z.text(L, x, sb / 2, zt, 22, C.weiss, LEFT)
   x = x + Z.breite(L, zt, 22) + 12 * s
-  local rt
-  if v.vfr then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.vfr)   -- 0.14.2: VFR zuerst
-  elseif v.rssi then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f", v.rssi - (v.dbm and 120 or 0)) .. (v.dbm and " dBm" or " dB")
-  elseif v.lq then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.lq) end
+  local rt = v.empT                                      -- 10.12.2026: «VFR 97 %», sonst «RSSI 80 dB», immer beschriftet
   local rb = 0
   if rt then
     rb = Z.breite(L, rt, 16)

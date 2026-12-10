@@ -153,6 +153,7 @@ return function(w, F, fertig, suche, aktion)
           if c.zelleW == alt[1] and c.zelleA == alt[2] then c.zelleW, c.zelleA = neu[1], neu[2] end
         end
         c[feld] = v
+        if art == "q" then pcall(aktion, "quelleHand", feld) end   -- von Hand gewählt: Merker «RSSI von der Suche» weg
         fertig()
       end
       if art == "z" then

@@ -404,10 +404,18 @@ local function lesen(w, now, dt)
     if TEST.band.rssi24 then v.rssi = TEST.band.rssi24 end
     if v.rssi900 and (v.rssi == nil or v.rssi900 > v.rssi) then v.rssi = v.rssi900 end
   end
-  v.vfrAlarm = v.rxvfr or ((v.vfr24 or v.vfr900) and max(v.vfr24 or -1, v.vfr900 or -1)) or nil
+  -- Entscheid 10.12.2026: VFR (0xF010, bei zwei Bändern das bessere) zuerst, sonst RX VFR (0xF011)
+  v.vfrAlarm = ((v.vfr24 or v.vfr900) and max(v.vfr24 or -1, v.vfr900 or -1)) or v.rxvfr or nil
   -- 0.14.0 Kopfleiste (Datenvertrag in kopf.lua): VFR = der Wert, auf den auch der Alarm schaut; Empfängerakku = BEC
   v.vfr = v.vfrAlarm
   v.rx = v.bec
+  -- Einheitliche Empfangsanzeige (Entscheid 10.12.2026): mit VFR «VFR 97 %», sonst «RSSI 80 dB» (dBm-Sensor: dBm),
+  -- ohne beides «LQ 98 %». Kachel, Kompaktleiste und Kopfleiste nehmen Name, Zahl und Einheit von hier.
+  if v.vfr then v.empN, v.empZ, v.empE = "VFR", v.vfr, "%"
+  elseif v.rssi then v.empN, v.empZ, v.empE = "RSSI", v.rssi - (v.dbm and 120 or 0), v.dbm and "dBm" or "dB"
+  elseif v.lq then v.empN, v.empZ, v.empE = "LQ", v.lq, "%"
+  else v.empN, v.empZ, v.empE = nil, nil, nil end
+  v.empT = v.empN and (v.empN .. " " .. string.format("%.0f", v.empZ) .. " " .. v.empE) or nil
   v.motor = w.schalterModus and (v.motorAus == false and "laeuft" or "aus") or nil
   w.phaseAnz = v.phaseName
   local ak = w.akt
@@ -561,6 +569,19 @@ local function liesEinheiten(w)
   end
 end
 
+-- Merker «RSSI von der Suche eingetragen» (w.rssiAuto: Bit 1 = RSSI, Bit 2 = RSSI 2. Band). Ist für das Band schon ein
+-- VFR-Sensor da, fällt das Bit weg. Gibt true zurück, solange noch auf VFR gewartet wird.
+local function empfangMerker(w)
+  local a, c = w.rssiAuto or 0, w.cfg
+  if a & 1 ~= 0 and (c.vfr ~= nil or c.rxvfr ~= nil) then a = a & ~1 end
+  if a & 2 ~= 0 and c.vfr2 ~= nil then a = a & ~2 end
+  if a ~= (w.rssiAuto or 0) then
+    w.rssiAuto = a
+    if model and model.dirty then pcall(model.dirty) end
+  end
+  return a ~= 0
+end
+
 -- Eine Warnung führen: kommt nach AN_S, geht nach AUS_S (so flattert sie an der Grenze nicht).
 local function melde(w, now, name, stufe, bed, wav, wert, einh, dez)
   local m = w.meld[name]
@@ -649,7 +670,9 @@ local function warnungen(w, now)
     if k == "rssi" and v.vfrAlarm ~= nil then ga = nil end   -- mit VFR gilt der Alarm auf VFR (Issue #2)
     -- 0.10.1: bei zwei Bändern nicht alle Empfangsmeldungen gleichzeitig. Die Warnung je Band ersetzt die RSSI-Warnung,
     -- RSSI je Band nur ohne VFR, und solange ein Empfangsalarm läuft, schweigen die Warnungen je Band.
-    if k == "rssi" and (v.zweiBand or v.vfr24 or v.vfr900) then gw = nil end   -- 0.14.2: mit VFR warnt VFR, nicht RSSI
+    if k == "rssi" and (v.zweiBand or v.vfrAlarm ~= nil) then gw = nil end   -- mit VFR warnt VFR, nicht RSSI
+    -- Grenzen gelten für den angezeigten Wert (10.12.2026): steht nur RX VFR da, warnt es mit der VFR-Warngrenze
+    if k == "rxvfr" then gw = (v.vfr24 == nil and v.vfr900 == nil) and g.vfr24W or nil end
     if (k == "rssi24" or k == "rssi900") and (v.vfr24 or v.vfr900) then gw = nil end
     if BAND_W[k] and ((meld.rxvfrA or {}).an or (meld.rssiA or {}).an or (meld.lqA or {}).an) then gw = nil end
     -- jenseits der Grenze: einmal je Zeile rechnen (0.10.0, Befehlsgrenze bei voller Belegung)
@@ -1332,13 +1355,16 @@ function K.wecke(w)
             if model and model.dirty then pcall(model.dirty) end
           end
           if auto and (n > 0 or (w.nAuto or 0) >= 10) then w.autoOffen = false end
+          -- Entscheid 10.12.2026: nur RSSI gefunden (Merker gesetzt) -> automatische Suche bleibt offen (alle 30 s),
+          -- bis VFR erscheint; die Anzeige wechselt dann selbst auf VFR (v.vfr hat Vorrang vor RSSI)
+          if empfangMerker(w) then w.autoOffen, w.autoWarte = true, 30 else w.autoWarte = nil end
         else
           print(tostring(w.name) .. ": Fehler in der Sensorsuche: " .. tostring(n))
           w.fehler = "Suche: " .. tostring(n)
           w.autoOffen = false
         end
       end
-    elseif w.autoOffen and w.v.tele and not (TEST and (TEST.v or TEST.ohne or TEST.tele ~= nil)) and now - (w.tAuto or -100) >= 5 then
+    elseif w.autoOffen and w.v.tele and not (TEST and (TEST.v or TEST.ohne or TEST.tele ~= nil)) and now - (w.tAuto or -100) >= (w.autoWarte or 5) then
       w.tAuto = now
       w.nAuto = (w.nAuto or 0) + 1
       w.suche = "auto"
@@ -1526,6 +1552,15 @@ local function aktion(w, id, arg, now)
     w.dialog = nil
     local nr = arg or w.wahl
     if flugLoeschen(w, nr) then hinweis(w, string.format(T.geloescht, tostring(floor(nr))), now) end
+  elseif id == "quelleHand" then                   -- Empfangsquelle von Hand gewählt: Merker «RSSI von der Suche» löschen
+    local bit = (arg == "rssi" or arg == "vfr" or arg == "rxvfr") and 1 or ((arg == "rssi2" or arg == "vfr2") and 2 or 0)
+    if bit ~= 0 then
+      w.autoOffen, w.autoWarte = false, nil          -- die Wahl von Hand bleibt: keine automatische Suche mehr
+      if (w.rssiAuto or 0) & bit ~= 0 then
+        w.rssiAuto = w.rssiAuto & ~bit
+        if model and model.dirty then pcall(model.dirty) end
+      end
+    end
   elseif id == "lay" then                          -- 0.7.0: Wahl «Studio-Layout» im Menü, gleich neu laden
     w.lay = type(arg) == "string" and arg or ""
     if model and model.dirty then pcall(model.dirty) end
@@ -1687,6 +1722,7 @@ function K.lies(w)
     w.offen = nil
   end
   w.autoOffen = not w.gelesen
+  if (w.rssiAuto or 0) ~= 0 and empfangMerker(w) then w.autoOffen, w.autoWarte = true, 30 end   -- weiter nach VFR suchen
   grenzen(w)
 end
 

@@ -3,7 +3,7 @@
 --  1. Widget-Speicher (Quellen nach Reihenfolge) in jedem Format aus felder.lua M.FORMATE wird gelesen.
 --  2. Eine Datei daten/<Modell>.txt einer älteren Fassung (weniger Zeilen, unbekannte Zeilen) wird gelesen,
 --     fehlende Werte bekommen den Werkwert, Flüge und Zähler bleiben.
--- Aufruf: /opt/homebrew/opt/lua@5.4/bin/lua test/update-test.lua src/electric
+-- Aufruf: lua test/update-test.lua src/electric
 -- Kommt eine Quelle dazu (FORMAT 2), hier einen Fall für Format 1 -> 2 ergänzen: alte 18 Quellen müssen bleiben.
 local ordner = arg[1] or "src/electric"
 local fehler = 0
@@ -38,10 +38,13 @@ for fmt, anz in pairs(F.FORMATE) do
   SPEICHER, LESE = { fmt }, 0
   for i = 1, anz do SPEICHER[#SPEICHER + 1] = quelle("Q" .. i) end
   if fmt >= 2 then SPEICHER[#SPEICHER + 1] = "SD:/scripts/studio/X.electric.lua" end   -- 0.7.0: Wahl Studio-Layout
+  if fmt >= 4 then SPEICHER[#SPEICHER + 1] = 2 end                                  -- FORMAT 4: Merker «RSSI von der Suche» (Bit 2)
   SPEICHER[#SPEICHER + 1] = fmt
   local w = { name = "Electric" }
   DATEI = nil
   local gefunden = F.lies(w)
+  if fmt >= 4 then pruef(w.rssiAuto == 2, "Format " .. fmt .. ": Merker RSSI von der Suche gelesen (" .. tostring(w.rssiAuto) .. ")")
+  else pruef(w.rssiAuto == 0, "Format " .. fmt .. ": ohne Merker = 0 (" .. tostring(w.rssiAuto) .. ")") end
   pruef(gefunden, "Format " .. fmt .. ": nichts gefunden")
   for i = 1, anz do
     local v = w.cfg[q[i]]
@@ -53,7 +56,7 @@ for fmt, anz in pairs(F.FORMATE) do
   F.schreibe(w)
   local w2 = { name = "Electric" }
   F.lies(w2)
-  local gleich = w2.lay == w.lay
+  local gleich = w2.lay == w.lay and w2.rssiAuto == w.rssiAuto
   for i = 1, anz do gleich = gleich and w2.cfg[q[i]] == w.cfg[q[i]] end
   pruef(gleich, "Format " .. fmt .. " -> " .. F.FORMAT .. ": Schreiben und Lesen verliert etwas")
 end

@@ -35,8 +35,11 @@ local KURZ = { [1] = "VFR", [2] = "RSSI", [3] = "LQ", [4] = "RX", [7] = "", [10]
 -- Feldtext ohne Zeichen: Beschriftung (klein, Nebentext) und Wert; nil-Wert = Strich
 local function feldText(w, code, punkt)
   local v = w.v
-  if code == 1 then return v.vfr and string.format("%.0f %%", v.vfr)
-  elseif code == 2 then return v.rssi and string.format("%.0f %%", v.rssi)
+  -- 10.12.2026: Feld VFR zeigt ohne VFR den RSSI in dB (mit Name), Feld RSSI immer RSSI in dB (dBm-Sensor: dBm)
+  if code == 1 then
+    if v.vfr then return string.format("%.0f %%", v.vfr) end
+    if v.rssi then return string.format("%.0f %s", v.rssi - (v.dbm and 120 or 0), v.dbm and "dBm" or "dB"), "RSSI" end
+  elseif code == 2 then return v.rssi and string.format("%.0f %s", v.rssi - (v.dbm and 120 or 0), v.dbm and "dBm" or "dB")
   elseif code == 3 then return v.lq and string.format("%.0f %%", v.lq)
   elseif code == 4 then return v.rx and (string.format("%.1f", v.rx):gsub("%.", punkt and "." or ",") .. " V")
   elseif code == 7 then
@@ -136,12 +139,12 @@ function M.zeichne(w, L, Z)
       elseif code == 6 then
         x = balken(Z, L, v, x, mitte) - 14 * s
       else
-        local t = feldText(w, code, Z.punkt)
+        local t, name = feldText(w, code, Z.punkt)
         local bw
         if t then bw = Z.text(L, x, mitte, t, 16, C.text, RIGHT, x - grenze)
         else bw = Z.strich(L, x, mitte, 16, C.grau, RIGHT) end
         x = x - bw
-        local k = KURZ[code]
+        local k = name or KURZ[code]
         if k and k ~= "" then x = x - 4 * s - Z.text(L, x - 4 * s, mitte, k, 12, C.dim, RIGHT) end
         x = x - 16 * s
       end

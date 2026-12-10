@@ -133,6 +133,8 @@ local function setze(J, c, feld, s)
   c[feld] = s.q
   s.vergeben = true
   J.n = J.n + 1
+  -- Merker (Entscheid 10.12.2026): die Suche hat RSSI eingetragen; kommt später VFR, nimmt das Lua VFR (kern.lua)
+  if feld == "rssi" then J.auto = (J.auto or 0) | 1 elseif feld == "rssi2" then J.auto = (J.auto or 0) | 2 end
   return true
 end
 
@@ -287,5 +289,6 @@ return function(w)
     if J.regel <= 2 * #REGELN then return nil end
   end
   w.suchJob = nil
+  if J.auto then w.rssiAuto = (w.rssiAuto or 0) | J.auto end
   return J.n
 end

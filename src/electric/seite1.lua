@@ -82,7 +82,7 @@ local function inhalt(w, Z, n, klein)
         z = klein and ("dB " .. k(v.rssi24) .. "/" .. k(v.rssi900)) or ("2.4 " .. b(v.rssi24, "dB") .. "  900 " .. b(v.rssi900, "dB"))
       end
     end
-    local vf = v.vfr                                 -- 0.14.2: VFR gross (RX VFR, sonst das bessere Band), RSSI klein darunter
+    local vf = v.vfr                                 -- 10.12.2026: VFR gross (RX VFR, sonst das bessere Band), RSSI klein darunter
     if vf and v.rssi and not v.zweiBand and not klein then
       z = (z and (z .. "  ") or "") .. "RSSI " .. string.format("%.0f", v.rssi - d0) .. (v.dbm and " dBm" or " dB")
     end
@@ -91,9 +91,9 @@ local function inhalt(w, Z, n, klein)
     for _, k in ipairs({ "lq", "rssi24", "rssi900", "vfr24", "vfr900", "rxvfr" }) do   -- 0.10.0: auch die Bänder
       if st[k] and (stx == nil or st[k] > stx) then stx = st[k] end
     end
-    local eh = vf and "%" or (v.dbm and "dBm" or "dB")
-    local wert = (vf and (string.format("%.0f", vf) .. "  %")) or (v.rssi and (string.format("%.0f", v.rssi - d0) .. "  " .. eh))
-      or (v.lq and (string.format("%.0f", v.lq) .. "  %"))
+    local eh = v.empE or "dB"
+    -- 10.12.2026: überall beschriftet, mit VFR «VFR 97 %», sonst «RSSI 80 dB» (kern.lua v.emp*); zwei Leerzeichen vor der Einheit
+    local wert = v.empN and (v.empN .. " " .. string.format("%.0f", v.empZ) .. "  " .. eh)
     return { titel = T.t12, wert = wert, einheit = eh, anteil = (vf and vf / 100) or (v.rssi and v.rssi / 100) or (v.lq and v.lq / 100),
       farbe = Z.stufenFarbe(stx, C.gruen), unten = z, st = stx, wertFarbe = C.sGruen, akzent = C.gruen }
   elseif n == 13 then
@@ -124,9 +124,10 @@ local function tachoK(w, Z, L, n)
   local k = inhalt(w, Z, n, L.klein)
   if k == nil then return false end
   if n == 9 then k.unten = k.ringUnten end
-  if k.wert and k.einheit and (n == 5 or n == 6 or n == 8 or n == 9 or n == 11 or n == 12 or n == 13) then
+  if k.wert and k.einheit and (n == 5 or n == 6 or n == 8 or n == 9 or n == 11 or n == 13) then
     k.wert = k.wert:gsub("%s*[%a/]+$", "")             -- im Tacho steht die Einheit unter der Zahl
   end
+  if n == 12 then k.einheit = "" end                    -- Name und Einheit stehen schon im Wert
   if n == 8 and w.v.leistung and w.v.leistung >= 10000 then k.einheit = "kW" end
   if n == 15 and w.v.gasP then k.wert = string.format("%.0f", w.v.gasP) end
   return k

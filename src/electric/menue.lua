@@ -146,7 +146,7 @@ return function(w, F, fertig, suche, aktion)
       local line = addLine(text, panel)
       local function get() return c[feld] end
       local function set(v)
-        if art == "q" and not F.istQuelle(v) then v = nil end
+        if art == "q" and not F.istTelemetrie(feld, v) then v = nil end   -- B6: nur Telemetrie, sonst leer
         if art == "t" then v = F.eigen(v) or f[4] end
         if feld == "akkuart" then                -- Zellen-Schwellen auf dem Werkwert folgen der Akkuart
           local alt, neu = F.ZELLE_WERK[c.akkuart] or F.ZELLE_WERK[1], F.ZELLE_WERK[v] or F.ZELLE_WERK[1]

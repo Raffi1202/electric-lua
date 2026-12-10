@@ -34,7 +34,7 @@ Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht
 
 Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 4), merkt Electric das selbst und zeigt eine kompakte Ansicht: oben eine schmale Leiste mit Flugzeit, SCHARF / MOTOR AUS und Empfang (Modellname und Senderakku stehen in der Ethos-Kopfzeile), darunter die vier Tachos und acht Felder: das grosse Feld (ab Werk GAS, Balken klein links unten), Feld 1 bis 6 und FLÜGE. Antippen von FLÜGE öffnet die Flugliste. Alles andere geht wie im Vollbild.
 
-![Kompaktansicht](../../docs/bilder-simulator/Electric%20-%20Sim%20784x316%2030%20Kompakt%20Normal%20mit%20Gas.png) Kompaktansicht auf X20 und X18RS (784 × 316). Auf X14 und X18 / Twin X Lite ist sie entsprechend kleiner.
+![Kompaktansicht](../../docs/bilder-simulator/Electric%20-%20Sim%20784x316%2030%20Kompakt%20Normal%20mit%20Gas.png) Kompaktansicht auf X20 und X18RS (784 × 316). Auf X14 und X18 / Twin X Lite ist sie entsprechend kleiner. In einem Teilfeld (z. B. Layout 1x2, rund 390 × 310) stehen die Titel in eigener Höhe unter dem Rand; die Schrift wird dort sehr klein, das Vollbild ist besser lesbar.
 
 ### Empfangsregel (VFR oder RSSI)
 

@@ -61,13 +61,23 @@ local function gut(v)
   return v
 end
 
+-- Gelöschter Telemetriesensor (Ethos 26.2, gemessen): die gemerkte Quelle meldet name() == "---", value() == 0 und
+-- appId() == nil. Ein Wert 0 wird darum nur geglaubt, wenn die Quelle nicht «---» heisst (Namensprüfung nur bei 0: billig).
+-- Fehlt nur das Signal, bleibt der Name erhalten und 0 gilt wie bisher.
+local function geloescht(q)
+  local ok, n = pcall(q.name, q)
+  return ok and n == "---"
+end
+
 -- Wert einer Quelle als Zahl, sonst nil. Optionen (einzelne Zelle) nur als Tabelle (gemessen 26.1.2).
 local function zahl(q, opt)
   if q == nil then return nil end
   local ok, v
   if opt ~= nil then ok, v = pcall(q.value, q, { options = opt }) else ok, v = pcall(q.value, q) end
   if not ok then return nil end
-  return gut(v)
+  v = gut(v)
+  if v == 0 and geloescht(q) then return nil end   -- gelöschter Sensor: sofort «kein Wert» (Korrektur G1)
+  return v
 end
 
 local function bereich(q)
@@ -393,6 +403,7 @@ local function lesen(w, now, dt)
   if r9 == 0 then r9 = nil end                     -- 0.10.1: 0 = zweites Band nicht vorhanden (kein Daueralarm)
   if r9 and r9 < 0 then r9 = r9 + 120 end
   v.vfr24, v.vfr900, v.rxvfr = s(c.vfr), s(c.vfr2), s(c.rxvfr)
+  v.vfr24, v.vfr900, v.rxvfr = imBereich("lq", v.vfr24), imBereich("lq", v.vfr900), imBereich("lq", v.rxvfr)   -- G4: VFR nur 0–100 %
   if v.vfr900 == 0 and r9 == nil then v.vfr900 = nil end
   v.rssi900 = r9
   v.zweiBand = (r9 ~= nil or v.vfr900 ~= nil) or nil
@@ -599,8 +610,7 @@ local function geloeschtPruefen(w)
   local okA, id = true, nil
   if type(q.appId) == "function" then okA, id = pcall(q.appId, q) end
   if okN and n == "---" and okA and id == nil then
-    c[f] = nil
-    if w.qAlt then w.qAlt[f] = nil end
+    c[f] = nil                                     -- w.qAlt[f] bleibt: lesen() setzt dann die Höchst-/Tiefstwerte des Felds zurück (B3)
     if f == "rssi" and (w.rssiAuto or 0) & 1 ~= 0 then w.rssiAuto = w.rssiAuto & ~1
     elseif f == "rssi2" and (w.rssiAuto or 0) & 2 ~= 0 then w.rssiAuto = w.rssiAuto & ~2 end
     if model and model.dirty then pcall(model.dirty) end
@@ -631,7 +641,8 @@ local function melde(w, now, name, stufe, bed, wav, wert, einh, dez)
     end
   end
   if m.an then
-    m.stufe, m.wav, m.wert, m.einh, m.dez = stufe, wav, wert, einh, dez
+    -- Im Nachlauf (Ursache weg, Meldung noch AUS_S an) bleiben Wert und Ansage des letzten echten Alarms stehen (G2)
+    if bed or m.wav == nil then m.stufe, m.wav, m.wert, m.einh, m.dez = stufe, wav, wert, einh, dez end
     w.nAktiv = w.nAktiv + 1
     w.aktiv[w.nAktiv] = m
   end
@@ -795,13 +806,21 @@ local function ansagen(w, now)
   local wahl = nil
   for i = 1, w.nAktiv do
     local m = w.aktiv[i]
-    if (m.stufe == 2 or c.warnAnsage) and (m.tAns == nil or now - m.tAns >= w.g.wdh)
+    -- G2: nur solange die Bedingung besteht (m.weg == nil); im Nachlauf nach Alarm-Ende keine Ansage, kein Ton, keine Haptik
+    if m.weg == nil and (m.stufe == 2 or c.warnAnsage) and (m.tAns == nil or now - m.tAns >= w.g.wdh)
       and (wahl == nil or m.stufe > wahl.stufe) then
       wahl = m
     end
   end
   if wahl then
     wahl.tAns = now
+    -- B4: gleiche Sprachdatei mit gleicher Zahl (z. B. VFR und LQ beide «Empfang 0 %») nur einmal je Takt
+    for i = 1, w.nAktiv do
+      local m = w.aktiv[i]
+      if m ~= wahl and m.weg == nil and m.wav == wahl.wav and m.stufe == wahl.stufe and m.wert == wahl.wert then
+        m.tAns = now
+      end
+    end
     -- Studio-Datei: Ansage und Vibration je Wert; Werte ohne eigene Ansage (Sensoren, Kanäle) nur mit Ton
     local key, S = wahl.name:sub(1, -2), w.studio
     local vib = c.vibration

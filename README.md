@@ -56,7 +56,7 @@ Without the Suite it also works via USB storage or SD card (manual chapter 2). S
 
 **Install from the source code:** copy the folder `src/electric` from this repository to the SD card as `scripts/electric`, restart the radio, then choose the widget **Electric** (step 4 above).
 
-**Signal (receiver) rule:** the search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB («VFR 97 %», «RSSI 80 dB» in the signal field, the compact bar and the top bar). During setup and on «Search», Electric takes VFR instead of an RSSI set by the search; during operation the source never changes. The background search only fills empty fields and never replaces an assigned source. Sources you choose by hand in the menu stay as you set them.
+**Signal (receiver) rule:** the search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB («VFR 97 %», «RSSI 80 dB» in the signal field, the compact bar and the top bar). During setup and on «Search», Electric takes VFR instead of an RSSI set by the search; during operation the source never changes. The background search only fills empty fields and never replaces an assigned source. Sources you choose by hand in the menu stay as you set them. The sensor lines accept only telemetry sensors; if you pick anything else (e.g. «Special › 0»), the line becomes empty. A sensor deleted in Ethos counts as «no value» at once (no announcement, no alarm).
 
 ## Tests
 

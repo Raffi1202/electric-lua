@@ -13,7 +13,7 @@ local M = {}
 
 -- Inhalte der Tachos und Felder (Nummern bleiben für immer gleich, sie stehen in der Datei)
 local INHALT = {
-  { { "leer", "empty" }, 0 }, { "Akku %", 1 }, { { "Strom", "Current" }, 2 }, { { "Drehzahl", "RPM" }, 3 },
+  { { "leer", "empty" }, 0 }, { { "Akku %", "Battery %" }, 1 }, { { "Strom", "Current" }, 2 }, { { "Drehzahl", "RPM" }, 3 },
   { { "Reglertemp.", "ESC temp." }, 4 }, { { "Zelle", "Cell" }, 5 }, { { "Gesamtspannung", "Pack voltage" }, 6 },
   { { "Verbraucht", "Used" }, 7 }, { { "Leistung", "Power" }, 8 }, { { "Höhe", "Altitude" }, 9 },
   { "Vario", 10 }, { "Speed", 11 }, { { "Empfang", "Signal" }, 12 }, { "BEC", 13 },
@@ -110,7 +110,7 @@ M.gruppen = {
   -- Je Grenzwert-Alarm: kommt er auch, wenn der Schalter «Motor aus bei» aktiv ist? Standard ja (Regel «Alarme trotz
   -- Motor-aus-Schalter», Ergänzung 21.11.2026). Aus = dieser Alarm schweigt nur, solange der Motor aus ist.
   { { "Alarm auch bei Motor aus", "Alarm also with motor off" }, {
-    { "akkuMot", "b", "Akku %", true },
+    { "akkuMot", "b", { "Akku %", "Battery %" }, true },
     { "zelleMot", "b", { "Zelle", "Cell" }, true },
     { "diffMot", "b", { "Zellendifferenz", "Cell difference" }, true },
     { "tempMot", "b", { "Reglertemperatur", "ESC temperature" }, true },
@@ -285,6 +285,18 @@ local function istQuelle(v)
   return true
 end
 M.istQuelle = istQuelle
+
+-- B6: Zeilen für Messwerte (alle ausser Schalter und Gaskanal) nehmen nur Telemetriesensoren. Eine andere Quelle
+-- (z. B. «Special › 0») macht die Zeile leer; das ist auch der Weg, eine Zeile zu leeren (der Ethos-Auswahldialog
+-- hat keinen Eintrag «leer»).
+local KEINE_TELEMETRIE = { swMotor = true, swAnsage = true, sw1 = true, sw2 = true, gas = true }
+function M.istTelemetrie(feld, v)
+  if KEINE_TELEMETRIE[feld] then return true end
+  if not istQuelle(v) then return false end
+  if CATEGORY_TELEMETRY_SENSOR == nil then return true end
+  local ok, k = pcall(v.category, v)
+  return ok and k == CATEGORY_TELEMETRY_SENSOR
+end
 
 -- Gespeicherten Wert prüfen; passt er nicht, gilt der Wert ab Werk.
 local function pruefe(f, v)

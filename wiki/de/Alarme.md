@@ -28,7 +28,7 @@ Die Zellen-Grenzen gelten für LiPo und LiHV. Wählst du eine andere Akkuart und
 ![Alarm](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2006%20Alarm.png)
 *Alarm: Pille und Meldezeile rot, roter Rahmen, Ton und Ansage*
 
-Eine Warnung erscheint, wenn der Wert 1 Sekunde lang jenseits der Grenze liegt, und verschwindet, wenn er 3 Sekunden lang wieder gut ist. Ein Alarm piept, sagt den Wert an und wiederholt das alle 10 Sekunden («Alarm wiederholen alle»), solange er besteht. Zwischen zwei Ansagen liegen immer mindestens 3 Sekunden.
+Eine Warnung erscheint, wenn der Wert 1 Sekunde lang jenseits der Grenze liegt, und verschwindet, wenn er 3 Sekunden lang wieder gut ist. Ein Alarm piept, sagt den Wert an und wiederholt das alle 10 Sekunden («Alarm wiederholen alle»), solange er besteht. Zwischen zwei Ansagen liegen immer mindestens 3 Sekunden. Ist die Ursache weg, bleibt die Meldung noch 3 Sekunden in der Anzeige, es kommt aber kein Ton, keine Ansage und keine Vibration mehr. Dieselbe Ansage mit derselben Zahl (z. B. «Empfang» bei VFR und LQ zugleich) kommt je Takt nur einmal.
 
 **Alarm auch bei Motor aus** (ab Version 0.5.0): Ab Werk kommen alle Warnungen und Alarme auch, wenn der Motorschalter auf «aus» steht. Im Menü in der Gruppe **Alarm auch bei Motor aus** kannst du das je Wert ausschalten. Dann schweigt dieser Wert, solange der Motorschalter auf «aus» steht: keine Meldung, kein Ton, keine Ansage, keine Vibration. Die Farbe des Werts zeigt die Grenze weiter. Sobald du den Motor scharf schaltest, kommt der Alarm wieder. Ohne eingestellten Motorschalter gilt diese Einstellung nie.
 

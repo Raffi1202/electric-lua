@@ -28,7 +28,7 @@ The cell limits are for LiPo and LiHV. If you choose another battery type while 
 ![alarm](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2012%20Englisch.png)
 *Alarm: pill and message line red, red frame, tone and voice*
 
-A warning appears when the value is beyond the limit for 1 second and disappears when it is good again for 3 seconds. An alarm beeps, announces the value and repeats every 10 seconds («Repeat alarm every») as long as it lasts. There are always at least 3 seconds between two announcements.
+A warning appears when the value is beyond the limit for 1 second and disappears when it is good again for 3 seconds. An alarm beeps, announces the value and repeats every 10 seconds («Repeat alarm every») as long as it lasts. There are always at least 3 seconds between two announcements. Once the cause is gone, the message stays on the display for 3 more seconds, but there is no tone, no announcement and no vibration any more. The same announcement with the same number (e.g. «Signal» for VFR and LQ at once) comes only once per interval.
 
 **Alarm also with motor off** (from version 0.5.0): by default all warnings and alarms also come when the motor switch is set to «off». In the menu group **Alarm also with motor off** you can turn this off per value. That value then stays silent while the motor switch is set to «off»: no message, no tone, no announcement, no vibration. The colour of the value still shows the limit. As soon as you arm the motor, the alarm comes back. Without a motor switch set, this setting never applies.
 

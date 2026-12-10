@@ -312,18 +312,22 @@ function Z.ring(L, x, y, b, h, k)
   local alarm = k.st == 2
   Z.kachel(L, x, y, b, h, alarm and C.rot or nil)
   Z.rechteck(x + 8 * s, y, b - 16 * s, max(2, floor(2 * s)), alarm and C.rot or (k.akzent or C.akzent))
-  Z.text(L, x + b / 2, y + 17 * s, k.titel, 14, alarm and C.titelAlarm or C.titel, CENTERED, b - 12 * s)
+  -- B9: in sehr kleinen Teilfeldern ist die Schrift höher als 17 * s; Titel und Zusatz bekommen dann ihre eigene Höhe
+  -- (sonst liegt der Titel auf Rahmen und Bogen). Bei normaler Grösse bleibt alles wie bisher.
+  local fh = SF_H[L.fi[14] or stufe(L, 14)]
+  local ty = max(17 * s, fh / 2 + 3)
   local r = min(b * 0.42, h * 0.33)
-  local cx, cy, ra, ri = x + b / 2, y + 17 * s + 14 * s + r + 4 * s, r, r - 12 * s
+  Z.text(L, x + b / 2, y + ty, k.titel, 14, alarm and C.titelAlarm or C.titel, CENTERED, b - 12 * s)
+  local cx, cy, ra, ri = x + b / 2, y + ty + max(14 * s, fh / 2 + 3) + r + 4 * s, r, r - 12 * s
   Z.bogen(cx, cy, ri, ra, 225, 495, C.spur)
   if k.anteil and k.anteil > 0 then Z.bogen(cx, cy, ri, ra, 225, 225 + min(1, k.anteil) * 270, k.farbe or C.gruen) end
   local gr = (k.wert and #k.wert > 3) and 34 or 42
   local _, hw = Z.wert(L, cx, cy - 6 * s, k.wert, gr, stufenSchrift(k.st, C.weiss), CENTERED, 2 * ri - 10 * s, true)
   Z.text(L, cx, cy - 6 * s + max(hw or 0, 20 * s) / 2 + 8 * s, k.einheit, 9, C.titel, CENTERED, 2 * ri - 10 * s, true)
   if k.unten then
-    Z.text(L, x + b / 2, y + h - 17 * s, k.unten, 14, k.untenFarbe or C.weiss, CENTERED, b - 12 * s, true)
+    Z.text(L, x + b / 2, y + h - ty, k.unten, 14, k.untenFarbe or C.weiss, CENTERED, b - 12 * s, true)
   else
-    Z.strich(L, x + b / 2, y + h - 17 * s, 14, C.grau, CENTERED)
+    Z.strich(L, x + b / 2, y + h - ty, 14, C.grau, CENTERED)
   end
 end
 
@@ -335,7 +339,8 @@ function Z.feld(L, x, y, b, h, k)
   local alarm = k.st == 2
   Z.kachel(L, x, y, b, h, alarm and C.rot or nil)
   Z.rechteck(x, y + 6 * s, max(2, floor(4 * s)), h - 12 * s, stufenFarbe(k.st, C.akzent))
-  Z.text(L, x + 14 * s, y + 16 * s, k.titel, 14, alarm and C.titelAlarm or C.titel, LEFT, b - 22 * s)
+  local ty = max(16 * s, SF_H[L.fi[14] or stufe(L, 14)] / 2 + 3)       -- B9: Titel nie auf dem oberen Rand
+  Z.text(L, x + 14 * s, y + ty, k.titel, 14, alarm and C.titelAlarm or C.titel, LEFT, b - 22 * s)
   -- 0.14.1: Kompaktansicht: das Feld ist zu niedrig für Zahl und Balken übereinander. Balken links unten wie im
   -- Feld Zelle, Zahl in normaler Grösse rechts; Zahl und Zusatz enden links vor dem Balken (keine Überlappung).
   local kb = k.balken and L.kompakt and b * (L.klein and 0.34 or 0.40)
@@ -520,6 +525,8 @@ end
 -- Kurzer Hinweis in der Akzentfarbe unten über der Seite (3 s)
 function Z.hinweis(w, L)
   if not w.hinweis or not L.kompakt then return end   -- 0.13.0: im Vollbild in der Meldezeile (Z.kopf)
+  -- B5: in der Kompaktleiste steht der Hinweis schon (leisteB1); die Pille nur, wenn dort ein Alarm/eine Warnung steht
+  if not (w.stufe > 0 and w.meldText) then return end
   local C, s, W, H = Z.C, L.s, L.W, L.H
   local h = max(36 * s, 26)
   local b = min(W - 16, Z.breite(L, w.hinweis, 16) + 40 * s)

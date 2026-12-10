@@ -92,7 +92,12 @@ Wichtig (gemessen mit Ethos 26.2.0):
   Ohne Höchstwert begrenzt Ethos DIY-Sensoren auf 10000.
 - Ein DIY-Sensor zeigt den Rohwert unverändert, auch mit der AppID von VFR: `T.VFR(97)` sendet 97.
   (Ein von Ethos selbst erkannter VFR-Sensor ist ein Verlustzähler und zeigt 100 minus Rohwert.)
-- Keinen Sensor mit AppID 0xF101 (RSSI) anlegen, sonst meldet Ethos «Telemetrie nicht aktiv».
+- Keinen Sensor mit AppID 0xF101 (RSSI) anlegen, sonst meldet Ethos «Telemetrie nicht aktiv». `T.RSSI(80)` sendet nur den
+  Rahmen, es entsteht kein Sensor. Soll ein Lua «RSSI 80 dB» zeigen, einen eigenen Sensor mit freier AppID anlegen
+  (z. B. `T.sensor("RSSI", 0x1B, 0x5100, UNIT_DB, 255)`; das Lua findet ihn über den Namen «RSSI») und dessen Wert mit
+  `{ 0x1B, 0x5100, 80 }` senden.
+- Nachkommastellen: `decimals()` skaliert den Rohwert nicht, dafür `q:protocolDecimals(n)` (siehe oben). Rahmen in
+  `injectSPortFrame` nur mit ganzen Zahlen füllen: Gleitkommawerte brechen mit einem Fehler ab.
 
 ## Gelöschte Sensoren
 

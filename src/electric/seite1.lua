@@ -66,7 +66,7 @@ local function inhalt(w, Z, n, klein)
     return { titel = T.t10, wert = v.vario and ((v.vario >= 0 and "↑" or "↓") .. Z.zahl(math.abs(v.vario), 1)),
       einheit = "m/s", anteil = v.vario and math.abs(v.vario) / 5, farbe = C.hblau, unten = "m/s", akzent = C.hblau }
   elseif n == 11 then
-    return { titel = T.t11, wert = v.speed and (string.format("%.0f", v.speed) .. (klein and "" or "  km/h")), einheit = "km/h",
+    return { titel = T.t11, wert = v.speed and (string.format("%.0f", v.speed) .. (klein and " km/h" or "  km/h")), einheit = "km/h",
       anteil = v.speed and v.speed / 200, farbe = C.hblau, unten = mx(v.speedHoch and string.format("%.0f", v.speedHoch), ""),
       untenFarbe = C.titel, akzent = C.hblau }
   elseif n == 12 then

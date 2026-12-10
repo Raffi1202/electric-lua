@@ -62,7 +62,7 @@ Einstellungen, Flüge und Zähler erhalten.
 
 **Installation aus dem Quellcode:** Den Ordner `src/electric` dieses Repositorys auf die SD-Karte nach `scripts/electric` kopieren, den Sender neu starten und das Widget **Electric** wählen (Schritt 4 oben).
 
-**Empfangsregel:** Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Die Anzeige ist VFR in %, ohne VFR RSSI in dB («VFR 97 %», «RSSI 80 dB» im Feld Empfang, in der Kompaktleiste und in der Kopfleiste). Beim Einrichten und bei «Suchen» nimmt Electric VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie. Die Hintergrundsuche füllt nur leere Felder und ersetzt nie eine belegte Quelle. Von Hand im Menü gewählte Quellen bleiben, wie du sie gewählt hast.
+**Empfangsregel:** Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Die Anzeige ist VFR in %, ohne VFR RSSI in dB («VFR 97 %», «RSSI 80 dB» im Feld Empfang, in der Kompaktleiste und in der Kopfleiste). Beim Einrichten und bei «Suchen» nimmt Electric VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie. Die Hintergrundsuche füllt nur leere Felder und ersetzt nie eine belegte Quelle. Von Hand im Menü gewählte Quellen bleiben, wie du sie gewählt hast. Die Sensorzeilen nehmen nur Telemetriesensoren; wählst du etwas anderes (z. B. «Special › 0»), wird die Zeile leer. Ein in Ethos gelöschter Sensor gilt sofort als «kein Wert» (keine Ansage, kein Alarm).
 
 ## Anleitung
 

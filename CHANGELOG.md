@@ -5,6 +5,15 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
 
 ## Unreleased (Unveröffentlicht)
 
+- Live test fixes: a deleted telemetry sensor (name «---», value 0) counts as «no value» at once, no more false
+  announcements, alarms or tones («Battery 0 %», «Signal 0 %») before the line is emptied; max/min values of an emptied
+  line are reset. After an alarm ends, the message stays 3 s on the display but there is no tone, announcement or
+  vibration any more, and the value is no longer cleared (no announcement without number). The same announcement with
+  the same number (VFR and LQ both «Signal 0 %») is spoken once per interval. VFR values outside 0-100 % count as «no value».
+- Sensor lines for measured values accept only telemetry sensors; any other source (e.g. «Special › 0») empties the line.
+- Compact view: a hint is shown once (bar), not twice; titles in very small areas no longer sit on the border;
+  SPEED shows its unit on 480 x 320. Menu: «Akku %» translated.
+- Tests: new `test/korrektur-test.lua`; test notes (Lua 5.4 or 5.5), simulator guide (RSSI sensor, decimals).
 - Deleted sensor: detected by name «---» and missing AppID (no category check; Ethos reports category 0 after deleting). VFR permission is checked per band (band 1 no longer falls back to the RSSI field of band 2).
 - Signal display, one rule everywhere: with VFR the display shows «VFR 97 %», without VFR «RSSI 80 dB» (dBm sensors:
   «RSSI -85 dBm»), in the signal field, the compact bar and the top bar (field «VFR» falls back to RSSI in dB, field

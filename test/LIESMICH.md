@@ -6,7 +6,7 @@ Alle `*-test.lua` laufen auf dem Computer ohne Sender und ohne Simulator, mit na
 
 ## Voraussetzungen
 
-- **Lua 5.4** (`lua -v`). Mit Lua 5.4 sind die Befehlszahlen gemessen; Lua 5.5 zählt leicht anders.
+- **Lua 5.4 oder 5.5** (`lua -v`). Mit Lua 5.4 sind die Befehlszahlen gemessen; Lua 5.5 zählt leicht anders. Alle Tests laufen auch mit 5.5.1 fehlerfrei.
 - Aufruf immer aus dem **Hauptordner des Repos** (dem Ordner mit `src/` und `test/`), ausser bei `last-test.lua`.
 - Nur `versions-update-test.lua` braucht zusätzlich einen **vollen Git-Clone mit Tags** (`git clone`, danach
   `git fetch --tags`) sowie die Programme `git` und `tar`.
@@ -17,6 +17,7 @@ Alle `*-test.lua` laufen auf dem Computer ohne Sender und ohne Simulator, mit na
 | Test | Zweck | Aufruf (Arbeitsordner = Repo-Hauptordner) | Braucht |
 |---|---|---|---|
 | `empfang-test.lua` | Empfangsregel: mit VFR «VFR 97 %», ohne VFR «RSSI 80 dB» in Kachel, Kompaktleiste und Kopfleiste; VFR vor RX VFR; Alarm und Ansage mit der Grenze der roten Farbe; Hintergrundsuche ersetzt nie eine belegte Quelle, «Suchen» nimmt VFR statt RSSI der Suche, Wahl von Hand gilt; gelöschter Sensor («---») leert das Feld, Signalverlust nie; Speicherformat 4 | `lua test/empfang-test.lua` | Lua |
+| `korrektur-test.lua` | Korrekturen aus dem Live-Test (10.12.2026): gelöschter Sensor («---», Wert 0) gilt sofort als kein Wert (keine Ansage, kein Ton, kein Alarm), Höchst-/Tiefstwerte eines geleerten Felds weg, keine Ansage im Nachlauf nach Alarm-Ende, englische Meldung, VFR nur 0–100 % und in %, gleiche Ansage nur einmal je Takt, Hinweis nur einmal in der Kompaktleiste, Sensorzeilen nur mit Telemetrie, SPEED mit Einheit auf 480 × 320, Menütexte übersetzt | `lua test/korrektur-test.lua` | Lua |
 | `update-test.lua` | Update der Quellen im Widget-Speicher: jedes bekannte Speicherformat (1 bis 4) wird gelesen, Einstellungen aus älteren Dateien bleiben | `lua test/update-test.lua` (optional: Ordner der Fassung als Argument, Standard `src/electric`) | Lua |
 | `versions-update-test.lua` | Update von der letzten veröffentlichten Version: die Vorversion schreibt alle Einstellungen, Sensoren und 20 Flüge, die aktuelle Fassung liest sie; Rundlauf; Rückweg nur, wenn die Vorversion das Format kennt | `lua test/versions-update-test.lua` (letzter Tag), `lua test/versions-update-test.lua v0.14.0` (bestimmter Tag) oder mit zwei Ordnern `lua test/versions-update-test.lua <alt/src/electric> <neu/src/electric>` | Lua, voller Git-Clone mit Tags, git, tar |
 | `update-felder-test.lua` | Update der Einstellungsdatei von 0.1.x auf 0.2.0 (grosses Feld, Fliegerbild) | `lua test/update-felder-test.lua` | Lua |
@@ -35,7 +36,7 @@ Alle `*-test.lua` laufen auf dem Computer ohne Sender und ohne Simulator, mit na
 Alle Tests laufen in einem Zug mit:
 
 ```
-for t in empfang update versions-update update-felder format050 voll layout studio format2 motoraus neustart speicher suche nil; do
+for t in empfang korrektur update versions-update update-felder format050 voll layout studio format2 motoraus neustart speicher suche nil; do
   lua test/$t-test.lua > /dev/null && echo "ok   $t" || echo "FEHLER $t"
 done
 (cd src/electric && lua ../../test/last-test.lua > /dev/null && echo "ok   last" || echo "FEHLER last")
@@ -62,7 +63,7 @@ Telemetrie in dessen `LIESMICH.md`).
 
 ## Short summary (English)
 
-All `test/*-test.lua` files run on a computer with Lua 5.4 and a simulated Ethos environment, without a radio. Run them
+All `test/*-test.lua` files run on a computer with Lua 5.4 or 5.5 and a simulated Ethos environment, without a radio. Run them
 from the repository root, e.g. `lua test/empfang-test.lua` (exception: `cd src/electric && lua ../../test/last-test.lua`).
 `versions-update-test.lua` needs a full git clone with tags (`git fetch --tags`) because it compares the working tree
 with the last released tag. `format2-test.lua` uses the test files in `test/format2-testdateien`. The simulator flows

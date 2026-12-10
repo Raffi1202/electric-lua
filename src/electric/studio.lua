@@ -1010,6 +1010,10 @@ function M.wert(w, key, art, s, sp)
     if Q then
       local ok, r = pcall(Q.q.value, Q.q)
       if ok and type(r) == "number" and r == r then x = Q.kanal and r / 10.24 or r end
+      if x == 0 and not Q.kanal then                 -- G1: gelöschter Sensor («---», Wert 0) gilt sofort als kein Wert
+        local okN, n = pcall(Q.q.name, Q.q)
+        if okN and n == "---" then x = nil end
+      end
       eh, dez = Q.eh, Q.dez
     end
     name = key

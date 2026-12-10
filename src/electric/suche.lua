@@ -135,7 +135,9 @@ end
 local function vfrErlaubt(w, J, c, feld)
   local bit = (feld == "vfr" or feld == "rxvfr") and 1 or (feld == "vfr2" and 2 or 0)
   if bit == 0 then return true end
-  if (bit == 1 and c.rssi or c.rssi2) == nil then return true end
+  local rs                                       -- je Band getrennt (bit 1: rssi, bit 2: rssi2; kein Rückfall aufs andere Feld)
+  if bit == 1 then rs = c.rssi else rs = c.rssi2 end
+  if rs == nil then return true end
   if (J.auto or 0) & bit ~= 0 then return true end
   if J.modus == "auto" then return false end
   return (w.rssiAuto or 0) & bit ~= 0

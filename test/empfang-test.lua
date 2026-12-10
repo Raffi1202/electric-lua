@@ -242,7 +242,11 @@ SENS = {}
 start()
 w.cfg.erkennung = 1
 local gel = { name = "Spannung" }
-local function QG(n) local q = Q(n, 0x0210) q.name = function() return gel[n] or n end return q end
+-- wie Ethos 26.2.0 nach dem Löschen (gemessen): name «---», appId nil, Kategorie 0 (keine)
+local function QG(n) local q = Q(n, 0x0210) q.name = function() return gel[n] or n end
+  q.appId = function() if gel[n] == "---" then return nil end return 0x0210 end
+  q.category = function() if gel[n] == "---" then return 0 end return 4 end
+  return q end
 w.cfg.uGes, w.cfg.rssi = QG("uGes"), QG("rssi")
 w.cfg.swMotor = { name = function() return "---" end, category = function() return 7 end, value = function() return 0 end }
 w.rssiAuto = 1

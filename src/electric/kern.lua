@@ -593,11 +593,12 @@ local function geloeschtPruefen(w)
   w.iGel = i
   local f, c = TELE_FELDER[i], w.cfg
   local q = c[f]
-  if q == nil or type(q.name) ~= "function" or type(q.category) ~= "function" then return end
-  local okK, kat = pcall(q.category, q)
-  if not okK or kat ~= CATEGORY_TELEMETRY_SENSOR then return end
+  if q == nil or type(q.name) ~= "function" then return end
+  -- Keine Kategorie-Prüfung: eine gelöschte Quelle meldet Kategorie 0 (keine), nicht mehr «Telemetriesensor» (Prüfung 10.12.)
   local okN, n = pcall(q.name, q)
-  if okN and n == "---" then
+  local okA, id = true, nil
+  if type(q.appId) == "function" then okA, id = pcall(q.appId, q) end
+  if okN and n == "---" and okA and id == nil then
     c[f] = nil
     if w.qAlt then w.qAlt[f] = nil end
     if f == "rssi" and (w.rssiAuto or 0) & 1 ~= 0 then w.rssiAuto = w.rssiAuto & ~1

@@ -649,7 +649,7 @@ local function warnungen(w, now)
     if k == "rssi" and v.vfrAlarm ~= nil then ga = nil end   -- mit VFR gilt der Alarm auf VFR (Issue #2)
     -- 0.10.1: bei zwei Bändern nicht alle Empfangsmeldungen gleichzeitig. Die Warnung je Band ersetzt die RSSI-Warnung,
     -- RSSI je Band nur ohne VFR, und solange ein Empfangsalarm läuft, schweigen die Warnungen je Band.
-    if k == "rssi" and v.zweiBand then gw = nil end
+    if k == "rssi" and (v.zweiBand or v.vfr24 or v.vfr900) then gw = nil end   -- 0.14.2: mit VFR warnt VFR, nicht RSSI
     if (k == "rssi24" or k == "rssi900") and (v.vfr24 or v.vfr900) then gw = nil end
     if BAND_W[k] and ((meld.rxvfrA or {}).an or (meld.rssiA or {}).an or (meld.lqA or {}).an) then gw = nil end
     -- jenseits der Grenze: einmal je Zeile rechnen (0.10.0, Befehlsgrenze bei voller Belegung)

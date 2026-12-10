@@ -456,7 +456,8 @@ local function leisteB1(w, L)
   Z.text(L, x, sb / 2, zt, 22, C.weiss, LEFT)
   x = x + Z.breite(L, zt, 22) + 12 * s
   local rt
-  if v.rssi then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f", v.rssi - (v.dbm and 120 or 0)) .. (v.dbm and " dBm" or " dB")
+  if v.vfr then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.vfr)   -- 0.14.2: VFR zuerst
+  elseif v.rssi then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f", v.rssi - (v.dbm and 120 or 0)) .. (v.dbm and " dBm" or " dB")
   elseif v.lq then rt = (L.klein and "" or (T.empfang .. " ")) .. string.format("%.0f %%", v.lq) end
   local rb = 0
   if rt then

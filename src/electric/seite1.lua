@@ -82,14 +82,19 @@ local function inhalt(w, Z, n, klein)
         z = klein and ("dB " .. k(v.rssi24) .. "/" .. k(v.rssi900)) or ("2.4 " .. b(v.rssi24, "dB") .. "  900 " .. b(v.rssi900, "dB"))
       end
     end
-    if v.rssiTief and not (klein and z) and not v.zweiBand then z = (z and (z .. "  ") or "") .. T.tief .. " " .. string.format("%.0f", v.rssiTief - d0) end
+    local vf = v.vfr                                 -- 0.14.2: VFR gross (RX VFR, sonst das bessere Band), RSSI klein darunter
+    if vf and v.rssi and not v.zweiBand and not klein then
+      z = (z and (z .. "  ") or "") .. "RSSI " .. string.format("%.0f", v.rssi - d0) .. (v.dbm and " dBm" or " dB")
+    end
+    if v.rssiTief and not vf and not (klein and z) and not v.zweiBand then z = (z and (z .. "  ") or "") .. T.tief .. " " .. string.format("%.0f", v.rssiTief - d0) end
     local stx = st.rssi
     for _, k in ipairs({ "lq", "rssi24", "rssi900", "vfr24", "vfr900", "rxvfr" }) do   -- 0.10.0: auch die Bänder
       if st[k] and (stx == nil or st[k] > stx) then stx = st[k] end
     end
-    local eh = v.dbm and "dBm" or "dB"
-    local wert = v.rssi and (string.format("%.0f", v.rssi - d0) .. "  " .. eh) or (v.lq and (string.format("%.0f", v.lq) .. "  %"))
-    return { titel = T.t12, wert = wert, einheit = eh, anteil = v.rssi and v.rssi / 100 or (v.lq and v.lq / 100),
+    local eh = vf and "%" or (v.dbm and "dBm" or "dB")
+    local wert = (vf and (string.format("%.0f", vf) .. "  %")) or (v.rssi and (string.format("%.0f", v.rssi - d0) .. "  " .. eh))
+      or (v.lq and (string.format("%.0f", v.lq) .. "  %"))
+    return { titel = T.t12, wert = wert, einheit = eh, anteil = (vf and vf / 100) or (v.rssi and v.rssi / 100) or (v.lq and v.lq / 100),
       farbe = Z.stufenFarbe(stx, C.gruen), unten = z, st = stx, wertFarbe = C.sGruen, akzent = C.gruen }
   elseif n == 13 then
     return { titel = T.t13, wert = v.bec and (Z.zahl(v.bec, 1) .. "  V"), einheit = "V", anteil = v.bec and v.bec / 8.4,

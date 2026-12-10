@@ -38,7 +38,7 @@ Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 4), merkt Electric das s
 
 ### Empfangsregel (VFR oder RSSI)
 
-Die automatische Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in %, ohne VFR RSSI in dB. Hat die Suche RSSI eingetragen und erscheint später VFR, wechselt Electric selbst auf VFR: Die automatische Suche läuft weiter (alle 30 Sekunden, solange Telemetrie da ist), und «Sensoren suchen» trägt VFR ebenfalls ein. Quellen, die du von Hand im Menü wählst, bleiben so, wie du sie gewählt hast, und die automatische Suche endet.
+Die automatische Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Angezeigt wird VFR in %, ohne VFR RSSI in dB. Beim Einrichten und bei «Suchen» nimmt Electric VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie. Die automatische Hintergrundsuche füllt nur leere Felder und ersetzt nie eine belegte Quelle; erscheint VFR erst später, drücke «Suchen». Quellen, die du von Hand im Menü wählst, bleiben so, wie du sie gewählt hast, und die automatische Suche endet.
 
 ### Flugphase, zwei Empfangsbänder, zweiter Akku (ab 0.10.0)
 

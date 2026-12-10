@@ -4,7 +4,7 @@
 
 Alle Änderungen stehen in [CHANGELOG.md](../../CHANGELOG.md). Versionen:
 
-- Unveröffentlicht: eine Empfangsregel überall (VFR in %, ohne VFR RSSI in dB), VFR vor RX VFR, automatische Suche wartet auf VFR, Speicherformat 4 / Unreleased: one signal rule everywhere, VFR before RX VFR, automatic search waits for VFR, storage FORMAT 4
+- Unveröffentlicht: eine Empfangsregel überall (VFR in %, ohne VFR RSSI in dB), VFR vor RX VFR, VFR statt RSSI nur beim Einrichten und bei «Suchen», gelöschte Sensoren leeren ihre Zeile, Speicherformat 4 / Unreleased: one signal rule everywhere, VFR before RX VFR, VFR instead of RSSI only at setup and on «Search», deleted sensors empty their line, storage FORMAT 4
 - 0.14.1 (5.12.2026): compact view: throttle bar beside the value, Studio notice next to an alarm / Kompaktansicht: Gas-Balken neben dem Wert, Studio-Hinweis neben einem Alarm
 - 0.14.0 (30.11.2026): selectable top bar / Kopfleiste wählbar
 - 0.13.0 (30.11.2026): top bar like all Lua scripts, message line, safe saving in steps / Kopfzeile wie alle Luas, Meldezeile, sicheres Speichern in Schritten

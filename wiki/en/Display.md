@@ -40,7 +40,7 @@ If you choose the layout with top and bottom bars (chapter 4), Electric notices 
 
 ### Signal rule (VFR or RSSI)
 
-The automatic search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB. If the search entered RSSI and VFR appears later, Electric switches to VFR by itself: the automatic search keeps running (every 30 seconds while telemetry is present), and «Search sensors» enters VFR too. Sources you choose by hand in the menu stay as you chose them and the automatic search ends.
+The automatic search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB. During setup and on «Search», Electric takes VFR instead of an RSSI set by the search; during operation the source never changes. The automatic background search only fills empty fields and never replaces an assigned source; if VFR appears only later, press «Search». Sources you choose by hand in the menu stay as you chose them and the automatic search ends.
 
 ### Flight mode, two receiver bands, second battery (from 0.10.0)
 

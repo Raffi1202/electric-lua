@@ -13,11 +13,15 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
   colour all use the displayed value with the same limits: a value drawn red is also announced. With only RX VFR the
   VFR warning limit applies to it as well; with VFR the RSSI limits are not used. Menu text «RX VFR alarm below» is now
   «VFR alarm below» (stored value unchanged).
-- Automatic sensor search: if the search only found RSSI, it remembers this (new stored value at the end of the widget
-  storage, storage FORMAT 4) and keeps searching every 30 s until a VFR sensor appears, then VFR is used. «Search
-  sensors» also enters VFR. A source chosen by hand in the menu stays and ends the automatic search. Update from
-  0.14.1 keeps all assignments (older versions do not read FORMAT 4).
-- Tests: new `test/empfang-test.lua`; `test/studio-test.lua` e) measures the three real wakeup calls of applying a
+- Sensor search and signal source: if the search enters RSSI, it remembers this (new stored value at the end of the
+  widget storage, storage FORMAT 4). During setup and on «Search» Electric takes VFR instead of an RSSI set by the
+  search; during operation the source never changes. The background search (automatic, also periodic) only fills
+  empty fields and never replaces an assigned source, no VFR next to an RSSI. A source chosen by hand stays, also on
+  «Search». Update from 0.14.1 keeps all assignments (older versions do not read FORMAT 4).
+- Deleted sensors: if a telemetry sensor is deleted in Ethos (its stored source reports the name «---»), Electric
+  empties that line (display dash, menu «---») and forgets the RSSI note; «Search» fills it again. Switches, sticks and
+  channels are not touched. Losing the signal in flight (sensor still exists) never empties a line.
+- Tests: new `test/empfang-test.lua` (reception rule, background search, deleted sensors, signal loss); `test/studio-test.lua` e) measures the three real wakeup calls of applying a
   Studio file (674 / 1859 / 2574 commands, each below 5000) instead of their sum (5081); `format2-test.lua` and
   `versions-update-test.lua` run without extra arguments (test files in `test/format2-testdateien`, previous version
   from the git tag); simulator kit in `test/simulator`; all tests described in `test/LIESMICH.md`.

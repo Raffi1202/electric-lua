@@ -230,7 +230,7 @@ M.folge = {
 -- Ein Speicher in Format 1 (bis 0.6.1) wird weiter gelesen, die Wahl steht dann auf automatisch.
 -- 0.10.0: FORMAT 3 = 24 Quellen (dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2 am Ende), danach die Wahl «Studio-Layout» wie FORMAT 2.
 -- 10.12.2026: FORMAT 4 = FORMAT 3 und danach am Ende der Merker «RSSI von der Suche eingetragen» (Zahl, Bit 1 = RSSI,
--- Bit 2 = RSSI 2. Band): solange er gesetzt ist und noch kein VFR da ist, sucht das Lua weiter und nimmt VFR, sobald er erscheint.
+-- Bit 2 = RSSI 2. Band): bei «Suchen» im Menü nimmt das Lua dann VFR statt dieses RSSI; die Hintergrundsuche ersetzt nie eine belegte Quelle.
 M.FORMAT = 4
 M.FORMATE = { [1] = 18, [2] = 18, [3] = 24, [4] = 24 }   -- FORMAT 3: dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2
 

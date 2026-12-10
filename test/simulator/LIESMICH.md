@@ -43,3 +43,23 @@ Wichtig (gemessen mit Ethos 26.2.0):
 - Ethos meldet die Telemetrie erst als aktiv, wenn laufend RSSI-Rahmen (AppID 0xF101) kommen: `T.RSSI(...)` immer mitsenden.
 - VFR (0xF010) und RX VFR (0xF011) sind Verlustzähler: Ethos zeigt **100 minus Rohwert**. `T.VFR(97)` rechnet das um.
 - Neue Sensoren erscheinen erst nach «Sensoren suchen» in Ethos oder durch die Sensorsuche des Luas.
+
+## Gelöschte Sensoren
+
+Gemessen im Ethos-Simulator 26.2.0 mit `model.createSensor` und `quelle:drop()` (am Ethos-Simulator X20RS im Servermodus
+nachgemessen: eine Quelle aus `system.getSource({category = CATEGORY_TELEMETRY_SENSOR, name = "VFAS"})` hat `drop()`;
+vorher `name() = "VFAS"`, `appId() = 528`, `value() = 23.1`, nachher `name() = "---"`, `appId() = nil`, `value() = 0.0`):
+
+- Ist der Sensor gelöscht, liefert eine vorher gemerkte Quelle `name() == "---"`, `appId() == nil` und `value() == 0`.
+- Das bleibt so, auch wenn danach ein gleichnamiger Sensor neu angelegt wird: die alte Quelle zeigt nicht auf den neuen
+  Sensor.
+- Fehlt nur das Signal (Sensor vorhanden, keine Daten), bleibt `name()` erhalten.
+
+Darauf beruht Electric: `name() == "---"` bei einer Telemetrie-Quelle leert das Feld (`test/empfang-test.lua`, Fälle h und i).
+
+Was die Testrunden zusätzlich gefunden haben:
+
+- Im Modell muss das HF-Modul eingeschaltet sein, sonst kommen keine Telemetrierahmen an.
+- Sensoren legt man im Makro mit `model.createSensor` an.
+- Während ein Makro läuft, sind andere Befehle des Servermodus blockiert (`busy`).
+- `sim.cjs` kann nur X18RS (ein Modell einer X20RS lässt sich dort nicht einspielen).

@@ -1,7 +1,7 @@
 -- Electric: Update 0.1.x -> 0.2.0 der Einstellungen in der Datei daten/<Modell>.txt (nicht der Quellen, die prüft
 -- update-test.lua). 0.2.0 entfernt «bild», «f7», «f8» und bringt «fGross» (ab Werk 15 = Gas %). War das Fliegerbild
 -- aus (bild=0), stand dort Feld 7: dieser Inhalt kommt ins grosse Feld.
--- Aufruf aus dem Repo-Ordner:  /opt/homebrew/opt/lua@5.4/bin/lua test/update-felder-test.lua
+-- Aufruf aus dem Repo-Ordner:  lua test/update-felder-test.lua
 local quelle = arg[0]:gsub("test/update%-felder%-test%.lua$", "") .. "src/electric"
 local tmp = os.tmpname()
 os.remove(tmp)

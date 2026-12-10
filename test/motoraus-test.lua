@@ -1,5 +1,5 @@
 -- Electric: «Alarm auch bei Motor aus» je Grenzwert (Lua-Studio-Format 2, Abschnitt 3.5, Auftrag 21.11.2026).
--- Aufruf aus dem Repo-Ordner:  /opt/homebrew/opt/lua@5.4/bin/lua test/motoraus-test.lua
+-- Aufruf aus dem Repo-Ordner:  lua test/motoraus-test.lua
 -- Läuft in einer Kopie von src/electric in einem temporären Ordner (das Skript schreibt daten/ und SCRIPTS:/studio).
 --  a) Menü, Standard EIN: Alarm kommt auch bei Motor aus (Pflichtregel «Alarme trotz Motor-aus-Schalter»).
 --  b) Menü AUS, Motor aus: Alarm schweigt (kein Ton, keine Meldung), die Farbe zeigt den Wert weiter.

@@ -1,5 +1,5 @@
 -- Electric: Verhalten nach einem Neustart des Senders (Befunde der unabhängigen Prüfung vom 20.11.2026).
--- Aufruf aus dem Repo-Ordner:  /opt/homebrew/opt/lua@5.4/bin/lua test/neustart-test.lua
+-- Aufruf aus dem Repo-Ordner:  lua test/neustart-test.lua
 -- Läuft in einer Kopie von src/electric in einem temporären Ordner (das Skript schreibt daten/).
 --  a) Nullpunkt «AUF 0» gespeichert, nach dem Neustart beginnt der Regler wieder bei 0: Verbraucht zählt ab 0.
 --  b) Pausierter Flug vor dem Neustart, «Akkuwechsel beendet Flug» an: Er kommt in die Liste, der nächste

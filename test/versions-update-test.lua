@@ -2,10 +2,26 @@
 -- Fassung lesen. Der Widget-Speicher arbeitet wie Ethos nach Reihenfolge der Aufrufe (nicht nach Namen), die Datei
 -- daten/<Modell>.txt nach Namen. Jede Einstellung bekommt einen Wert ungleich dem Werk, damit ein Verlust auffällt.
 -- Neue Einstellungen der aktuellen Fassung (z. B. Kopfleiste kp1..kf3) müssen mit dem Werk starten.
--- Alte Fassung per git worktree, z. B. git worktree add <scratch>/alt v0.13.0
--- Aufruf im Repo: /opt/homebrew/opt/lua@5.4/bin/lua test/versions-update-test.lua <alt>/src/electric src/electric
+-- Aufruf im Repo-Ordner (voller Git-Clone mit Tags, Befehl git und tar nötig):
+--   lua test/versions-update-test.lua                 -> Vorversion = letzter veröffentlichter Tag, Neu = src/electric
+--   lua test/versions-update-test.lua <Tag>           -> Vorversion = dieser Tag, z. B. v0.14.0
+--   lua test/versions-update-test.lua <alt/src/electric> <neu/src/electric>   -> zwei vorhandene Ordner
 local altOrdner, neuOrdner = arg[1], arg[2]
-assert(altOrdner and neuOrdner, "Aufruf: versions-update-test.lua <alt/src/electric> <neu/src/electric>")
+if neuOrdner == nil then
+  local tag = arg[1]
+  if tag == nil then
+    local p = io.popen("git describe --tags --abbrev=0 2>/dev/null")
+    tag = p and p:read("l")
+    if p then p:close() end
+  end
+  assert(tag and tag ~= "", "Kein Git-Tag gefunden: voller Clone mit Tags nötig (git fetch --tags) oder Ordner angeben")
+  local ziel = os.tmpname()
+  os.remove(ziel)
+  assert(os.execute("mkdir -p '" .. ziel .. "' && git archive '" .. tag .. "' src/electric | tar -x -C '" .. ziel .. "'"),
+    "git archive " .. tag .. " fehlgeschlagen (Tag vorhanden?)")
+  print("Vorversion: " .. tag)
+  altOrdner, neuOrdner = ziel .. "/src/electric", "src/electric"
+end
 local TMP = os.tmpname()
 os.remove(TMP)
 os.execute('mkdir -p "' .. TMP .. '/daten"')
@@ -96,10 +112,16 @@ for n, v in pairs(r.cfg) do
   if type(v) ~= "table" and r2.cfg[n] ~= v then melde("Rundlauf: " .. n) end
 end
 pos = 0
-local r3 = { name = "Upd", cfg = A.standard() }
-A.lies(r3)
-for n, v in pairs(soll) do
-  if type(v) == "table" and not (type(r3.cfg[n]) == "table" and r3.cfg[n].name == n) then melde("Rückweg: Quelle verloren " .. n) end
+-- Rückweg nur, wenn die Vorversion das aktuelle Speicherformat kennt. Ein höheres Format (neues Feld am Ende, z. B.
+-- FORMAT 4 seit 10.12.2026) liest eine ältere Fassung nicht; das ist gewollt, die Wege nach oben bleiben geprüft.
+if A.FORMATE and A.FORMATE[N.FORMAT] then
+  local r3 = { name = "Upd", cfg = A.standard() }
+  A.lies(r3)
+  for n, v in pairs(soll) do
+    if type(v) == "table" and not (type(r3.cfg[n]) == "table" and r3.cfg[n].name == n) then melde("Rückweg: Quelle verloren " .. n) end
+  end
+else
+  print("Rückweg entfällt: Vorversion kennt Speicherformat " .. tostring(N.FORMAT) .. " nicht (gewollt)")
 end
 
 os.execute('rm -rf "' .. TMP .. '"')

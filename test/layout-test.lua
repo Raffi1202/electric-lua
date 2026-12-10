@@ -72,7 +72,7 @@ local function messe(f, ...)
 end
 
 -- Electric 0.7.0: Studio-Layout wird immer gefunden (22.11.2026, R1–R4). Mac-Test ohne Simulator.
--- Aufruf aus dem Repo-Ordner:  /opt/homebrew/opt/lua@5.4/bin/lua test/layout-test.lua
+-- Aufruf aus dem Repo-Ordner:  lua test/layout-test.lua
 assert(os.execute("mkdir -p '" .. tmp .. "/SD/scripts/studio' '" .. tmp .. "/RADIO/scripts/studio'"))
 system.listFiles = function(ort)
   local l, p = {}, io.popen("ls '" .. pfad(ort) .. "' 2>/dev/null")

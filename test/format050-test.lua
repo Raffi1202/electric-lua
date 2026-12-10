@@ -1,6 +1,6 @@
 -- Electric 0.6.0: liest das gespeicherte Format von Elektro 0.5.0 unverändert (Umbenennung, Modelle werden auf der
 -- Funke von «elektro» auf den neuen Schlüssel umgestellt, der Widget-Speicher bleibt stehen).
--- Aufruf aus dem Repo-Ordner:  /opt/homebrew/opt/lua@5.4/bin/lua test/format050-test.lua
+-- Aufruf aus dem Repo-Ordner:  lua test/format050-test.lua
 -- Prüft: Widget-Speicher FORMAT 1 mit 18 Quellen in der Reihenfolge von 0.5.0 (fest im Test), Lesen eines so
 -- geschriebenen Speichers, und die Datei daten/<Modell>.txt im Aufbau von 0.5.0.
 local quelle = arg[0]:gsub("test/format050%-test%.lua$", "") .. "src/electric/"

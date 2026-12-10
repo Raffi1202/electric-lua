@@ -3,7 +3,7 @@
 -- wakeup, Schreibschritte im wakeup, write, configure, paint der Seite Flugliste), und endet mit Exit-Code 1,
 -- wenn ein Aufruf 10'000 Befehle erreicht (einheitliche Grenze für alle Aufrufe, Entscheid des Users 30.11.2026).
 -- Gezählt werden nur Befehle aus den Lua-Dateien des Widgets (debug.sethook, wie Glider).
--- Aufruf im Skriptordner: cd src/electric && /opt/homebrew/opt/lua@5.4/bin/lua ../../test/last-test.lua
+-- Aufruf im Skriptordner: cd src/electric && lua ../../test/last-test.lua
 local GRENZE = 10000
 local HAPPEN = 5          -- wie FLUG_HAPPEN in kern.lua
 local TMP = os.tmpname()

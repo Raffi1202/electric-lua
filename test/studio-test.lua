@@ -1,5 +1,5 @@
 -- Electric: Studio-Datei laden und prüfen (Lua-Studio-Format v1, Abschnitt 12) auf dem Mac.
--- Aufruf aus dem Repo-Ordner:  /opt/homebrew/opt/lua@5.4/bin/lua test/studio-test.lua
+-- Aufruf aus dem Repo-Ordner:  lua test/studio-test.lua
 --  a) keine Datei: Zustand «fehlt», kein Hinweis
 --  b) alle Angriffs- und Grenzfalldateien (test/studio-messen/dateien): nie ein Absturz, Zustand passt
 --  c) gültige Datei mit absichtlichen Fehlern (test/studio/gueltig.electric.lua) und .funke.lua: Werte geprüft
@@ -139,13 +139,22 @@ pruefe(Jv and Jv.zustand == "geladen" and Jv.fehler == 0, "e) volle Belegung gel
 pruefe(nv < 5000, "e) höchstens " .. nv .. " Befehle je Aufruf (< 5000)")
 local n16 = #Jv.ansichten["784x316"].plaetze + #Jv.ansichten["800x480"].plaetze
 pruefe(n16 == 32, "e) 32 Plätze gültig (" .. n16 .. ")")
--- anwenden auf ein Widget wie im Kern (cfg aus felder.lua)
+-- anwenden auf ein Widget wie im Kern (cfg aus felder.lua). Der Kern macht das in drei wakeup-Aufrufen (kern.lua
+-- studioWecke: 1. Werkwerte und Feldverzeichnis, 2. STUDIO.anwenden1 = Einstellungen, 3. STUDIO.anwenden = Rest);
+-- jeder Aufruf hat die Grenze für sich. Gemessen wird darum je Aufruf (ein Aufruf für alles käme auf rund 5100).
 local w = { cfg = F.standard(), v = {}, st = {}, dauer = {} }
-local nA = 0
-debug.sethook(function() nA = nA + 1 end, "", 1)
-ST.anwenden(w, Jv, F)
-debug.sethook()
-pruefe(nA < 5000 and w.cfg.kapaz == 5000 and w.cfg.polpaare == 7 and w.cfg.becW == 50, "e) angewendet in " .. nA .. " Befehlen, kapaz " .. tostring(w.cfg.kapaz) .. ", becW " .. tostring(w.cfg.becW))
+local function messe(f)
+  local n = 0
+  debug.sethook(function() n = n + 1 end, "", 1)
+  f()
+  debug.sethook()
+  return n
+end
+local n1 = messe(function() F.studioEinstellung("") Jv.werkVor = F.standard() end)
+local n2 = messe(function() ST.anwenden1(w, Jv, F) end)
+local n3 = messe(function() ST.anwenden(w, Jv, F) end)
+pruefe(math.max(n1, n2, n3) < 5000 and w.cfg.kapaz == 5000 and w.cfg.polpaare == 7 and w.cfg.becW == 50,
+  "e) angewendet in 3 Aufrufen zu " .. n1 .. " / " .. n2 .. " / " .. n3 .. " Befehlen (je < 5000), kapaz " .. tostring(w.cfg.kapaz) .. ", becW " .. tostring(w.cfg.becW))
 pruefe(w.cfg.zelleW == 350 and w.cfg.zelleA == 330 and w.cfg.diffA == 20, "e) Grenzen in cfg (Zelle 350/330, Diff 20)")
 pruefe(#w.studio.extra == 2 and #w.studio.offen == 3, "e) 2 weitere Grenzen, 3 Quellen zu suchen")
 

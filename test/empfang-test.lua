@@ -177,6 +177,24 @@ w.cfg.uGes = Q("u", 0x0210)
 werte.u = 12
 lauf(30)
 pruefe(w.cfg.rssi ~= nil and w.cfg.vfr ~= nil, "e3) Einrichten: RSSI und VFR gleich bei der ersten Suche eingetragen")
+-- e3b) Nachprüfung 11.12.: VFR wird danach in Ethos gelöscht -> Feld leer, RSSI bleibt; «Suchen» trägt VFR wieder ein
+do
+  local vfrQ = w.cfg.vfr
+  vfrQ.name = function() return "---" end
+  vfrQ.appId = function() return nil end
+  vfrQ.value = function() return 0 end
+  SENS = { Sensor("RSSI", 0xF101, 80) }
+  lauf(40)
+  pruefe(w.cfg.vfr == nil and w.cfg.rssi ~= nil, "e3b) gelöschter VFR: Feld leer, RSSI bleibt")
+  pruefe((w.rssiAuto or 0) & 1 ~= 0, "e3b) Merker gesetzt, damit «Suchen» VFR wieder eintragen darf (Merker " .. tostring(w.rssiAuto) .. ")")
+  SENS = { Sensor("RSSI", 0xF101, 80), Sensor("VFR", 0xF010, 96, UNIT_PERCENT) }
+  lauf(60)
+  pruefe(w.cfg.vfr == nil, "e3b) Hintergrundsuche trägt VFR im Betrieb nicht ein")
+  w.suche, w.suchJob = "menue", nil
+  lauf(40)
+  pruefe(w.cfg.vfr ~= nil and (w.rssiAuto or 0) == 0, "e3b) «Suchen» trägt VFR wieder ein, Merker weg (Merker " .. tostring(w.rssiAuto) .. ")")
+  pruefe(w.v.empT == "VFR 96 %", "e3b) Anzeige «VFR 96 %» (" .. tostring(w.v.empT) .. ")")
+end
 
 -- e4) Hintergrundsuche füllt leere Felder weiter (Spannung kommt später), nimmt aber kein VFR neben belegtes RSSI
 start()

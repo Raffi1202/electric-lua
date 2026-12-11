@@ -17,6 +17,7 @@ if neuOrdner == nil then
   assert(tag and tag ~= "", "Kein Git-Tag gefunden: voller Clone mit Tags nötig (git fetch --tags) oder Ordner angeben")
   local ziel = os.tmpname()
   os.remove(ziel)
+  ARCHIV = ziel                                   -- wird am Schluss gelöscht
   assert(os.execute("mkdir -p '" .. ziel .. "' && git archive '" .. tag .. "' src/electric | tar -x -C '" .. ziel .. "'"),
     "git archive " .. tag .. " fehlgeschlagen (Tag vorhanden?)")
   print("Vorversion: " .. tag)
@@ -125,5 +126,6 @@ else
 end
 
 os.execute('rm -rf "' .. TMP .. '"')
+if ARCHIV then os.execute('rm -rf "' .. ARCHIV .. '"') end
 print(fehler == 0 and "ERGEBNIS: kein Fehler" or ("ERGEBNIS: " .. fehler .. " Fehler"))
 os.exit(fehler == 0 and 0 or 1)

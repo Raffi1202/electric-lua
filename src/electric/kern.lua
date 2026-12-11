@@ -398,7 +398,7 @@ local function lesen(w, now, dt)
   v.dbm = nil
   if v.rssi and v.rssi < 0 then v.rssi, v.dbm = v.rssi + 120, true end
   -- 0.10.0 (Issue #2): zwei Bänder. v.rssi wird das bessere Band (Anzeige, Tiefstwert, bisherige RSSI-Grenzen);
-  -- Warnung je Band (empfang_24 / empfang_900), Alarm nur auf RX VFR, ohne RX VFR auf das bessere VFR.
+  -- Warnung je Band (empfang_24 / empfang_900), Alarm auf VFR (bei zwei Bändern das bessere), ohne VFR auf RX VFR.
   local r9 = s(c.rssi2)
   if r9 == 0 then r9 = nil end                     -- 0.10.1: 0 = zweites Band nicht vorhanden (kein Daueralarm)
   if r9 and r9 < 0 then r9 = r9 + 120 end
@@ -595,7 +595,7 @@ end
 
 -- Korrektur 3 (10.12.2026): Ist ein Telemetriesensor in Ethos gelöscht, meldet die gemerkte Quelle name() == "---"
 -- (gemessen 26.2.0; auch ein gleichnamiger neuer Sensor wird nie wieder getroffen). Dann wird das Feld leer (und
--- gespeichert), der Merker «RSSI von der Suche» fällt weg. Gedrosselt: ein Feld je Leserunde (nicht in der schweren Runde). Fehlt nur das
+-- gespeichert), der Merker «RSSI von der Suche» fällt weg (bei gelöschtem VFR neben belegtem RSSI wird er gesetzt). Gedrosselt: ein Feld je Leserunde (nicht in der schweren Runde). Fehlt nur das
 -- Signal, bleibt der Name erhalten: Telemetrieverlust leert nie ein Feld. Schalter, Geber und Kanäle bleiben.
 local TELE_FELDER = { "uGes", "zellen", "strom", "mah", "proz", "rpm", "temp", "bec", "hoehe", "vario", "speed", "rssi",
   "lq", "rssi2", "vfr", "vfr2", "rxvfr", "zellen2", "bec2" }
@@ -612,7 +612,11 @@ local function geloeschtPruefen(w)
   if okN and n == "---" and okA and id == nil then
     c[f] = nil                                     -- w.qAlt[f] bleibt: lesen() setzt dann die Höchst-/Tiefstwerte des Felds zurück (B3)
     if f == "rssi" and (w.rssiAuto or 0) & 1 ~= 0 then w.rssiAuto = w.rssiAuto & ~1
-    elseif f == "rssi2" and (w.rssiAuto or 0) & 2 ~= 0 then w.rssiAuto = w.rssiAuto & ~2 end
+    elseif f == "rssi2" and (w.rssiAuto or 0) & 2 ~= 0 then w.rssiAuto = w.rssiAuto & ~2
+    -- VFR gelöscht, RSSI bleibt: Merker wieder setzen, damit «Suchen» die leere VFR-Zeile wieder füllt (Nachprüfung 11.12.)
+    elseif (f == "vfr" or f == "rxvfr") and c.rssi ~= nil and c.vfr == nil and c.rxvfr == nil then
+      w.rssiAuto = (w.rssiAuto or 0) | 1
+    elseif f == "vfr2" and c.rssi2 ~= nil then w.rssiAuto = (w.rssiAuto or 0) | 2 end
     if model and model.dirty then pcall(model.dirty) end
   end
 end
@@ -679,7 +683,7 @@ local UEBERWACHT = {
   { "rssi900", "rssi900", true, "empfang_900", "UNIT_DB", 0 },
   { "vfr24", "vfr24", true, "empfang_24", "UNIT_PERCENT", 0 },
   { "vfr900", "vfr900", true, "empfang_900", "UNIT_PERCENT", 0 },
-  { "rxvfr", "vfrAlarm", true, "empfang", "UNIT_PERCENT", 0 },   -- Alarm: RX VFR, sonst besseres VFR
+  { "rxvfr", "vfrAlarm", true, "empfang", "UNIT_PERCENT", 0 },   -- Alarm: VFR (besseres Band), sonst RX VFR
   { "zelle2", "zelle2", true, "zelle2_tief", "UNIT_VOLT", 2 },   -- 0.10.0: Akku 2 «eigener Akku», Grenzen wie Akku 1
   { "akku2", "proz2", true, "akku2_tief", "UNIT_PERCENT", 0 },
   { "bec2", "bec2", true, "bec2_tief", "UNIT_VOLT", 1 },          -- Empfänger-Akku 2, Grenzen wie BEC

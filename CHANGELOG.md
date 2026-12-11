@@ -29,7 +29,8 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
   empty fields and never replaces an assigned source, no VFR next to an RSSI. A source chosen by hand stays, also on
   «Search». Update from 0.14.1 keeps all assignments (older versions do not read FORMAT 4).
 - Deleted sensors: if a telemetry sensor is deleted in Ethos (its stored source reports the name «---»), Electric
-  empties that line (display dash, menu «---») and forgets the RSSI note; «Search» fills it again. Switches, sticks and
+  empties that line (display dash, menu «---») and forgets the RSSI note; «Search» fills it again (also a deleted VFR next
+  to a remaining RSSI). Switches, sticks and
   channels are not touched. Losing the signal in flight (sensor still exists) never empties a line.
 - Tests: new `test/empfang-test.lua` (reception rule, background search, deleted sensors, signal loss); `test/studio-test.lua` e) measures the three real wakeup calls of applying a
   Studio file (674 / 1859 / 2574 commands, each below 5000) instead of their sum (5081); `format2-test.lua` and

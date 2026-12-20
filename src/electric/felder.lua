@@ -469,7 +469,9 @@ function M.lies(w)
         end
         if fmt >= 2 and fmt <= 4 then w.lay = type(lay) == "string" and lay or "" end
         if type(auto) == "number" and auto >= 0 and auto <= 3 then w.rssiAuto = math.floor(auto) end
-        if fmt <= 4 then w.formatAlt = true end      -- älteres Format: Kanäle, Schalter, Wahl gleich in die Datei
+        -- älteres Format: Kanäle, Schalter, Wahl gleich in die Datei. Bis das gelungen ist, schreibt M.schreibe weiter
+        -- dieses Format mit allem (Update-Absicherung), und die q_/lay/auto-Zeilen der Datei gelten nicht (Vorrang).
+        if fmt <= 4 then w.formatAlt = fmt end
       else
         print(tostring(w.name) .. ": gespeicherte Sensoren unlesbar, bitte neu zuweisen")
       end
@@ -515,14 +517,14 @@ function M.lies(w)
           if k == "fGross" then neuGross = true end
         elseif k == "f" then
           if #roh < MAX_FLUEGE then roh[#roh + 1] = v end
-        elseif k:sub(1, 2) == "q_" then            -- FORMAT 5: Kanal oder Schalter (steht die Zeile da, gilt sie)
+        elseif k:sub(1, 2) == "q_" then            -- FORMAT 5: Kanal oder Schalter (nur ohne älteres Format im Speicher)
           local n = k:sub(3)
-          if KANAL[n] then c[n] = M.quelleAus(v) end
+          if KANAL[n] and not w.formatAlt then c[n] = M.quelleAus(v) end
         elseif k == "lay" then                     -- FORMAT 5: Wahl «Studio-Layout»
-          w.lay = v
+          if not w.formatAlt then w.lay = v end
         elseif k == "auto" then                    -- FORMAT 5: Merker «RSSI von der Suche eingetragen»
           local x = tonumber(v)
-          if x and x >= 0 and x <= 3 then w.rssiAuto = floor(x) end
+          if x and x >= 0 and x <= 3 and not w.formatAlt then w.rssiAuto = floor(x) end
         elseif k == "a" then
           w.offen = flug(v)
         elseif k:sub(1, 2) == "d_" then
@@ -552,15 +554,22 @@ function M.akku2Werk(c)
 end
 
 -- Sensoren in den Widget-Speicher (Ethos ruft das beim Speichern des Modells auf).
+-- Update-Absicherung: Wurde ein älteres Format gelesen (w.formatAlt) und ist die Datei im neuen Aufbau noch nicht
+-- geschrieben, bleibt das bisherige Format mit allem (Quellen in der Reihenfolge ALT, Wahl, Merker).
 function M.schreibe(w)
   if not (storage and storage.write) then return end
   local c = w.cfg
-  pcall(storage.write, "fmt", M.FORMAT)
-  for i = 1, #SENS do                              -- FORMAT 5: nur Sensoren; Kanäle, Schalter, Wahl in der Datei
-    local v = c[SENS[i]]
+  local alt = w.formatAlt
+  local fmt = (alt and M.FORMATE[alt]) and alt or M.FORMAT
+  local q = fmt <= 4 and ALT or SENS
+  pcall(storage.write, "fmt", fmt)
+  for i = 1, M.FORMATE[fmt] do                     -- FORMAT 5: nur Sensoren; Kanäle, Schalter, Wahl in der Datei
+    local v = c[q[i]]
     pcall(storage.write, "q" .. i, istQuelle(v) and v or 0)
   end
-  pcall(storage.write, "ende", M.FORMAT)
+  if fmt >= 2 and fmt <= 4 then pcall(storage.write, "lay", type(w.lay) == "string" and w.lay or "") end
+  if fmt == 4 then pcall(storage.write, "auto", w.rssiAuto or 0) end
+  pcall(storage.write, "ende", fmt)
 end
 
 -- Text der Datei in Teilen (Befehlsgrenze, Bauweise Glider 0.9.2): teil 1, 2 und 5 je ein Drittel der Einstellungen
@@ -665,7 +674,9 @@ end
 -- Zahlen, dauerhafte Werte und Flüge in die Datei, in einem Aufruf (Mac-Tests und Rückfall); der Kern nimmt die
 -- Schritte. Gibt true zurück, wenn geschrieben.
 function M.schreibeDatei(w)
-  return M.schreibeText(M.zeilen(w))
+  local ok = M.schreibeText(M.zeilen(w))
+  if ok then w.formatAlt = nil end                 -- Datei im neuen Aufbau steht: ab jetzt FORMAT 5 im Widget-Speicher
+  return ok
 end
 
 return M

@@ -42,7 +42,9 @@ storage = {
   write = function(_, v) SPEICHER[#SPEICHER + 1] = v end,
 }
 local DATEI = nil
+local SPERRE = false                               -- true: Datei nicht schreibbar (Karte voll, schreibgeschützt)
 io.open = function(_, modus)
+  if modus == "w" and SPERRE then return nil, "gesperrt" end
   if modus == "w" then
     return { write = function(_, s) DATEI = s end, close = function() end }
   end
@@ -80,16 +82,34 @@ for fmt = 1, 4 do
   if fmt >= 4 then pruef(w.rssiAuto == 2, "Format " .. fmt .. ": Merker RSSI von der Suche gelesen (" .. tostring(w.rssiAuto) .. ")")
   else pruef(w.rssiAuto == 0, "Format " .. fmt .. ": ohne Merker = 0 (" .. tostring(w.rssiAuto) .. ")") end
   pruef(gefunden, "Format " .. fmt .. ": nichts gefunden")
-  pruef(w.formatAlt == true, "Format " .. fmt .. ": nicht als älteres Format erkannt (Datei wird sonst nicht gleich geschrieben)")
+  pruef(w.formatAlt == fmt, "Format " .. fmt .. ": nicht als älteres Format erkannt (Datei wird sonst nicht gleich geschrieben)")
   for i = 1, anz do
     pruef(w.cfg[q[i]] == soll[i], "Format " .. fmt .. ": Quelle " .. q[i] .. " verloren")
   end
   pruef(w.lay == (fmt >= 2 and "SD:/scripts/studio/X.electric.lua" or ""), "Format " .. fmt .. ": Wahl Studio-Layout falsch (" .. tostring(w.lay) .. ")")
-  -- im aktuellen Format zurückschreiben (Widget-Speicher und Datei) und wieder lesen: alles bleibt
+  -- Update-Absicherung (Nachtrag 1 A): Ethos speichert, bevor die Datei steht, bzw. die Datei ist nicht schreibbar:
+  -- Widget-Speicher bleibt im bisherigen Format mit allem; wieder gelesen ist alles gleich
+  local vorher = #SPEICHER
+  SPEICHER, LESE = {}, 0
+  F.schreibe(w)
+  pruef(SPEICHER[1] == fmt and #SPEICHER == vorher, "Format " .. fmt .. ": vor dem Dateischreiben nicht das bisherige Format (" .. tostring(SPEICHER[1]) .. ", " .. #SPEICHER .. " Werte)")
+  SPERRE = true
+  pruef(not F.schreibeDatei(w) and w.formatAlt == fmt, "Format " .. fmt .. ": gesperrte Datei gilt als geschrieben")
+  SPERRE = false
+  SPEICHER, LESE = {}, 0
+  F.schreibe(w)
+  LESE = 0
+  local wf = { name = "Electric" }
+  F.lies(wf)
+  local alles = SPEICHER[1] == fmt and wf.lay == w.lay and wf.rssiAuto == w.rssiAuto
+  for i = 1, anz do alles = alles and wf.cfg[q[i]] == soll[i] end
+  pruef(alles, "Format " .. fmt .. ": Datei nicht schreibbar, Ethos speichert: Quellen, Kanäle, Schalter, Wahl verloren")
+  -- Datei gelingt: ab jetzt FORMAT 5 (nur Sensoren), Kanäle und Schalter in der Datei
+  pruef(F.schreibeDatei(w), "Format " .. fmt .. ": Datei nicht geschrieben")
+  pruef(w.formatAlt == nil, "Format " .. fmt .. ": nach geschriebener Datei noch altes Format")
   SPEICHER, LESE = {}, 0
   F.schreibe(w)
   pruef(#SPEICHER == 2 + #F.SENS, "Format " .. fmt .. " -> " .. F.FORMAT .. ": Widget-Speicher hat " .. #SPEICHER .. " Werte statt " .. (2 + #F.SENS))
-  pruef(F.schreibeDatei(w), "Format " .. fmt .. ": Datei nicht geschrieben")
   pruef(DATEI:find("\nq_swMotor=10,15,0\n", 1, true) and DATEI:find("\nq_gas=16,2,0\n", 1, true),
     "Format " .. fmt .. ": Schalter SF oben (member 15) und Gaskanal als q_-Zeile in der Datei")
   LESE = 0
@@ -134,17 +154,19 @@ do
   local ok = pcall(F.lies, w3)
   pruef(ok and w3.cfg.swMotor == nil and w3.cfg.gas == nil and w3.cfg.sw1 == nil and w3.cfg.sw2 == nil
     and w3.cfg.swAnsage == nil and w3.cfg.kapaz == 2200, "Fehlgriffe und Unsinn in q_-Zeilen: Feld leer, kein Fehler")
-  -- Datei mit q_-Zeile gewinnt vor einem älteren Widget-Speicher (Rückweg und wieder Update)
+  -- Vorrang (Nachtrag 1 B): Steht ein älteres Format im Widget-Speicher (Schalter B = SA unten, Wahl leer, Merker 0),
+  -- gilt es, nicht die veralteten q_-/lay-/auto-Zeilen der Datei (Schalter A = SF oben)
+  local schalterB = quelle("SA\u{2193}", CATEGORY_SWITCH_POSITION, 2)
   SPEICHER, LESE = { 4 }, 0
-  for i = 1, 24 do SPEICHER[#SPEICHER + 1] = 0 end
+  for i = 1, 24 do SPEICHER[#SPEICHER + 1] = (q[i] == "swMotor") and schalterB or 0 end
   SPEICHER[#SPEICHER + 1] = ""
   SPEICHER[#SPEICHER + 1] = 0
   SPEICHER[#SPEICHER + 1] = 4
-  DATEI = "q_swMotor=10,15,0\nlay=SD:/scripts/studio/Y.electric.lua\nauto=1\n"
+  DATEI = "q_swMotor=10,15,0\nlay=SD:/scripts/studio/Y.electric.lua\nauto=1\nkapaz=3300\n"
   local w4 = { name = "Electric" }
   F.lies(w4)
-  pruef(w4.cfg.swMotor and w4.cfg.swMotor:member() == 15 and w4.lay == "SD:/scripts/studio/Y.electric.lua" and w4.rssiAuto == 1,
-    "Zeilen der Datei gewinnen vor einem älteren Widget-Speicher")
+  pruef(w4.cfg.swMotor == schalterB and w4.lay == "" and w4.rssiAuto == 0 and w4.cfg.kapaz == 3300,
+    "älterer Widget-Speicher gilt vor den q_-/lay-/auto-Zeilen der Datei (Zahlen aus der Datei bleiben)")
   -- FORMAT 5 ohne Datei: Sensoren da, Kanäle und Schalter leer, Wahl automatisch
   SPEICHER, LESE = {}, 0
   F.schreibe(w)

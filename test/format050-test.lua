@@ -61,7 +61,12 @@ pruefe(w.dauer.fluege == 12 and #w.liste == 1 and w.liste[1][3] == 3110, "Zähle
 SP = {}
 F.schreibe(w)
 pruefe(w.lay == "", "Speicher von 0.5.0: Wahl Studio-Layout steht auf automatisch")
-pruefe(w.formatAlt == true, "Speicher von 0.5.0 gilt als älteres Format (Datei wird gleich geschrieben)")
+pruefe(w.formatAlt == 1, "Speicher von 0.5.0 gilt als älteres Format (Datei wird gleich geschrieben)")
+pruefe(SP.fmt == 1 and SP.ende == 1 and SP.q18 == 0 and SP.q14 and SP.q14.n == "Q-swMotor" and SP.q19 == nil and SP.lay == nil,
+  "vor dem Dateischreiben bleibt der Speicher im Format von 0.5.0 mit allen 18 Quellen (Update-Absicherung)")
+pruefe(F.schreibeDatei(w) and w.formatAlt == nil, "Datei im neuen Aufbau geschrieben")
+SP = {}
+F.schreibe(w)
 local stimmt = SP.fmt == F.FORMAT and SP.ende == F.FORMAT and SP.lay == nil and SP.auto == nil and SP["q" .. (#F.SENS + 1)] == nil
 for i, n in ipairs(F.SENS) do
   local k = 0

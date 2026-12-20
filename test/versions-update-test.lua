@@ -129,10 +129,19 @@ if not (r.offen and r.offen[1] == 21 and r.offen[2] == 100) then melde("laufende
 print(string.format("Update %s -> %s: %d Einstellungen alt, %d neu, Speicherformat gelesen %s, aktuell %s",
   altOrdner, neuOrdner, nAlt, nNeu, tostring(r.fmtGelesen), tostring(N.FORMAT)))
 
--- 3 Rundlauf der aktuellen Fassung (Widget-Speicher und Datei), alles gleich, auch Quellen und Wahl
+-- 3a Update-Absicherung: Ethos speichert, bevor die Datei im neuen Aufbau steht -> bisheriges Format mit allem
+if r.formatAlt then
+  band = {}
+  N.schreibe(r)
+  if band[1] ~= A.FORMAT or #band ~= nAltBand then melde("Absicherung: vor dem Dateischreiben nicht das bisherige Format (" .. tostring(band[1]) .. ", " .. #band .. " Werte)") end
+else
+  melde("älteres Format nicht erkannt (formatAlt)")
+end
+-- 3 Rundlauf der aktuellen Fassung: erst die Datei (dann gilt FORMAT 5), dann der Widget-Speicher; alles gleich
+assert(N.schreibeDatei(r), "aktuell: Datei nicht geschrieben")
 band = {}
 N.schreibe(r)
-assert(N.schreibeText(N.zeilen(r)), "aktuell: Datei nicht geschrieben")
+if band[1] ~= N.FORMAT then melde("nach dem Dateischreiben nicht FORMAT " .. N.FORMAT) end
 print(string.format("Widget-Speicher: Vorversion %d Werte, aktuell %d Werte", nAltBand, #band))
 pos = 0
 local r2 = { name = "Upd", cfg = N.standard() }
@@ -172,19 +181,23 @@ if not pcall(N.lies, r4) then melde("wieder Update nach Rückweg: Absturz") end
 for n, v in pairs(soll) do
   if type(v) ~= "table" and r4.cfg[n] ~= v then melde("wieder Update nach Rückweg: Einstellung verloren " .. n) end
 end
--- 4b Vorversion speichert nur das Modell (Widget-Speicher), die Datei bleibt: Gaskanal, Schalter und Wahl kommen
--- beim nächsten Update aus der Datei zurück, die Sensoren nicht (die Vorversion schrieb sie leer)
+-- 4b Vorrang: Die Vorversion speichert nur das Modell (Widget-Speicher) mit einem anderen Schalter 1 (SA unten) und
+-- ohne Wahl, die Datei der aktuellen Fassung (Schalter 1 = SA Mitte, Wahl x) bleibt stehen. Beim nächsten Update gilt
+-- der ältere Widget-Speicher, nicht die veralteten q_-/lay-Zeilen der Datei.
 local f4 = assert(io.open(TMP .. "/daten/Upd.txt", "w")) f4:write(dateiNeu) f4:close()
+if not dateiNeu:find("\nq_sw1=10,1,0\n", 1, true) then melde("Datei der aktuellen Fassung ohne q_sw1=10,1,0") end
+local saB = { value = function() return 1 end, name = function() return "SA unten" end,
+  category = function() return CATEGORY_SWITCH_POSITION end, member = function() return 2 end, options = function() return 0 end }
+ALLE[#ALLE + 1] = saB
+r3.cfg.sw1, r3.lay = saB, ""
 band = {}
 A.schreibe(r3)
 pos = 0
 local r5 = { name = "Upd", cfg = N.standard() }
 if not pcall(N.lies, r5) then melde("wieder Update (nur Modell gespeichert): Absturz") end
-local kZurueck = 0
-for n in pairs(KAN) do if soll[n] and istQ(r5.cfg[n], n) then kZurueck = kZurueck + 1 end end
-print(string.format("Wieder Update nach Rückweg: Einstellungen bleiben; ohne Dateischreiben der Vorversion kommen %d von 5 Kanal-/Schalterfeldern und die Wahl «%s» zurück",
-  kZurueck, tostring(r5.lay)))
-if kZurueck ~= 5 or r5.lay ~= w.lay then melde("wieder Update: Kanal/Schalter oder Wahl aus der Datei nicht zurück") end
+print(string.format("Wieder Update nach Rückweg (Vorversion speicherte Schalter 1 = SA unten): Schalter 1 «%s», Wahl «%s»",
+  r5.cfg.sw1 and r5.cfg.sw1:name() or "leer", tostring(r5.lay)))
+if r5.cfg.sw1 ~= saB or r5.lay ~= "" then melde("Vorrang: veraltete Zeilen der Datei gelten statt des älteren Widget-Speichers") end
 
 os.execute('rm -rf "' .. TMP .. '"')
 if ARCHIV then os.execute('rm -rf "' .. ARCHIV .. '"') end

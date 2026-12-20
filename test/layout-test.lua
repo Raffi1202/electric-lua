@@ -279,6 +279,50 @@ pruefe(w7.cfg.swMotor and w7.cfg.swMotor:member() == 15 and w7.cfg.gas and w7.cf
   and w7.cfg.sw1 and w7.cfg.sw1:name() == "SA-" and w7.cfg.sw2 == nil and w7.cfg.uGes and w7.cfg.uGes:name() == "S1"
   and w7.cfg.bec2 and w7.cfg.bec2:name() == "S24" and w7.lay == "SD:/scripts/studio/Wahl6.electric.lua" and w7.rssiAuto == 2,
   "F6: nach dem Neustart alle Sensoren, Gaskanal, Schalter, Wahl und Merker wie vor dem Update")
+-- F7 Update-Absicherung mit dem echten write-Weg: Datei nicht schreibbar (Karte voll) -> der Widget-Speicher bleibt im
+-- bisherigen Format mit allem (28 Werte), nach dem Neustart sind Gaskanal, Schalter, Wahl und Merker noch da
+local function altSpeicher(swMotor)
+  local t = { 4 }
+  for i, n in ipairs(F.ALT) do
+    t[#t + 1] = (n == "swMotor" and swMotor) or (n == "gas" and qk("K3 (Gas)", CATEGORY_CHANNEL, 2))
+      or (n == "sw1" and qk("SA-", 10, 1)) or ((F.KANAL[n] or n == "vfr2") and 0) or qk("S" .. i, CATEGORY_TELEMETRY_SENSOR, 100 + i)
+  end
+  t[#t + 1] = "SD:/scripts/studio/Wahl6.electric.lua"
+  t[#t + 1] = 2
+  t[#t + 1] = 4
+  return t
+end
+weg("daten/models_test.txt")
+local ioOpen0 = io.open
+io.open = function(p, m)
+  if type(p) == "string" and p:find("^daten/") and m == "w" then return nil, "gesperrt" end
+  return ioOpen0(p, m)
+end
+SP, LESE = altSpeicher(qk("SF\u{2191}", 10, 15)), 0
+local w8 = reg.create()
+reg.read(w8)
+lauf(w8, 20)                                            -- wakeup versucht die Datei zu schreiben (schlägt fehl)
+SP = {}
+reg.write(w8)
+io.open = ioOpen0
+pruefe(SP[1] == 4 and #SP == 28 and SP[#SP] == 4, "F7: Datei nicht schreibbar: Widget-Speicher bleibt im bisherigen Format (" .. tostring(SP[1]) .. ", " .. #SP .. " Werte)")
+LESE = 0
+local w9 = reg.create()
+reg.read(w9)
+pruefe(w9.cfg.swMotor and w9.cfg.swMotor:member() == 15 and w9.cfg.gas and w9.cfg.gas:name() == "K3 (Gas)"
+  and w9.cfg.sw1 and w9.cfg.sw1:name() == "SA-" and w9.lay == "SD:/scripts/studio/Wahl6.electric.lua" and w9.rssiAuto == 2,
+  "F7: nach dem Neustart Gaskanal, Schalter, Wahl und Merker noch da")
+
+-- F8 Vorrang: Datei der neuen Fassung mit Schalter A (SF oben) und Wahl, danach (Rückweg) älterer Widget-Speicher mit
+-- Schalter B (SA unten): beim Lesen gilt B, nicht die veraltete Zeile der Datei
+local fd8 = io_open(pfad("daten/models_test.txt"), "w")
+fd8:write("q_swMotor=10,15,0\nlay=SD:/scripts/studio/Alt.electric.lua\nauto=0\nkapaz=3300\n")
+fd8:close()
+SP, LESE = altSpeicher(qk("SA\u{2193}", 10, 2)), 0
+local w10 = reg.create()
+reg.read(w10)
+pruefe(w10.cfg.swMotor and w10.cfg.swMotor:member() == 2 and w10.lay == "SD:/scripts/studio/Wahl6.electric.lua" and w10.rssiAuto == 2
+  and w10.cfg.kapaz == 3300, "F8: älterer Widget-Speicher (Schalter B) gilt vor der Datei (Schalter A), Zahlen aus der Datei")
 system.getSource = getSource0
 weg("daten/models_test.txt")
 SP = {}

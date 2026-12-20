@@ -1362,6 +1362,7 @@ function K.wecke(w)
       else                                                       -- 6 schreiben, 9 vorher fehlgeschlagen
         local okS, erfolg = false, false
         if s == 6 and Fs and w.schreibT then okS, erfolg = pcall(Fs.schreibeText, w.schreibT) end
+        if okS and erfolg then w.formatAlt = nil end            -- Datei im neuen Aufbau steht: Widget-Speicher FORMAT 5
         w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
         if not (okS and erfolg) then
           if not w.dateiFehler then print(tostring(w.name) .. ": Fehler: Datei konnte nicht geschrieben werden") end
@@ -1788,14 +1789,15 @@ end
 
 function K.schreibe(w)
   local F = lade("felder.lua")
-  F.schreibe(w)
   -- Ethos speichert das Modell (Menü zu, Modellwechsel, Ausschalten): offenes Schreiben der Datei jetzt in einem
-  -- Aufruf abschliessen, sonst gehen Änderungen verloren, deren Schritte noch nicht durch sind (wie Glider 0.9.2)
+  -- Aufruf abschliessen, sonst gehen Änderungen verloren, deren Schritte noch nicht durch sind (wie Glider 0.9.2).
+  -- Zuerst die Datei: Nach einem Update vom älteren Format schreibt F.schreibe erst FORMAT 5, wenn sie steht.
   if w.dateiOffen or w.schreibS then
     w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
     w.dateiOffen, w.dateiJetzt = false, false
     pcall(F.schreibeDatei, w)
   end
+  F.schreibe(w)
 end
 
 return K

@@ -40,6 +40,7 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
   in `test/LIESMICH.md`.
 - Docs: manual DE/EN, wiki and README for the pages, menu and reception rule; install from source; wiki chapters
   numbered 1-11.
+- Widget menu «Studio layout»: the first entry is now just «automatic» (or «automatic (default)» when `Standard.<lua>.lua` applies), without «(model name)». In Lua-Studio a layout gets any name and is chosen here once per model.
 
 ## 0.14.1 (5 Dec 2026, stable release)
 

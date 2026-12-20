@@ -398,7 +398,7 @@ end
 function M.lies(w)
   local c = M.standard()
   w.cfg = c
-  w.lay = ""                                       -- Studio-Layout: automatisch (Modellname)
+  w.lay = ""                                       -- Studio-Layout: automatisch
   w.rssiAuto = 0                                   -- Merker «RSSI von der Suche eingetragen» (FORMAT 4)
   local gefunden = false
   -- Quellen aus dem Widget-Speicher, in jedem bekannten Format

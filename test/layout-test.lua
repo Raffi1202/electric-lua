@@ -136,7 +136,7 @@ reg.configure(w)
 local fe = FELDER[LAYOUT]
 local nr
 for _, x in ipairs(fe and fe.werte or {}) do if x[1] == "Falsch.electric.lua (SCRIPTS)" then nr = x[2] end end
-pruefe(fe and fe.werte[1][1] == "automatic (model name)" and fe.get() == 1 and nr and #fe.werte == 2,
+pruefe(fe and fe.werte[1][1] == "automatic" and fe.get() == 1 and nr and #fe.werte == 2,
   "F1: Menü zeigt «automatisch» und Falsch.electric.lua (SCRIPTS), ohne .funke.lua")
 fe.set(nr)
 lauf(w)
@@ -230,7 +230,7 @@ for i, n in ipairs(F.quellen()) do
 end
 pruefe(alle and w5.lay == "", "F5: Speicher der Vorversion gelesen, alle Quellen da, Wahl steht auf automatisch")
 FELDER = {} reg.configure(w5)
-pruefe(FELDER[LAYOUT].get() == 1, "F5: Menü zeigt «automatisch (Modellname)»")
+pruefe(FELDER[LAYOUT].get() == 1, "F5: Menü zeigt «automatisch»")
 
 -- 0.9.0 Standard-Layout für alle Modelle
 local function istDa(p) local f = io_open(pfad(p), "r") if f then f:close() return true end return false end

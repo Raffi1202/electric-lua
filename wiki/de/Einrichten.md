@@ -16,7 +16,7 @@ Das Menü des Widgets erreichst du später jederzeit über Modell › Bildschirm
 
 1. Schalte das Modell ein, damit die Telemetrie läuft. Beim ersten Mal sucht Electric die Sensoren selbst; unten erscheint kurz in der Akzentfarbe «… Sensoren automatisch zugewiesen».
 2. Öffne das Menü und die Gruppe **Sensoren**. Kontrolliere jede Zeile. Was leer oder falsch ist, wählst du von Hand. Eine leere Zeile ist erlaubt, das Feld zeigt dann einen Strich. Die Zeilen für Messwerte nehmen nur Telemetriesensoren. Wählst du im Auswahldialog etwas anderes (z. B. «Special › 0»), wird die Zeile leer; so leerst du eine Zeile (der Dialog hat keinen Eintrag «leer»).
-3. Mit **Sensoren suchen (nur leere)** › **Suchen** füllt Electric später nur die leeren Zeilen, deine eigene Wahl bleibt. Hast du in Ethos Sensoren gelöscht oder neu gesucht, leert Electric die Zeilen dieser Sensoren selbst (Anzeige «--», Menü «---»); mit «Suchen» füllt die Suche sie wieder. Ein gelöschter Sensor gilt sofort als «kein Wert»: keine Ansage, kein Alarm und keine Vibration, auch bevor die Zeile geleert ist. Ein Signalverlust im Flug leert nie eine Zeile. Beim Suchen bindet die Suche jede Zeile an den passenden Sensor (gleiche Kennung und gleicher Name); Zeilen, deren Sensor nicht mehr in der Sensorliste steht, auch von Hand gewählte, werden neu gesucht.
+3. Mit **Sensoren automatisch suchen** › **Suchen (nur leere)** füllt Electric später nur die leeren Zeilen, deine eigene Wahl bleibt. Hast du in Ethos Sensoren gelöscht oder neu gesucht, leert Electric die Zeilen dieser Sensoren selbst (Anzeige «--», Menü «---»); mit «Suchen (nur leere)» füllt die Suche sie wieder. Ein gelöschter Sensor gilt sofort als «kein Wert»: keine Ansage, kein Alarm und keine Vibration, auch bevor die Zeile geleert ist. Ein Signalverlust im Flug leert nie eine Zeile. Beim Suchen bindet die Suche jede Zeile an den passenden Sensor (gleiche Kennung und gleicher Name); Zeilen, deren Sensor nicht mehr in der Sensorliste steht, auch von Hand gewählte, werden neu gesucht.
 4. In der Gruppe **Zuordnung prüfen** steht je Zeile der gewählte Sensor mit Physical ID und AppID (z. B. «ESC Strom P04 / 0B50»). Passten mehrere gleiche Sensoren, steht darunter «n Sensoren passen, gewählt: … - bitte prüfen».
 5. Öffne die Gruppe **Akku** und stelle **Akkuart**, **Zellenzahl** und **Kapazität** deines Flugakkus ein.
 
@@ -45,7 +45,8 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 
 | Gruppe | Einstellung | Ab Werk | Was sie bewirkt |
 |---|---|---|---|
-| oben | Akku % kommt von | – | Zeigt, woher der Akkustand gerade kommt: Regler, gerechnet oder kein Wert. |
+| oben | Sensoren automatisch suchen | – | Knopf «Suchen (nur leere)»: füllt nur leere Sensorzeilen, deine eigene Wahl bleibt (Kapitel 5). |
+| | Akku % kommt von | – | Zeigt, woher der Akkustand gerade kommt: Regler, gerechnet oder kein Wert. |
 | Sensoren | 19 Zeilen | leer | Siehe Kapitel 5. |
 | Akku | Akkuart | LiPo | LiPo, LiHV, LiFe, Li-Ion oder NiMH. Bestimmt die Kennlinie für Akku % und die Balken. |
 | Zellenzahl (0 = auto) | 0 | Zellen in Serie. 0 = vom Zellensensor; ohne Zellensensor bitte einstellen. |
@@ -61,23 +62,23 @@ Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget anti
 | Flug zählt ab | 30 s | Kürzere Läufe kommen nicht in die Liste. |
 | Akkuwechsel beendet Flug | ein | Ein pausierter Flug endet, wenn die Telemetrie über 30 s weg ist. |
 | Grenzwerte | je Wert Warnung und Alarm | siehe Kapitel 9 | 0 = aus. |
+| Warnungen | Alarme ansagen | ein | Aus: bei Alarm nur Ton und Anzeige. |
+| | Warnung auch ansagen | aus | Ein: auch die orange Warnung wird angesagt. |
+| | Alarm wiederholen alle | 10 s | 3 bis 300 s. |
+| | Ton bei Alarm | ein | Piepton vor der Alarm-Ansage. |
+| | Vibration bei Alarm | aus | Der Sender vibriert bei jedem Alarm. |
 | Alarm auch bei Motor aus | je Wert ein/aus (10 Zeilen) | ein | Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 9). |
 | Schalter | Motor aus bei | SF↑ | Schalterstellung, in der der Motor aus ist. |
 | Ansage bei | SG↓ | Schalterstellung für die Ansage. |
 | Schalter 1 und 2 | leer | Eigene Schalter, die in der Kopfzeile erscheinen, solange sie eingeschaltet sind. |
 | Schalter 1 und 2 Name | SCHALTER 1 / 2 | Eigener Name, höchstens 12 Zeichen, z. B. STABI oder FAHRWERK. |
-| Ansagen | Alarme ansagen | ein | Aus: bei Alarm nur Ton und Anzeige. |
-| Warnung auch ansagen | aus | Ein: auch die orange Warnung wird angesagt. |
-| Alarm wiederholen alle | 10 s | 3 bis 300 s. |
-| Akku % ansagen alle | 10 % | aus, 5 %, 10 % oder 20 %. |
+| Ansagen | Akku % ansagen alle | 10 % | aus, 5 %, 10 % oder 20 %. |
 | «Motor aus» ansagen | ein | Ansage beim Ausschalten des Motors. |
 | Ansage: Akku % | ein | Was auf dem Ansageschalter gesagt wird. |
 | Ansage: Flugzeit | ein |
 | Ansage: Höhe | aus |
 | Ansage: Verbraucht | aus |
-| Ton bei Alarm | ein | Piepton vor der Alarm-Ansage. |
-| Vibration bei Alarm | aus | Der Sender vibriert bei jedem Alarm. |
-| Felder | Tacho 1 bis 4, Feld 1 bis 6 | wie im Bild | Inhalt wählbar: Akku %, Strom, Drehzahl, Reglertemp., Zelle, Gesamtspannung, Verbraucht, Leistung, Höhe, Vario, Speed, Empfang, BEC, Flugzeit, Gas % oder leer. |
+| Felder und Skalen | Tacho 1 bis 4, Feld 1 bis 6 | wie im Bild | Inhalt wählbar: Akku %, Strom, Drehzahl, Reglertemp., Zelle, Gesamtspannung, Verbraucht, Leistung, Höhe, Vario, Speed, Empfang, BEC, Flugzeit, Gas % oder leer. |
 | Grosses Feld (links) | Gas % | Das grosse Feld unten links; in der Kompaktansicht das erste der acht Felder. Nach dem Update von 0.1.x steht hier, was vorher in Feld 7 stand, falls das Fliegerbild aus war. |
 | Tacho Strom / Drehzahl / Temp. bis | 120 A / 12000 / 100 °C | Endwert des Bogens. |
 | Anzeige | Sprache / Language | wie der Sender | Deutsch oder Englisch für Anzeige, Menü und Ansagen. Das Menü wechselt beim nächsten Öffnen. |

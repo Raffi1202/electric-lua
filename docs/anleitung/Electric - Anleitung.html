@@ -48,7 +48,7 @@
 <body>
 
 <h1>Electric</h1>
-<div class="unter">Anzeige für Elektroflieger · Anleitung · Version 0.14.1 · Stand 5.12.2026</div>
+<div class="unter">Anzeige für Elektroflieger · Anleitung · Version 0.15.0 · Stand 20.12.2026</div>
 
 <div class="bild schmal">
   <img src="../bilder-simulator/Electric - Sim 800x480 04 Normal.png" alt="Electric auf dem Sender">
@@ -64,7 +64,7 @@ Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Ak
   <li>Ein Elektromodell mit Telemetrie, die Sensoren schon gesucht (Modell › Telemetrie › Sensoren suchen).
       Nötig ist mindestens die Akkuspannung; Strom, Verbrauch, Drehzahl, Temperatur, Höhe, Speed und Zellensensor sind freiwillig.</li>
   <li>Einen Computer mit der FrSky Suite und ein USB-Kabel.</li>
-  <li>Die Datei <code>Electric-0.14.1.zip</code>. Sie liegt neben dieser Anleitung in <code>Electric-0.14.1-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
+  <li>Die Datei <code>Electric-0.15.0.zip</code>. Sie liegt neben dieser Anleitung in <code>Electric-0.15.0-share.zip</code>. Entpacke nur die äussere ZIP, die innere nicht.</li>
 </ul>
 
 <h2>2. Installieren</h2>
@@ -73,7 +73,7 @@ Elektrofliegers. Sie überwacht die Werte in zwei Stufen, sagt Alarme und den Ak
   <li>Am Sender erscheint eine Auswahl. Wähle <b>Ethos Suite</b>.</li>
   <li>Öffne am Computer die <b>FrSky Suite</b>. Der Sender wird oben angezeigt.</li>
   <li>Klicke auf <b>Lua-Bibliothek</b>, dann auf <b>Von lokaler ZIP installieren</b>.</li>
-  <li>Wähle die Datei <code>Electric-0.14.1.zip</code>. Die Suite kopiert alles an den richtigen Ort.</li>
+  <li>Wähle die Datei <code>Electric-0.15.0.zip</code>. Die Suite kopiert alles an den richtigen Ort.</li>
   <li>Ziehe das Kabel ab und starte den Sender neu.</li>
 </ol>
 <p class="klein">Ohne Suite: Sender als «USB-Speicher» anschliessen und den Ordner <code>electric</code> aus der ZIP in den
@@ -96,7 +96,7 @@ gehört er nach <code>scripts</code> auf der SD-Karte. Einen vorhandenen Ordner 
 <ol>
   <li>Schalte das Modell ein, damit die Telemetrie läuft. Beim ersten Mal sucht Electric die Sensoren selbst; unten erscheint kurz in der Akzentfarbe «… Sensoren automatisch zugewiesen».</li>
   <li>Öffne das Menü und die Gruppe <b>Sensoren</b>. Kontrolliere jede Zeile. Was leer oder falsch ist, wählst du von Hand. Eine leere Zeile ist erlaubt, das Feld zeigt dann einen Strich. Die Zeilen für Messwerte nehmen nur Telemetriesensoren. Wählst du im Auswahldialog etwas anderes (z. B. «Special › 0»), wird die Zeile leer; so leerst du eine Zeile (der Dialog hat keinen Eintrag «leer»).</li>
-  <li>Mit <b>Sensoren suchen (nur leere)</b> › <b>Suchen</b> füllt Electric später nur die leeren Zeilen, deine eigene Wahl bleibt. Hast du in Ethos Sensoren gelöscht oder neu gesucht, leert Electric die Zeilen dieser Sensoren selbst (Anzeige «--», Menü «---»); mit «Suchen» füllt die Suche sie wieder. Ein Signalverlust im Flug leert nie eine Zeile. Beim Suchen bindet die Suche jede Zeile an den passenden Sensor (gleiche Kennung und gleicher Name); Zeilen, deren Sensor nicht mehr in der Sensorliste steht, auch von Hand gewählte, werden neu gesucht.</li>
+  <li>Mit <b>Sensoren automatisch suchen</b> › <b>Suchen (nur leere)</b> füllt Electric später nur die leeren Zeilen, deine eigene Wahl bleibt. Hast du in Ethos Sensoren gelöscht oder neu gesucht, leert Electric die Zeilen dieser Sensoren selbst (Anzeige «--», Menü «---»); mit «Suchen (nur leere)» füllt die Suche sie wieder. Ein Signalverlust im Flug leert nie eine Zeile. Beim Suchen bindet die Suche jede Zeile an den passenden Sensor (gleiche Kennung und gleicher Name); Zeilen, deren Sensor nicht mehr in der Sensorliste steht, auch von Hand gewählte, werden neu gesucht.</li>
   <li>In der Gruppe <b>Zuordnung prüfen</b> steht je Zeile der gewählte Sensor mit Physical ID und AppID (z. B. «ESC Strom  P04 / 0B50»). Passten mehrere gleiche Sensoren, steht darunter «n Sensoren passen, gewählt: … - bitte prüfen».</li>
   <li>Öffne die Gruppe <b>Akku</b> und stelle <b>Akkuart</b>, <b>Zellenzahl</b> und <b>Kapazität</b> deines Flugakkus ein.</li>
 </ol>
@@ -109,7 +109,7 @@ gehört er nach <code>scripts</code> auf der SD-Karte. Einen vorhandenen Ordner 
   <tr><td>Akku % (Regler)</td><td>Nur wenn dein Regler den Akkustand in % liefert, z. B. «Fuel», «Bat%».</td></tr>
   <tr><td>Drehzahl, Reglertemperatur, BEC-Spannung</td><td>Die gleichnamigen Werte des Reglers.</td></tr>
   <tr><td>Höhe, Vario, Geschwindigkeit</td><td>Vom Vario oder GPS (z. B. «Alt», «VSpd», «GSpd»).</td></tr>
-  <tr><td>RSSI, LQ</td><td>Empfangsstärke «RSSI», bei ELRS und ähnlichen die Verbindungsqualität «LQ».</td></tr>
+  <tr><td>RSSI, LQ, VFR</td><td>Empfangsstärke «RSSI» (dB), bei ELRS und ähnlichen die Verbindungsqualität «LQ». Dazu «VFR 2.4», «VFR 900 (2. Band)» und «RX VFR» (in %): Mit VFR zeigt Electric VFR, sonst RSSI.</td></tr>
 </table>
 <div class="kasten blau"><b>Zellen mit und ohne Zellensensor.</b> Hast du einen Zellensensor, zeigt das Feld
 «ZELLE MIN» die schwächste Zelle, darunter einen kleinen Balken je Zelle (die schwächste in der Akzentfarbe) und «Δ» = Unterschied
@@ -130,44 +130,64 @@ Spannung. Steht sie auf 0 (automatisch) und es gibt keinen Zellensensor, steht i
   <span class="nr" style="left:22%;top:10.5%">3</span>
   <span class="nr" style="left:88%;top:10.5%">4</span>
   <span class="nr" style="left:3%;top:17%">5</span>
-  <span class="nr" style="left:3%;top:60%">6</span>
+  <span class="nr" style="left:3%;top:58.5%">6</span>
   <span class="nr" style="left:3%;top:93%">7</span>
-  <span class="nr" style="left:52%;top:62%">8</span>
-  <span class="nr" style="left:66%;top:75%">9</span>
-  <span class="nr" style="left:97%;top:62%">10</span>
-  <span class="nr" style="left:52%;top:80%">11</span>
-  <span class="nr" style="left:75%;top:80%">12</span>
-  <span class="nr" style="left:97%;top:80%">13</span>
+  <span class="nr" style="left:25.5%;top:58.5%">8</span>
+  <span class="nr" style="left:50.5%;top:58.5%">9</span>
+  <span class="nr" style="left:75.5%;top:58.5%">10</span>
+  <span class="nr" style="left:25.5%;top:79%">11</span>
+  <span class="nr" style="left:50.5%;top:79%">12</span>
+  <span class="nr" style="left:75.5%;top:79%">13</span>
 </div>
 <table>
   <tr><th style="width:9mm">Nr.</th><th>Was du siehst</th><th>Was es bedeutet</th></tr>
-  <tr><td><span class="n">1</span></td><td>Kopfzeile und Meldezeile</td><td>Statusleiste oben wie bei allen Luas: links bis 3 Pillen (ab Werk Zustand und Motor), rechts bis 3 Felder (ab Werk VFR und Senderakku) und der Seitenzähler («1/2»). Was dort steht, wählst du im Menü unter Anzeige (Kopfleiste Pille 1–3, Feld 1–3). Darunter erscheint bei einer Warnung eine orange, bei einem Alarm eine rote Meldezeile mit dem Grund im Klartext (z. B. «AKKU TIEF»), sonst für Hinweise.</td></tr>
+  <tr><td><span class="n">1</span></td><td>Kopfzeile und Meldezeile</td><td>Statusleiste oben wie bei allen Luas: links bis 3 Pillen (ab Werk Zustand und Motor), rechts bis 3 Felder (ab Werk VFR und Senderakku) und der Seitenzähler («1/3»; antippen blättert zur nächsten Seite). Was dort steht, wählst du im Menü unter Anzeige (Kopfleiste Pille 1–3, Feld 1–3). Darunter erscheint bei einer Warnung eine orange, bei einem Alarm eine rote Meldezeile mit dem Grund im Klartext (z. B. «AKKU TIEF»), sonst für Hinweise.</td></tr>
   <tr><td><span class="n">2</span></td><td>Pille Zustand</td><td>OK, WARNUNG, ALARM oder KEINE DATEN. Bei einem Alarm blinkt sie.</td></tr>
   <tr><td><span class="n">3</span></td><td>SCHARF / MOTOR AUS</td><td>Stellung des Motorschalters (nur wenn einer eingestellt ist). Deine eigenen Schalter erscheinen als Pille, solange sie eingeschaltet sind (z. B. «FAHRWERK»), wenn du im Menü unter Anzeige «Schalter 1» oder «Schalter 2» als Kopfleisten-Pille wählst (nicht auf Displays unter 560 Pixel Breite).</td></tr>
-  <tr><td><span class="n">4</span></td><td>VFR, Akkusymbol, Seitenzähler</td><td>Ab Werk die Empfangsqualität VFR in % und der Akku des Senders, ganz rechts die Seite («1/2»). Als Feld wählbar sind auch RSSI, LQ, Empfängerakku, Empfangsbalken, Flugzeit (Minuten:Sekunden, läuft nur, solange der Motor an ist), Uhrzeit, Modellname und Flugnummer.</td></tr>
+  <tr><td><span class="n">4</span></td><td>VFR, Akkusymbol, Seitenzähler</td><td>Ab Werk die Empfangsqualität VFR in % und der Akku des Senders, ganz rechts die Seite («1/3»). Als Feld wählbar sind auch RSSI, LQ, Empfängerakku, Empfangsbalken, Flugzeit (Minuten:Sekunden, läuft nur, solange der Motor an ist), Uhrzeit, Modellname und Flugnummer.</td></tr>
   <tr><td><span class="n">5</span></td><td>Vier Tachos</td><td>Ab Werk AKKU (Akkustand in %, darunter Zellenzahl und Gesamtspannung), STROM in Ampere, DREHZAHL in U/min und REGLERTEMP. in °C. «MAX» darunter ist der höchste gemessene Wert mit diesem Akku, keine Grenze.</td></tr>
-  <tr><td><span class="n">6</span></td><td>GAS</td><td>Gas in % aus dem Gaskanal, darunter der Strom dazu («bei 46 A») und ein Balken. Steht dort orange «Gaskanal wählen», im Menü unter Flug den <b>Gaskanal</b> wählen. Im Menü (Felder › Grosses Feld) wählst du auch einen anderen Inhalt.</td></tr>
-  <tr><td><span class="n">7</span></td><td>«8 Flüge»</td><td>Zahl der Flüge dieses Modells, der laufende mitgezählt, sobald er zählt (Kapitel 7). Antippen öffnet die Flugliste.</td></tr>
+  <tr><td><span class="n">6</span></td><td>GAS</td><td>Gas in % aus dem Gaskanal, darunter der Strom dazu («bei 46 A») und ein Balken. Steht dort orange «Gaskanal wählen», im Menü unter Flug den <b>Gaskanal</b> wählen. Im Menü (Felder und Skalen › Grosses Feld) wählst du auch einen anderen Inhalt.</td></tr>
+  <tr><td><span class="n">7</span></td><td>«8 Flüge»</td><td>Zahl der Flüge dieses Modells, der laufende mitgezählt, sobald er zählt (Kapitel 7). Antippen öffnet die Flugliste (Seite 3).</td></tr>
   <tr><td><span class="n">8</span></td><td>ZELLE Ø oder ZELLE MIN</td><td>Spannung je Zelle unter Last (Kasten in Kapitel 4). «MIN» ist der tiefste Wert mit diesem Akku.</td></tr>
   <tr><td><span class="n">9</span></td><td>VERBRAUCHT, Knopf AUF 0</td><td>Verbrauchte mAh seit dem Anstecken bzw. seit «AUF 0». Den Knopf brauchst du nur, wenn dein Regler beim Akkuwechsel nicht selbst bei 0 beginnt.</td></tr>
   <tr><td><span class="n">10</span></td><td>LEISTUNG</td><td>Gesamtspannung × Strom in Watt, darunter die verbrauchte Energie in Wh mit diesem Akku.</td></tr>
   <tr><td><span class="n">11</span></td><td>HÖHE</td><td>Höhe in Metern, darunter Steigen ↑ oder Sinken ↓ in m/s und links grau die höchste Höhe mit diesem Akku.</td></tr>
   <tr><td><span class="n">12</span></td><td>SPEED</td><td>Geschwindigkeit in km/h, darunter der höchste Wert.</td></tr>
-  <tr><td><span class="n">13</span></td><td>EMPFANG</td><td>RSSI in dB, darunter LQ in % und der tiefste RSSI («MIN»). Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «-80 dBm».</td></tr>
+  <tr><td><span class="n">13</span></td><td>EMPFANG</td><td>Gross der Wert mit Einheit, klein darunter die Art: mit VFR z. B. «98 %» und «VFR», ohne VFR RSSI in dB («80 dB» und «RSSI»), ohne beide LQ. Liefert dein Empfänger RSSI in dBm (negativ, z. B. ELRS, Crossfire), steht er wie im Sensormenü da, z. B. «-80 dBm». Die Bänder einzeln, LQ und die tiefsten Werte stehen auf Seite 2.</td></tr>
 </table>
 <p>Ein kurzer grauer Strich statt einer Zahl heisst: Dieser Wert kommt gerade nicht an oder hat keinen Sensor.
-Was in welchem Tacho und Feld steht, kannst du im Menü ändern (Kapitel 8, Gruppe Felder).</p>
+Was in welchem Tacho und Feld steht, kannst du im Menü ändern (Kapitel 8, Gruppe Felder und Skalen).</p>
 <p><b>Akku %</b> kommt vom Regler, wenn er ihn liefert und «Akku % kommt von» auf «Regler, sonst gerechnet» steht.
 Sonst rechnet Electric: Steht das Modell 2 Sekunden ohne Strom, liest es aus der Ruhespannung den Startwert (Kennlinie der
 Akkuart) und zählt danach mit den verbrauchten mAh und der Kapazität herunter. Dann steht unter dem Tacho «RUHE». Was gerade
 gilt, steht im Menü in der Zeile «Akku % kommt von».</p>
 <p><b>Neuer Akku:</b> Ist die Telemetrie über 30 Sekunden weg (Akku abgesteckt), beginnen MAX- und MIN-Werte, Wh und Akku % von vorn.</p>
 
+<h3>Drei Seiten</h3>
+<p>Electric hat drei Seiten: <b>1</b> die Anzeige, <b>2</b> Elektrik, <b>3</b> Flüge. Nach links wischen blättert zur
+nächsten Seite, nach rechts wischen zurück. Im Vollbild blättert auch ein Tipp auf den Seitenzähler oben rechts
+(«1/3») zur nächsten Seite, nach Seite 3 wieder auf Seite 1. Das Drehrad blättert 1 → 2 → 3 und wählt auf Seite 3
+die Flüge. «8 Flüge» (Kompaktansicht: FLÜGE) öffnet direkt Seite 3.</p>
+
+<h3>Seite 2: Elektrik</h3>
+<div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 28 Elektrik.png" alt="Seite 2 Elektrik"><div class="t">Seite 2 mit Zellensensor, Zellen ungleich: die tiefste Zelle ist orange</div></div>
+<p>Oben die Akkus, je Akku eine Kachel. <b>ANTRIEB</b> ist der Flugakku mit Zellenzahl (z. B. «ANTRIEB 6S») und
+rechts der Gesamtspannung. Mit Zellensensor steht darunter ein Balken je Zelle mit der Zellspannung, links unten «Δ»
+(Unterschied der Zellen), rechts «MIN» (tiefste Zelle mit diesem Akku); ohne Zellensensor ein Balken mit Akku %. Die
+Balken sind grün, unter der Warngrenze orange, unter der Alarmgrenze rot; bei «Zellen ungleich» ist die tiefste Zelle
+orange. <b>AKKU 2</b> erscheint, wenn «Zellen 2» als eigener Akku eingestellt ist. <b>BEC</b> zeigt die BEC-Spannung
+mit Balken, links unten «2: …» den Empfänger-Akku 2, rechts «MIN».</p>
+<p>Unten <b>EMPFANG</b>: in der ersten Zeile RX VFR, ohne RX VFR die LQ (mit «MIN»), darunter 2,4 GHz und 900 MHz
+mit VFR als Balken und RSSI klein rechts; ohne VFR steht RSSI selbst als Balken (Empfänger mit einem Band: eine
+Zeile). Auf Seite 2 stehen nur Zeilen, für die ein Sensor zugeordnet ist. Bei einem Alarm bekommt die Kachel einen
+roten Rahmen. Seite 2 gibt es auch in der Kompaktansicht.</p>
+
 <h3>Kompaktansicht</h3>
 <p>Wählst du das Layout mit Kopf- und Fussleiste (Kapitel 3), merkt Electric das selbst und zeigt eine kompakte Ansicht:
 oben eine schmale Leiste mit Flugzeit, SCHARF / MOTOR AUS und Empfang (Modellname und Senderakku stehen in der
 Ethos-Kopfzeile), darunter die vier Tachos und acht Felder: das grosse Feld (ab Werk GAS, Balken klein links unten), Feld 1 bis 6 und FLÜGE.
-Antippen von FLÜGE öffnet die Flugliste. Alles andere geht wie im Vollbild.</p>
+Antippen von FLÜGE öffnet die Flugliste (Seite 3). Die Kompaktansicht hat keinen Seitenzähler: Du blätterst mit
+Wischen oder dem Drehrad. Alles andere geht wie im Vollbild.</p>
 <div class="bild"><img src="../bilder-simulator/Electric - Sim 784x316 30 Kompakt Normal mit Gas.png" alt="Kompaktansicht"></div>
 <p class="klein">Kompaktansicht auf X20 und X18RS (784 × 316). Auf X14 und X18 / Twin X Lite ist sie entsprechend kleiner.</p>
 
@@ -184,7 +204,8 @@ Beide stellst du im Menü in der Gruppe <b>Grenzwerte</b> ein, 0 schaltet eine G
   <tr><td>Verbraucht (in % der Kapazität)</td><td>über 70 %</td><td>über 80 %, «Achtung! Kapazität» und die Zahl</td></tr>
   <tr><td>BEC-Spannung</td><td>aus</td><td>aus</td></tr>
   <tr><td>Höhe</td><td>über 110 m</td><td>über 120 m, «Höhe» und die Zahl</td></tr>
-  <tr><td>RSSI (bei dBm-Werten: Schwelle = dBm + 120, z. B. 40 = -80 dBm)</td><td>unter 45 dB</td><td>unter 40 dB, «Achtung! Empfang» und die Zahl</td></tr>
+  <tr><td>VFR (angezeigter Wert, je Band; steht nur RX VFR da, gilt es ebenso)</td><td>unter 70 %</td><td>unter 50 %, «Achtung! Empfang» und die Zahl</td></tr>
+  <tr><td>RSSI (nur ohne VFR; bei dBm-Werten: Schwelle = dBm + 120, z. B. 40 = -80 dBm)</td><td>unter 45 dB</td><td>unter 40 dB, «Achtung! Empfang» und die Zahl</td></tr>
   <tr><td>LQ</td><td>unter 70 %</td><td>unter 50 %, «Achtung! Empfang» und die Zahl</td></tr>
 </table>
 <p class="klein">Die Zellen-Grenzen gelten für LiPo und LiHV. Wählst du eine andere Akkuart und stehen die Zellen-Grenzen noch auf dem
@@ -195,7 +216,8 @@ Werkwert, stellt Electric sie passend um: LiFe 3,00/2,80 V, Li-Ion 3,20/3,00 V, 
 </div>
 <p>Eine Warnung erscheint, wenn der Wert 1 Sekunde lang jenseits der Grenze liegt, und verschwindet, wenn er 3 Sekunden
 lang wieder gut ist. Ein Alarm piept, sagt den Wert an und wiederholt das alle 10 Sekunden («Alarm wiederholen alle»),
-solange er besteht. Zwischen zwei Ansagen liegen immer mindestens 3 Sekunden.</p>
+solange er besteht. Zwischen zwei Ansagen liegen immer mindestens 3 Sekunden. Ob Alarme und Warnungen angesagt
+werden, wie oft der Alarm wiederholt wird, Ton und Vibration stellst du im Menü in der Gruppe <b>Warnungen</b> ein.</p>
 <p><b>Alarm auch bei Motor aus</b> (ab Version 0.5.0): Ab Werk kommen alle Warnungen und Alarme auch, wenn der
 Motorschalter auf «aus» steht. Im Menü in der Gruppe <b>Alarm auch bei Motor aus</b> kannst du das je Wert ausschalten.
 Dann schweigt dieser Wert, solange der Motorschalter auf «aus» steht: keine Meldung, kein Ton, keine Ansage, keine
@@ -217,14 +239,16 @@ scharf, beginnt die Flugzeit; schaltest du ihn aus, sagt der Sender «Motor aus�
 mit der Frage kommt nach 20 Sekunden darunter.</p>
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 07 Rueckfrage Flug beendet.png" alt="Flug beendet?"></div>
 
-<h3>Flugliste (Seite 2)</h3>
-<p>Wische nach links oder tippe auf «8 Flüge». Rechts stehen die Flüge, der neuste oben, der laufende grün mit «läuft»
-oder «Pause». Tippe einen Flug an: Links erscheinen seine Werte. Mit dem Drehrad wählst du Flüge auch ohne Tippen.</p>
+<h3>Flüge (Seite 3)</h3>
+<p>Tippe auf «8 Flüge» oder blättere auf Seite 3. Rechts stehen die Flüge, der neuste oben, der laufende zuoberst mit
+einem Rahmen in der Akzentfarbe und «läuft» oder «Pause». Tippe einen Flug an: Links erscheinen seine Werte (Werte
+ohne Sensor fallen weg). Nach dem Ende eines Flugs ist dieser Flug gewählt. Mit dem Drehrad wählst du Flüge auch ohne
+Tippen.</p>
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 22 Flugliste.png" alt="Flugliste"></div>
 <ol>
   <li>Einen Flug löschen: Flug antippen, <b>FLUG n LÖSCHEN</b>, dann <b>JA, LÖSCHEN</b>. Die späteren Nummern rücken nach.</li>
   <li>Alle Flüge löschen: <b>LISTE LÖSCHEN</b>, dann <b>JA, LÖSCHEN</b>. Der Zähler beginnt wieder bei 1.</li>
-  <li>Zurück zur Anzeige: <b>&lt; ZURÜCK</b> oder nach rechts wischen.</li>
+  <li>Zurück zur Anzeige: <b>&lt; ZURÜCK</b>. Nach rechts wischen führt auf Seite 2 Elektrik.</li>
 </ol>
 <p class="klein">Die Liste behält die letzten 20 Flüge. Sie bleibt beim Ausschalten erhalten. Ein pausierter Flug wird beim nächsten Einschalten abgeschlossen und kommt in die Liste (wenn «Akkuwechsel beendet Flug» an ist).</p>
 
@@ -237,15 +261,16 @@ in der Gruppe Ansagen. Ausserdem sagt Electric beim Entladen alle 10 % den Akkus
 
 <h3>Sender ohne Berührung (X14, X10, X12)</h3>
 <p>Im Menü oben gibt es <b>Kapazität auf 0</b>, <b>Flug löschen</b> (vorher bei «Flug Nr. zum Löschen» die Nummer wählen) und
-<b>Ganze Liste löschen</b>, jeweils mit Rückfrage. Mit dem Drehrad kommst du auf die Flugliste und wählst Flüge; vor dem
-ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
+<b>Ganze Liste löschen</b>, jeweils mit Rückfrage. Mit dem Drehrad blätterst du von der Anzeige über Seite 2 Elektrik
+auf die Flugliste (Seite 3) und wählst dort Flüge; vor den ersten Flug zurückdrehen führt wieder auf Seite 2.</p>
 
 <h2 class="neu">8. Alle Einstellungen</h2>
 <p>Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget antippen. Jede Änderung gilt sofort und bleibt gespeichert.</p>
 <table>
   <tr><th>Gruppe</th><th>Einstellung</th><th>Ab Werk</th><th>Was sie bewirkt</th></tr>
-  <tr><td>oben</td><td>Akku % kommt von</td><td>–</td><td>Zeigt, woher der Akkustand gerade kommt: Regler, gerechnet oder kein Wert.</td></tr>
-  <tr><td>Sensoren</td><td>13 Zeilen</td><td>leer</td><td>Siehe Kapitel 4.</td></tr>
+  <tr><td rowspan="2">oben</td><td>Sensoren automatisch suchen</td><td>–</td><td>Knopf «Suchen (nur leere)»: füllt nur leere Sensorzeilen, deine eigene Wahl bleibt (Kapitel 4).</td></tr>
+  <tr><td>Akku % kommt von</td><td>–</td><td>Zeigt, woher der Akkustand gerade kommt: Regler, gerechnet oder kein Wert.</td></tr>
+  <tr><td>Sensoren</td><td>19 Zeilen</td><td>leer</td><td>Siehe Kapitel 4.</td></tr>
   <tr><td rowspan="5">Akku</td><td>Akkuart</td><td>LiPo</td><td>LiPo, LiHV, LiFe, Li-Ion oder NiMH. Bestimmt die Kennlinie für Akku % und die Balken.</td></tr>
   <tr><td>Zellenzahl (0 = auto)</td><td>0</td><td>Zellen in Serie. 0 = vom Zellensensor; ohne Zellensensor bitte einstellen.</td></tr>
   <tr><td>Kapazität</td><td>4500 mAh</td><td>Kapazität des Flugakkus. Für Akku % und die Grenze «Verbraucht». 0 = Akku % nur aus der Spannung.</td></tr>
@@ -260,23 +285,23 @@ ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
   <tr><td>Flug zählt ab</td><td>30 s</td><td>Kürzere Läufe kommen nicht in die Liste.</td></tr>
   <tr><td>Akkuwechsel beendet Flug</td><td>ein</td><td>Ein pausierter Flug endet, wenn die Telemetrie über 30 s weg ist.</td></tr>
   <tr><td>Grenzwerte</td><td>je Wert Warnung und Alarm</td><td>siehe Kapitel 6</td><td>0 = aus.</td></tr>
+  <tr><td rowspan="5">Warnungen</td><td>Alarme ansagen</td><td>ein</td><td>Aus: bei Alarm nur Ton und Anzeige.</td></tr>
+  <tr><td>Warnung auch ansagen</td><td>aus</td><td>Ein: auch die orange Warnung wird angesagt.</td></tr>
+  <tr><td>Alarm wiederholen alle</td><td>10 s</td><td>3 bis 300 s.</td></tr>
+  <tr><td>Ton bei Alarm</td><td>ein</td><td>Piepton vor der Alarm-Ansage.</td></tr>
+  <tr><td>Vibration bei Alarm</td><td>aus</td><td>Der Sender vibriert bei jedem Alarm.</td></tr>
   <tr><td>Alarm auch bei Motor aus</td><td>je Wert ein/aus (10 Zeilen)</td><td>ein</td><td>Aus = dieser Wert schweigt, solange der Motor aus ist (Kapitel 6).</td></tr>
   <tr><td rowspan="4">Schalter</td><td>Motor aus bei</td><td>SF↑</td><td>Schalterstellung, in der der Motor aus ist.</td></tr>
   <tr><td>Ansage bei</td><td>SG↓</td><td>Schalterstellung für die Ansage.</td></tr>
   <tr><td>Schalter 1 und 2</td><td>leer</td><td>Eigene Schalter, die in der Kopfzeile erscheinen, solange sie eingeschaltet sind.</td></tr>
   <tr><td>Schalter 1 und 2 Name</td><td>SCHALTER 1 / 2</td><td>Eigener Name, höchstens 12 Zeichen, z. B. STABI oder FAHRWERK.</td></tr>
-  <tr><td rowspan="11">Ansagen</td><td>Alarme ansagen</td><td>ein</td><td>Aus: bei Alarm nur Ton und Anzeige.</td></tr>
-  <tr><td>Warnung auch ansagen</td><td>aus</td><td>Ein: auch die orange Warnung wird angesagt.</td></tr>
-  <tr><td>Alarm wiederholen alle</td><td>10 s</td><td>3 bis 300 s.</td></tr>
-  <tr><td>Akku % ansagen alle</td><td>10 %</td><td>aus, 5 %, 10 % oder 20 %.</td></tr>
+  <tr><td rowspan="6">Ansagen</td><td>Akku % ansagen alle</td><td>10 %</td><td>aus, 5 %, 10 % oder 20 %.</td></tr>
   <tr><td>«Motor aus» ansagen</td><td>ein</td><td>Ansage beim Ausschalten des Motors.</td></tr>
   <tr><td>Ansage: Akku %</td><td>ein</td><td rowspan="4">Was auf dem Ansageschalter gesagt wird.</td></tr>
   <tr><td>Ansage: Flugzeit</td><td>ein</td></tr>
   <tr><td>Ansage: Höhe</td><td>aus</td></tr>
   <tr><td>Ansage: Verbraucht</td><td>aus</td></tr>
-  <tr><td>Ton bei Alarm</td><td>ein</td><td>Piepton vor der Alarm-Ansage.</td></tr>
-  <tr><td>Vibration bei Alarm</td><td>aus</td><td>Der Sender vibriert bei jedem Alarm.</td></tr>
-  <tr><td rowspan="3">Felder</td><td>Tacho 1 bis 4, Feld 1 bis 6</td><td>wie im Bild</td><td>Inhalt wählbar: Akku %, Strom, Drehzahl, Reglertemp., Zelle, Gesamtspannung, Verbraucht, Leistung, Höhe, Vario, Speed, Empfang, BEC, Flugzeit, Gas % oder leer.</td></tr>
+  <tr><td rowspan="3">Felder und Skalen</td><td>Tacho 1 bis 4, Feld 1 bis 6</td><td>wie im Bild</td><td>Inhalt wählbar: Akku %, Strom, Drehzahl, Reglertemp., Zelle, Gesamtspannung, Verbraucht, Leistung, Höhe, Vario, Speed, Empfang, BEC, Flugzeit, Gas % oder leer.</td></tr>
   <tr><td>Grosses Feld (links)</td><td>Gas %</td><td>Das grosse Feld unten links; in der Kompaktansicht das erste der acht Felder. Nach dem Update von 0.1.x steht hier, was vorher in Feld 7 stand, falls das Fliegerbild aus war.</td></tr>
   <tr><td>Tacho Strom / Drehzahl / Temp. bis</td><td>120 A / 12000 / 100 °C</td><td>Endwert des Bogens.</td></tr>
   <tr><td>Anzeige</td><td>Sprache / Language</td><td>wie der Sender</td><td>Deutsch oder Englisch für Anzeige, Menü und Ansagen. Das Menü wechselt beim nächsten Öffnen.</td></tr>
@@ -292,7 +317,7 @@ ersten Flug zurückdrehen führt wieder zur Anzeige.</p>
 <h3>Flugphase, zwei Empfangsbänder, zweiter Akku (ab 0.10.0)</h3>
 <ul>
   <li><b>Flugphase:</b> Hat das Modell mehrere Flugphasen, steht der Name der aktiven Phase klein unter dem Modellnamen (Kompaktansicht: rechts neben der Flugzeit). Ethos sagt einem Lua nicht, wie viele Phasen es gibt; die Zeile erscheint darum, sobald das Modell einmal in einer anderen als der ersten Phase war, und wird pro Modell gemerkt. Menü: «Flugphase anzeigen».</li>
-  <li><b>Zwei Empfangsbänder:</b> Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel zeigt gross das bessere Band, darunter «VFR 2.4 x% 900 y%» (ohne VFR: RSSI in dB). Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm nur auf RX VFR (Grenze «RX VFR Alarm unter»), ohne RX VFR auf das bessere Band. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.</li>
+  <li><b>Zwei Empfangsbänder:</b> Bei Empfängern mit zwei Bändern (TD 2,4 GHz + 900 MHz, LoRa) erkennt die Suche RSSI und VFR je Band selbst (Ethos meldet das Band jedes Sensors). Die Empfangskachel auf Seite 1 zeigt den VFR des besseren Bands (ohne VFR: RSSI in dB); die Bänder einzeln mit VFR und RSSI stehen auf Seite 2 Elektrik. Warnung je Band («Achtung! Empfang 2,4 Gigahertz» bzw. «900 Megahertz», Grenze «VFR Warnung unter»), Alarm auf das angezeigte VFR (Grenze «VFR Alarm unter»): das bessere Band von 0xF010, sonst RX VFR 0xF011. Was rot gezeichnet wird, wird auch angesagt, mit derselben Grenze. Damit nicht alles gleichzeitig kommt: RSSI je Band nur ohne VFR, und während eines Empfangsalarms schweigen die Warnungen je Band.</li>
   <li><b>Zellen 2 und Empfänger-Akku 2:</b> Ein zweiter Zellensensor (andere Physical ID) wird als «Zellen 2» gefunden. «in Serie»: beide gehören zum selben Akku (tiefste Zelle aus beiden; Gesamtspannung = Summe der Zellen, wenn kein Spannungssensor zugewiesen ist). «eigener Akku»: eigene Zellenzahl, Akkuart und Grenzen (Akku 2 und Zelle Akku 2, je Warnung und Alarm; ab Werk wie Akku 1), Warnung «Zellenspannung Akku 2», «Akku 2» in Prozent mit Ansage. Unter 0,5 V gilt ein Sensor als «kein Akku». «Empfänger-Akku 2» (RxBatt 2) hat die Grenzen des BEC und die Ansage «Achtung! Empfängerakku 2».</li>
 </ul>
 
@@ -361,11 +386,11 @@ beim Laden des Modells.</p>
   <tr><td>480 × 320, Berührung</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td></tr>
   <tr><td>480 × 272, ohne Berührung</td><td>X10, X10S, X10 Express, X12S mit Ethos</td></tr>
 </table>
-<div class="halb">
+<div class="halb" style="width:84%;margin-left:auto;margin-right:auto">
   <div><img src="../bilder-simulator/Electric - Sim 480x320 06 Alarm.png" alt="480x320"><div class="t">480 × 320 (X18): gekürzte Titel</div></div>
   <div><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Englisch"><div class="t">Englisch: Sprache im Menü oder wie der Sender</div></div>
 </div>
-<p class="klein">Electric Version 0.14.1 · 5.12.2026</p>
+<p class="klein">Electric Version 0.15.0 · 20.12.2026</p>
 
 </body>
 </html>

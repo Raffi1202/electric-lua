@@ -6,7 +6,7 @@ local K = {}
 local Z = nil          -- zeichnen.lua
 local KOPF = nil       -- kopf.lua (gemeinsame Kopfleiste aller Luas, 0.14.0)
 local SEITE = {}       -- geladene Seite (immer nur die sichtbare)
-local SEITEN = 2       -- Seite 1 Anzeige, Seite 2 Flugliste
+local SEITEN = 3       -- Linie: Seite 1 Hauptseite, Seite 2 Elektrik, Seite 3 Flüge
 
 local TEST = nil  -- TESTHAKEN: der Simulator-Ablauf ersetzt genau diese Zeile (bauplan.md, Abschnitt Testhaken)
 local SUCHE = nil    -- suche.lua, nur geladen, solange eine Suche läuft
@@ -899,6 +899,7 @@ local function flugEnde(w)
   local l = w.liste
   l[#l + 1] = r
   while #l > w.MAX_FLUEGE do table.remove(l, 1) end
+  w.wahl, w.oben = r[1], 0                    -- Linie, Entscheid 7 A: der beendete Flug ist gewählt (oben in der Liste)
   w.dateiOffen, w.dateiJetzt = true, true
 end
 
@@ -1548,6 +1549,7 @@ function K.zeichne(w)
   if L.kompakt or KOPF == nil then Z.kopf(w, L)
   else
     KOPF.zeichne(w, L, Z)                          -- 0.14.0: Kopfleiste wählbar (kopf.lua)
+    if not w.dialog then Z.ziel(w, "weiter", W - 64 * L.s, 0, 64 * L.s, max(L.sb, L.tipp)) end   -- Seitenzähler antippbar, nie niedriger als 32 px (Linie)
     if not Z.meldungGeteilt(w, L) then KOPF.meldung(w, L, Z) end   -- 0.14.1: Alarm + Studio-Hinweis nebeneinander
     Z.meldungRest(w, L)
   end
@@ -1588,8 +1590,10 @@ local function aktion(w, id, arg, now)
   elseif id == "ja_flug" then
     w.dialog = nil
     flugEnde(w)
-  elseif id == "seite2" then
-    w.seite = 2
+  elseif id == "fluege" then                      -- Zählertaste bzw. Feld FLÜGE: Seite 3 Flüge
+    w.seite = 3
+  elseif id == "weiter" then                      -- Linie, Entscheid 5 A: Seitenzähler antippen = nächste Seite
+    w.seite = w.seite % SEITEN + 1
   elseif id == "seite1" then
     w.seite = 1
   elseif id == "wahl" then
@@ -1654,22 +1658,23 @@ function K.eintraege(w)
   return e
 end
 
--- Wisch nach links/rechts blättert, auf Seite 2 auf/ab rollt die Liste. Drehrad: Seite 1 -> Seite 2, auf
--- Seite 2 wählt es den Flug (vor den ersten Flug = zurück zu Seite 1). Drehungen behält das Widget immer
+-- Wisch nach links/rechts blättert, auf Seite 3 (Flüge) auf/ab rollt die Liste. Drehrad: Seite 1 -> 2 -> 3, auf
+-- Seite 3 wählt es den Flug (vor den ersten Flug = zurück zu Seite 2). Seitenzähler antippen: nächste Seite
+-- (Linie, Entscheid 5 A, nur im Vollbild; das Kompaktfenster hat keinen Zähler). Drehungen behält das Widget immer
 -- (gemessen 26.1.2: gibt es eine zurück, kommen keine mehr an).
 function K.ereignis(w, kat, wert, x, y)
   if kat == EVT_KEY and (wert == KEY_ROTARY_RIGHT or wert == KEY_ROTARY_LEFT) then
     if w.dialog then return true end
     local rechts = wert == KEY_ROTARY_RIGHT
-    if w.seite == 1 then
-      if rechts then w.seite = 2 end
+    if w.seite < 3 then                            -- Linie: Drehrad blättert 1 -> 2 -> 3, auf Seite 3 wählt es den Flug
+      w.seite = clamp(w.seite + (rechts and 1 or -1), 1, SEITEN)
     else
       local e = K.eintraege(w)
       local i = 0
       for k, r in ipairs(e) do if r[1] == w.wahl then i = k end end
       i = i + (rechts and 1 or -1)
       if i < 1 then
-        w.wahl, w.seite = nil, 1
+        w.wahl, w.seite = nil, 2
       else
         i = min(i, #e)
         w.wahl = e[i] and e[i][1] or nil
@@ -1697,7 +1702,7 @@ function K.ereignis(w, kat, wert, x, y)
       local hinein = (dx < 0 and w.seite < SEITEN) or (dx > 0 and w.seite > 1)
       if hinein then t.mein = true else t.ethos = true end
     end
-    if w.seite == 2 and not t.mein and not t.ethos and abs(dy) > SLOP and abs(dy) > abs(dx) then t.rollen = true end
+    if w.seite == 3 and not t.mein and not t.ethos and abs(dy) > SLOP and abs(dy) > abs(dx) then t.rollen = true end
     t.dx, t.dy = dx, dy
     if t.rollen then return true end
     return not t.ethos

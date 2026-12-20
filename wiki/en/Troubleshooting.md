@@ -7,7 +7,7 @@
 | What you see | Cause | What to do |
 |---|---|---|
 | Dashes everywhere, flight time 0:00 | No telemetry | Switch the model on. Check that the receiver is bound. |
-| One value shows a dash, the menu shows «---» | Sensor deleted or searched again in Ethos: Electric emptied the line | Menu › Find sensors › «Search». The search fills the empty lines again. |
+| One value shows a dash, the menu shows «---» | Sensor deleted or searched again in Ethos: Electric emptied the line | Menu › Find sensors automatically › «Search (empty only)». The search fills the empty lines again. |
 | «Set cell count» or «Cell count?» | No cell sensor and cell count 0 | Menu › Battery › set Cell count. |
 | Battery % is wrong | Wrong capacity or battery type, or pack plugged in under load | Check Menu › Battery. Plug the pack in before giving throttle. |
 | No «ARMED / MOTOR OFF» at the top, flights do not count | Motor switch not found | Menu › Switches › «Motor off at»: choose the position, e.g. SF↑. |

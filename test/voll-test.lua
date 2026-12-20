@@ -200,6 +200,7 @@ local KOPFE = {
   { "gemischt", 1, 2, 3, 10, 9, 7 },
 }
 local maxK, wo = 0, ""
+local maxWS = { 0, 0, 0 }                -- wakeup je Seite (Linie: Seite 2 Elektrik bereitet im wakeup vor)
 for _, f in ipairs({ { 800, 480 }, { 480, 272 } }) do
   W, H = f[1], f[2]
   for _, d in ipairs({ 2, 3 }) do
@@ -207,11 +208,12 @@ for _, f in ipairs({ { 800, 480 }, { 480, 272 } }) do
     for _, k in ipairs(KOPFE) do
       c.kp1, c.kp2, c.kp3, c.kf1, c.kf2, c.kf3 = k[2], k[3], k[4], k[5], k[6], k[7]
       c.sw1Name, c.sw2Name = "Schlepp", "Bremse"
-      for seite = 1, 2 do
+      for seite = 1, 3 do
         w.seite = seite
         for _ = 1, 12 do
           T = T + 0.2
-          messe(reg.wakeup, w)
+          local nw = messe(reg.wakeup, w)
+          if nw > maxWS[seite] then maxWS[seite] = nw end
           NR = (NR or 0) + 1   -- jedes Bild ein neuer langer Text: Kürzen nie gemerkt (schlimmster Fall, kopf.lua 0.10.1)
           w.v.sw1, w.v.sw2, w.phaseAnz = true, true, "STANDARD-FLUGPHASE LANG " .. NR
           local np = messe(reg.paint, w)
@@ -222,7 +224,8 @@ for _, f in ipairs({ { 800, 480 }, { 480, 272 } }) do
   end
 end
 w.seite = 1
-messung(string.format("paint mit Kopfleiste (4 Einstellungen, hell/dunkel, Seite 1/2, 800x480/480x272): höchstens %d (%s)", maxK, wo))
+messung(string.format("wakeup je Seite (Kopfleiste-Durchlauf): Seite 1 %d, Seite 2 %d, Seite 3 %d", maxWS[1], maxWS[2], maxWS[3]))
+messung(string.format("paint mit Kopfleiste (4 Einstellungen, hell/dunkel, Seite 1/2/3, 800x480/480x272): höchstens %d (%s)", maxK, wo))
 pruefe(maxK < 10000, "paint mit Kopfleiste < 10000 (" .. maxK .. ")")
 local a = {}
 for k in pairs(w.meld) do if w.meld[k].an then a[#a + 1] = k end end

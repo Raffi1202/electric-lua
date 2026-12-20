@@ -149,14 +149,42 @@ for _, name in ipairs(F.folge) do
 end
 local a = io.open(TMP .. "/daten/Last.txt.neu", "r")
 assert(a == nil, ".neu bleibt liegen")
--- 7 paint der Seite Flugliste mit voller Liste und offenem Flug (Vollbild 800 x 480, beide Designs)
+-- 7 paint der Seite 3 Flüge mit voller Liste und offenem Flug (Vollbild 800 x 480, beide Designs)
 local Z = assert(loadfile("zeichnen.lua"))()
-local S2 = assert(loadfile("seite2.lua"))()
+Z.LEER_VOLL = { { 3.3, 4.2 }, { 3.3, 4.35 }, { 2.8, 3.6 }, { 2.8, 4.2 }, { 1.0, 1.4 } }
+local S3 = assert(loadfile("seite3.lua"))()
 r.wahl, r.oben, r.ziele = r.liste[N][1], 0, {}
 for _, hell in ipairs({ false, true }) do
   Z.design(hell)
   local L = Z.layout(800, 480)
-  zaehle("paint Seite Flugliste " .. (hell and "hell" or "dunkel"), GRENZE, S2.zeichne, r, L, Z)
+  zaehle("paint Seite 3 Flüge " .. (hell and "hell" or "dunkel"), GRENZE, S3.zeichne, r, L, Z)
+end
+-- 8 Seite 2 Elektrik im schlimmsten Fall: 14 Zellen Antrieb, Akku 2 als eigener Akku mit 14 Zellen, BEC 1 und 2,
+-- alle Empfangssensoren (RX VFR, VFR und RSSI je Band), alle Werte gesetzt (Linie, 20.12.2026)
+local S2 = assert(loadfile("seite2.lua"))()
+local q = {}
+r.cfg.zellen, r.cfg.zellen2, r.cfg.z2modus, r.cfg.bec, r.cfg.bec2 = q, q, 2, q, q
+r.cfg.rxvfr, r.cfg.vfr, r.cfg.vfr2, r.cfg.rssi, r.cfg.rssi2 = q, q, q, q, q
+r.zn, r.zn2 = {}, {}
+for i = 1, 14 do r.zn[i], r.zn2[i] = 3.6 + i * 0.03, 3.5 + i * 0.03 end
+r.v = r.v or {}
+local v = r.v
+v.zFall, v.zellen, v.uGes, v.zDiff, v.zelleTief, v.proz = 2, 14, 52.3, 0.39, 3.61, 62
+v.u2, v.zellen2, v.proz2, v.zelle2 = 51.1, 14, 58, 3.53
+v.bec, v.bec2, v.becTief = 8.2, 8.1, 7.9
+v.rxvfr, v.vfr24, v.vfr900, v.rssi24, v.rssi900, v.rssi, v.zweiBand, v.rssiTief = 97, 96, 88, 78, 61, 78, true, 55
+r.st = { akku = 0, zelle = 1, diff = 0, akku2 = 0, zelle2 = 2, bec = 0, bec2 = 0, rxvfr = 0, vfr24 = 0, vfr900 = 1,
+  rssi24 = 0, rssi900 = 0 }
+r.g = r.g or {}
+r.g.zelleW, r.g.zelleA, r.g.zelle2W, r.g.zelle2A = 3.7, 3.5, 3.7, 3.5
+for _, f in ipairs({ { 800, 480 }, { 784, 316 }, { 480, 272 } }) do
+  for _, hell in ipairs({ false, true }) do
+    Z.design(hell)
+    local L = Z.layout(f[1], f[2])
+    zaehle("Seite 2 Elektrik vorbereiten " .. f[1] .. "x" .. f[2], GRENZE, S2.vorbereiten, r, Z, L)
+    r.ziele, r.nZiele = {}, 0
+    zaehle("paint Seite 2 Elektrik " .. f[1] .. "x" .. f[2] .. (hell and " hell" or " dunkel"), GRENZE, S2.zeichne, r, L, Z)
+  end
 end
 
 F.datei = ALT

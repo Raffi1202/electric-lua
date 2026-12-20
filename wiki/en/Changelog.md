@@ -4,7 +4,7 @@
 
 All changes are listed in [CHANGELOG.md](../../CHANGELOG.md). Versions:
 
-- Unreleased: one signal rule everywhere (VFR in %, without VFR RSSI in dB), VFR before RX VFR, VFR instead of RSSI only at setup and on «Search», deleted sensors empty their line, storage FORMAT 4 / Unveröffentlicht: eine Empfangsregel überall, VFR vor RX VFR, VFR statt RSSI nur beim Einrichten und bei «Suchen», gelöschte Sensoren leeren ihre Zeile, Speicherformat 4
+- 0.15.0 (20.12.2026): one line for all Lua scripts, new page 2 «Power», flights on page 3, page counter «1/3» can be tapped, menu group «Warnings»; one signal rule everywhere (VFR in %, without VFR RSSI in dB), VFR before RX VFR, VFR instead of RSSI only at setup and on «Search», deleted sensors empty their line, storage FORMAT 4 / einheitliche Linie aller Luas, neue Seite 2 «Elektrik», Flüge auf Seite 3, Seitenzähler «1/3» antippbar, Menügruppe «Warnungen»; eine Empfangsregel überall, VFR vor RX VFR, VFR statt RSSI nur beim Einrichten und bei «Suchen», gelöschte Sensoren leeren ihre Zeile, Speicherformat 4
 - 0.14.1 (5.12.2026): compact view: throttle bar beside the value, Studio notice next to an alarm / Kompaktansicht: Gas-Balken neben dem Wert, Studio-Hinweis neben einem Alarm
 - 0.14.0 (30.11.2026): selectable top bar / Kopfleiste wählbar
 - 0.13.0 (30.11.2026): top bar like all Lua scripts, message line, safe saving in steps / Kopfzeile wie alle Luas, Meldezeile, sicheres Speichern in Schritten

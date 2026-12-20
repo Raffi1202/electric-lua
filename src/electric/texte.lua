@@ -24,15 +24,21 @@ local TEXT = {
   zellenEinst = { "Zellenzahl einstellen", "Set cell count" },
   zellenKurz = { "Zellenzahl?", "Cell count?" },
   fluege = { "%s Flüge", "%s flights" }, flug1 = { "1 Flug", "1 flight" },
-  -- Seite 2
-  flug = { "FLUG %s", "FLIGHT %s" }, flugListe = { "FLÜGE", "FLIGHTS" }, fertig = { "%s fertig", "%s done" },
+  -- Seite 2 Elektrik
+  eAntrieb = { "ANTRIEB", "FLIGHT PACK" }, eAkku2 = { "AKKU 2", "PACK 2" }, e24 = { "2,4 GHz", "2.4 GHz" },
+  e900 = { "900 MHz", "900 MHz" },
+  -- Seite 3 Flüge
+  flug = { "FLUG %s", "FLIGHT %s" }, flugLaeuft = { "FLUG %s · LÄUFT", "FLIGHT %s · RUNNING" },
+  flugPause = { "FLUG %s · PAUSE", "FLIGHT %s · PAUSED" }, flugListe = { "FLÜGE", "FLIGHTS" }, fertig = { "%s fertig", "%s done" },
   laeuft = { "läuft", "running" }, pause = { "Pause", "paused" },
-  nr = { "Nr", "No" }, dauer = { "Dauer", "Time" }, maxM = { "Max m", "Max m" },
-  dFlugdauer = { "Flugdauer", "Duration" }, dVerbrauch = { "Verbrauch", "Used" }, dEnergie = { "Energie", "Energy" },
+  nr = { "Nr", "No" }, dauer = { "Dauer", "Duration" }, kVerbrauch = { "mAh", "mAh" }, kHoehe = { "Max m", "Max m" },
+  dVerbrauch = { "Verbrauch", "Used" }, dEnergie = { "Energie", "Energy" },
   dStrom = { "Max. Strom", "Max. current" }, dLeistung = { "Max. Leistung", "Max. power" },
   dTemp = { "Max. Reglertemp.", "Max. ESC temp" }, dZelle = { "Min. Zelle", "Min. cell" },
   dHoehe = { "Max. Höhe", "Max. altitude" }, dSpeed = { "Max. Speed", "Max. speed" },
   dAkku = { "Akku am Ende", "Battery at end" },
+  -- Kurztexte derselben 10 Werte für sehr kleine Fenster (Seite 3, einzeilig), Reihenfolge wie dort
+  dKurz = { "Dauer|Verbr.|Energie|Strom|Leist.|Temp.|Höhe|Speed|Zelle|Akku", "Time|Used|Energy|Amps|Power|Temp|Alt|Speed|Cell|Batt" },
   keineFluege = { "Noch keine Flüge", "No flights yet" }, antippen = { "Flug in der Liste antippen", "Tap a flight in the list" },
   zurueck = { "< ZURÜCK", "< BACK" }, flugLoeschen = { "FLUG %s LÖSCHEN", "DELETE FLIGHT %s" },
   flugLoeschen0 = { "FLUG LÖSCHEN", "DELETE FLIGHT" }, listeLoeschen = { "LISTE LÖSCHEN", "CLEAR LIST" },
@@ -51,8 +57,8 @@ local TEXT = {
   jaLoeschen = { "JA, LÖSCHEN", "YES, DELETE" },
   abbrechen = { "ABBRECHEN", "CANCEL" },
   -- Menü (Kopf)
-  mSuchen = { "Sensoren suchen (nur leere)", "Find sensors (empty only)" },
-  mKnopf = { "Suchen", "Search" },
+  mSuchen = { "Sensoren automatisch suchen", "Find sensors automatically" },
+  mKnopf = { "Suchen (nur leere)", "Search (empty only)" },
   mAuf0 = { "Kapazität auf 0", "Capacity to 0" }, mAuf0K = { "Auf 0", "To 0" },
   mNr = { "Flug Nr. zum Löschen", "Flight no. to delete" }, mLoeschen = { "Flug löschen", "Delete flight" },
   mLoeschenK = { "Löschen", "Delete" }, mListe = { "Ganze Liste löschen", "Delete whole list" },

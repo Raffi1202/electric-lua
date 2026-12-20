@@ -114,15 +114,26 @@ w.cfg.rssi, w.cfg.vfr = Q("rssi", 0xF101), Q("vfr", 0xF010, UNIT_PERCENT)
 werte.rssi, werte.vfr = 80, 97
 lauf(3)
 local voll, kompakt = zeichne(800, 480), zeichne(784, 316)
-pruefe(hatTeil(voll, "VFR 97  %") and hat(voll, "VFR") and hat(voll, "97 %"), "d) Vollbild mit VFR: Kachel «VFR 97  %», Kopf «VFR» «97 %»")
-pruefe(hatTeil(voll, "RSSI 80 dB"), "d) Vollbild mit VFR: RSSI klein darunter «RSSI 80 dB»")
+-- Linie (20.12.2026): Kachel EMPFANG mit «97 %» gross und der Art «VFR» in der Zusatzzeile, wie der Kopf «VFR» «97 %».
+-- Die Bänder und das RSSI daneben stehen auf Seite 2 Elektrik, nicht mehr in der Kachel.
+local function anzahl(l, t)
+  local n, i = 0, 1
+  while true do
+    local a, e = l:find(" | " .. t .. " | ", i, true)
+    if not a then return n end
+    n, i = n + 1, e - 2
+  end
+end
+-- ab Grösse 28 zeichnet Z.wert Zahl und Einheit getrennt (sichtbares Leerzeichen): Kachel «97» «%»
+pruefe(hat(voll, "97 %") and hatTeil(voll, " | 97 | % | ") and anzahl(voll, "VFR") >= 2, "d) Vollbild mit VFR: Kachel «97» «%» mit Zusatz «VFR», Kopf «VFR» «97 %»")
+pruefe(not hatTeil(voll, "  "), "d) Vollbild: nirgends zwei Leerzeichen vor der Einheit")
 pruefe(hat(kompakt, "VFR 97 %"), "d) Kompakt mit VFR: Leiste «VFR 97 %»")
 werte.vfr = nil
 w.cfg.vfr = nil
 lauf(3)
 voll, kompakt = zeichne(800, 480), zeichne(784, 316)
 pruefe(w.v.empT == "RSSI 80 dB", "d) ohne VFR: «RSSI 80 dB» (" .. tostring(w.v.empT) .. ")")
-pruefe(hatTeil(voll, "RSSI 80  dB") and hat(voll, "RSSI") and hat(voll, "80 dB"), "d) Vollbild ohne VFR: Kachel «RSSI 80  dB», Kopf «RSSI» «80 dB» (nicht «80 %»)")
+pruefe(hat(voll, "80 dB") and hatTeil(voll, " | 80 | dB | ") and anzahl(voll, "RSSI") >= 2, "d) Vollbild ohne VFR: Kachel «80 dB» mit Zusatz «RSSI», Kopf «RSSI» «80 dB» (nicht «80 %»)")
 pruefe(hat(kompakt, "RSSI 80 dB"), "d) Kompakt ohne VFR: Leiste «RSSI 80 dB»")
 pruefe(not hatTeil(voll, "80 %") and not hatTeil(kompakt, "80 %"), "d) RSSI erscheint nirgends als Prozent")
 w.v.dbm = nil

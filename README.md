@@ -26,10 +26,12 @@ Display, menu and voice are in German and English.
 - **Battery %:** from the ESC or calculated from resting voltage and used mAh.
 - **Limits:** two per value (warning orange, alarm red with tone and announcement).
 - **Switches:** announcement on SG↓, «motor off» on SF↑.
+- **Three pages:** 1 display, 2 power (batteries with one bar per cell, BEC, signal per band), 3 flights. Swipe, rotary encoder or tap the page counter.
 - **Flight list:** the last 20 flights, each one can be deleted.
 - **Sensors** are assigned automatically on first start. What you choose by hand stays.
 - **Lua-Studio:** a settings file per model from the PC app Lua-Studio designs the display freely (boxes with number,
   gauge, bar, graph or status, own colours; symbols removed from 0.8.0) and sets settings and limits. Without this file everything works as before.
+- **New in 0.15.0:** one line for all Lua scripts (same grid, tiles and gauges), new page 2 «Power», flights on page 3, page counter «1/3» can be tapped; menu group «Warnings», «Fields and scales», «Find sensors automatically» › «Search (empty only)».
 - **New in 0.14.0:** selectable top bar (up to 3 pills and 3 fields, e.g. VFR, signal bars, flight time, clock, radio battery) in the widget menu › Display; page counter always on the right.
 - **New in 0.13.0:** same top bar as all Lua scripts (status pills, signal, page counter), alarm and warning reason in its own line under it; loading and saving in small steps and safely.
 - **New in 0.12.0:** look like Ethos 26.2 (page and tile colours, accent colour instead of blue), alarm reason in plain text in the red top bar, «MIN» instead of «LOW», new menu order (Flight right after Battery).
@@ -46,7 +48,7 @@ Display, menu and voice are in German and English.
 
 ## Quick start
 
-1. Download `Electric-0.14.1.zip` from the latest **release**.
+1. Download `Electric-0.15.0.zip` from the latest **release**.
 2. Connect the radio by USB, choose **Ethos Suite** on the radio and open the **FrSky Suite** on the computer.
 3. Suite › **Lua library** › **Install from local ZIP** › choose the ZIP. Then restart the radio.
 4. Model › Screens › **+** › layout **Full screen** (or with bars) › tap the field › widget **Electric**.
@@ -56,7 +58,7 @@ Without the Suite it also works via USB storage or SD card (manual chapter 2). S
 
 **Install from the source code:** copy the folder `src/electric` from this repository to the SD card as `scripts/electric`, restart the radio, then choose the widget **Electric** (step 4 above).
 
-**Signal (receiver) rule:** the search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB («VFR 97 %», «RSSI 80 dB» in the signal field, the compact bar and the top bar). During setup and on «Search», Electric takes VFR instead of an RSSI set by the search; during operation the source never changes. The background search only fills empty fields and never replaces an assigned source. Sources you choose by hand in the menu stay as you set them. The sensor lines accept only telemetry sensors; if you pick anything else (e.g. «Special › 0»), the line becomes empty. A sensor deleted in Ethos counts as «no value» at once (no announcement, no alarm).
+**Signal (receiver) rule:** the search takes VFR (0xF010) first, then RX VFR (0xF011), otherwise RSSI. The display shows VFR in %; without VFR it shows RSSI in dB («VFR 97 %», «RSSI 80 dB» in the compact bar and the top bar; the signal field shows «97 %» with «VFR» below it). During setup and on «Search (empty only)», Electric takes VFR instead of an RSSI set by the search; during operation the source never changes. The background search only fills empty fields and never replaces an assigned source. Sources you choose by hand in the menu stay as you set them. The sensor lines accept only telemetry sensors; if you pick anything else (e.g. «Special › 0»), the line becomes empty. A sensor deleted in Ethos counts as «no value» at once (no announcement, no alarm).
 
 ## Tests
 

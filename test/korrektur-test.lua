@@ -204,9 +204,10 @@ w.cfg.speed = Q("speed", 0x0A00)
 werte.speed = 120
 lauf(3)
 local x18 = zeichne(480, 320)
-pruefe(hatTeil(x18, "120 km/h"), "B10) 480 x 320: «120 km/h» mit Einheit")
+-- Linie: ab Grösse 28 Zahl und Einheit getrennt gezeichnet (sichtbares Leerzeichen)
+pruefe(hatTeil(x18, "| 120 | km/h |"), "B10) 480 x 320: «120» «km/h» mit Einheit")
 local x800 = zeichne(800, 480)
-pruefe(hatTeil(x800, "120  km/h"), "B10) 800 x 480 unverändert «120  km/h»")
+pruefe(hatTeil(x800, "| 120 | km/h |"), "B10) 800 x 480 «120» «km/h»")
 
 -- B6) Zeilen für Messwerte nehmen nur Telemetriesensoren; Schalter und Gas bleiben frei wählbar
 local F = assert(loadfile("felder.lua"))()

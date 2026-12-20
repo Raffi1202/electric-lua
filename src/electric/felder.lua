@@ -107,6 +107,13 @@ M.gruppen = {
     { "zelle2W", "z", { "Zelle Akku 2 Warnung unter", "Cell battery 2 warning below" }, nil, 0, 450, 2, " V" },
     { "zelle2A", "z", { "Zelle Akku 2 Alarm unter", "Cell battery 2 alarm below" }, nil, 0, 450, 2, " V" },
   } },
+  { { "Warnungen", "Warnings" }, {   -- Linie 20.12.2026: aus «Ansagen» (Anzeige-Reihenfolge, Speicher unverändert)
+    { "ansage", "b", { "Alarme ansagen", "Announce alarms" }, true },
+    { "warnAnsage", "b", { "Warnung auch ansagen", "Announce warnings too" }, false },
+    { "wdh", "z", { "Alarm wiederholen alle", "Repeat alarm every" }, 10, 3, 300, 0, " s" },
+    { "ton", "b", { "Ton bei Alarm", "Tone on alarm" }, true },
+    { "vibration", "b", { "Vibration bei Alarm", "Vibration on alarm" }, false },
+  } },
   -- Je Grenzwert-Alarm: kommt er auch, wenn der Schalter «Motor aus bei» aktiv ist? Standard ja (Regel «Alarme trotz
   -- Motor-aus-Schalter», Ergänzung 21.11.2026). Aus = dieser Alarm schweigt nur, solange der Motor aus ist.
   { { "Alarm auch bei Motor aus", "Alarm also with motor off" }, {
@@ -130,9 +137,6 @@ M.gruppen = {
     { "sw2Name", "t", { "Schalter 2 Name", "Switch 2 name" }, "SCHALTER 2" },
   } },
   { { "Ansagen", "Announcements" }, {
-    { "ansage", "b", { "Alarme ansagen", "Announce alarms" }, true },
-    { "warnAnsage", "b", { "Warnung auch ansagen", "Announce warnings too" }, false },
-    { "wdh", "z", { "Alarm wiederholen alle", "Repeat alarm every" }, 10, 3, 300, 0, " s" },
     { "schritt", "w", { "Akku % ansagen alle", "Announce battery % every" }, 10,
       { { { "aus", "off" }, 0 }, { "5 %", 5 }, { "10 %", 10 }, { "20 %", 20 } } },
     { "motorAus", "b", { "«Motor aus» ansagen", "Announce «motor off»" }, true },
@@ -140,10 +144,8 @@ M.gruppen = {
     { "sgZeit", "b", { "Ansage: Flugzeit", "Announce: flight time" }, true },
     { "sgHoehe", "b", { "Ansage: Höhe", "Announce: altitude" }, false },
     { "sgMah", "b", { "Ansage: Verbraucht", "Announce: used" }, false },
-    { "ton", "b", { "Ton bei Alarm", "Tone on alarm" }, true },
-    { "vibration", "b", { "Vibration bei Alarm", "Vibration on alarm" }, false },
   } },
-  { { "Felder", "Fields" }, {
+  { { "Felder und Skalen", "Fields and scales" }, {   -- Linie: früher «Felder»
     { "t1", "w", { "Tacho 1", "Gauge 1" }, 1, INHALT },
     { "t2", "w", { "Tacho 2", "Gauge 2" }, 2, INHALT },
     { "t3", "w", { "Tacho 3", "Gauge 3" }, 3, INHALT },
@@ -255,7 +257,7 @@ function M.studioEinstellung(name)
     for gi, g in ipairs(M.gruppen) do
       local gname = type(g[1]) == "table" and g[1][1] or g[1]
       -- «Alarm auch bei Motor aus» kommt wie die Grenzwerte über «grenzen» (Feld beiMotorAus), nicht über «einstellungen»
-      if gname ~= "Sensoren" and gname ~= "Felder" and gname:sub(1, 10) ~= "Grenzwerte" and gname:sub(1, 5) ~= "Alarm" then
+      if gname ~= "Sensoren" and gname:sub(1, 6) ~= "Felder" and gname:sub(1, 10) ~= "Grenzwerte" and gname:sub(1, 5) ~= "Alarm" then
         for _, f in ipairs(g[2]) do
           if f[2] ~= "q" then STUDIO_GRUPPE[f[1]] = true end
         end

@@ -27,6 +27,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
 - **Akku %:** vom Regler oder aus Ruhespannung und verbrauchten mAh gerechnet.
 - **Grenzwerte:** zwei je Wert (Warnung orange, Alarm rot mit Ton und Ansage).
 - **Schalter:** Ansage auf SG↓, «Motor aus» auf SF↑.
+- **Drei Seiten:** 1 Anzeige, 2 Elektrik (Akkus mit Balken je Zelle, BEC, Empfang je Band), 3 Flüge. Blättern mit Wischen, Drehrad oder Antippen des Seitenzählers.
 - **Flugliste:** die letzten 20 Flüge, einzeln löschbar.
 - **Sensoren** werden beim ersten Start automatisch zugewiesen. Was du von Hand wählst, bleibt.
 - **Lua-Studio (neu in 0.3.0):** Eine Einstellungsdatei je Modell aus dem PC-Programm Lua-Studio gestaltet die
@@ -34,6 +35,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
   Grenzwerte. Ohne diese Datei läuft alles wie bisher.
 - **Schmuck (neu in 0.4.0, Lua-Studio-Format 2):** frei platzierte Texte, Linien und Rahmen. Symbole sind ab 0.8.0
   entfernt (ältere Dateien mit Symbolen laufen weiter, die Symbole werden still überlesen). Format-1-Dateien laufen unverändert.
+- **Neu in 0.15.0:** einheitliche Linie aller Luas (gleiches Raster, Kacheln und Tachos), neue Seite 2 «Elektrik», Flüge auf Seite 3, Seitenzähler «1/3» antippbar; Menügruppe «Warnungen», «Felder und Skalen», «Sensoren automatisch suchen» › «Suchen (nur leere)».
 - **Neu in 0.14.0:** Kopfleiste wählbar (bis 3 Pillen und 3 Felder, z. B. VFR, Empfangsbalken, Flugzeit, Uhrzeit, Senderakku) im Widget-Menü › Anzeige; Seitenzähler immer rechts.
 - **Neu in 0.13.0:** gleiche Kopfzeile wie alle Luas (Zustands-Pillen, Empfang, Seitenzähler), Grund von Alarm und Warnung in einer eigenen Zeile darunter; Laden und Speichern in kleinen Schritten und sicher.
 - **Neu in 0.12.0:** Erscheinungsbild wie Ethos 26.2 (Farben der Seite und Kacheln, Akzentfarbe statt Blau), Alarmgrund im Klartext im roten Kopf, «MIN» statt «TIEF», neue Menüfolge (Flug direkt nach Akku).
@@ -51,7 +53,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
 
 ## Schnellstart in 5 Schritten
 
-1. `Electric-0.14.1.zip` aus dem neusten **Release** herunterladen (rechts auf der Repo-Seite unter «Releases»).
+1. `Electric-0.15.0.zip` aus dem neusten **Release** herunterladen (rechts auf der Repo-Seite unter «Releases»).
 2. Sender per USB anschliessen, am Sender **Ethos Suite** wählen, am Computer die **FrSky Suite** öffnen.
 3. Suite › **Lua-Bibliothek** › **Von lokaler ZIP installieren** › die ZIP wählen. Danach den Sender neu starten.
 4. Modell › Bildschirme › **+** › Layout **Vollbild** (oder mit Leisten) › ins Feld tippen › Widget **Electric**.
@@ -62,7 +64,7 @@ Einstellungen, Flüge und Zähler erhalten.
 
 **Installation aus dem Quellcode:** Den Ordner `src/electric` dieses Repositorys auf die SD-Karte nach `scripts/electric` kopieren, den Sender neu starten und das Widget **Electric** wählen (Schritt 4 oben).
 
-**Empfangsregel:** Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Die Anzeige ist VFR in %, ohne VFR RSSI in dB («VFR 97 %», «RSSI 80 dB» im Feld Empfang, in der Kompaktleiste und in der Kopfleiste). Beim Einrichten und bei «Suchen» nimmt Electric VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie. Die Hintergrundsuche füllt nur leere Felder und ersetzt nie eine belegte Quelle. Von Hand im Menü gewählte Quellen bleiben, wie du sie gewählt hast. Die Sensorzeilen nehmen nur Telemetriesensoren; wählst du etwas anderes (z. B. «Special › 0»), wird die Zeile leer. Ein in Ethos gelöschter Sensor gilt sofort als «kein Wert» (keine Ansage, kein Alarm).
+**Empfangsregel:** Die Suche nimmt zuerst VFR (0xF010), dann RX VFR (0xF011), sonst RSSI. Die Anzeige ist VFR in %, ohne VFR RSSI in dB («VFR 97 %», «RSSI 80 dB» in der Kompaktleiste und in der Kopfleiste; das Feld Empfang zeigt «97 %» und darunter «VFR»). Beim Einrichten und bei «Suchen (nur leere)» nimmt Electric VFR statt eines von der Suche gesetzten RSSI; im Betrieb wechselt die Quelle nie. Die Hintergrundsuche füllt nur leere Felder und ersetzt nie eine belegte Quelle. Von Hand im Menü gewählte Quellen bleiben, wie du sie gewählt hast. Die Sensorzeilen nehmen nur Telemetriesensoren; wählst du etwas anderes (z. B. «Special › 0»), wird die Zeile leer. Ein in Ethos gelöschter Sensor gilt sofort als «kein Wert» (keine Ansage, kein Alarm).
 
 ## Anleitung
 
@@ -85,8 +87,8 @@ Einstellungen, Flüge und Zähler erhalten.
 
 **Bekannte Grenzen:**
 - Kompaktansicht (neu in 0.2.0): Fenstergrössen 784 × 316 (X20, X18RS), 630 × 258 (X14), 472 × 210 (X18, Twin X Lite).
-- Nach «Alle Sensoren löschen» und neuer Suche in Ethos zeigen die Felder 0, auch nach «Suchen» im Widget. Umweg:
-  Modell neu laden (anderes Modell wählen und zurück), dann im Widget-Menü «Suchen».
+- Nach «Alle Sensoren löschen» und neuer Suche in Ethos zeigen die Felder 0, auch nach «Suchen (nur leere)» im Widget. Umweg:
+  Modell neu laden (anderes Modell wählen und zurück), dann im Widget-Menü «Suchen (nur leere)».
 - Der Lua-Speicher liegt bei rund 133 KB. Mit vielen anderen Lua-Widgets auf dem Sender kann er knapp werden.
 
 ## Wo liegt was

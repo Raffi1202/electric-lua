@@ -38,13 +38,33 @@ local function farbeVon(q, st, x, C)
   return rgb(q.farbe, C.hblau)
 end
 
+-- Linie: Kachel Radius 8, Rand 1 px, bei Alarm 3 px; Hintergrund aus der Studio-Datei
 local function kachel(Z, L, q, st, C)             -- 0.11.2: C = Tabelle des Platzes (zeichnePlatz wählt sie einmal)
   local s = L.s
   local rand = st == 2 and rgb(q.farbeAlarm, C.rot) or C.rand
-  local r = floor(6 * s)
-  Z.rund(q.x, q.y, q.b, q.h, r, rand)
-  local d = st == 2 and max(2, floor(3 * s)) or max(1, floor(1.5 * s))
+  Z.rund(q.x, q.y, q.b, q.h, floor(8 * s), rand)
+  local d = st == 2 and max(2, floor(3 * s + 0.5)) or 1
   Z.innen(q.x, q.y, q.b, q.h, d, rgb(q.hintergrund, C.kachel))   -- 0.12.2: ohne Kreise (Befehlsgrenze)
+end
+
+-- Linie, Entscheid 2 A: Balken links (Kachel) bzw. Streifen oben (Ring) in der Zustandsfarbe, wenn der Wert
+-- überwacht wird, sonst in Akzent
+local function balkenLinks(Z, L, q, st, C)
+  local s = L.s
+  local f = st and Z.stufenFarbe(st, C.gruen) or C.akzent
+  if L.kompakt then Z.rechteck(q.x + 3 * s, q.y + 8 * s, max(2, floor(3 * s + 0.5)), q.h - 16 * s, f)
+  else Z.rechteck(q.x + 4 * s, q.y + 10 * s, max(2, floor(4 * s + 0.5)), q.h - 20 * s, f) end
+end
+
+-- Ring nur in den zwei Grössen der Linie (Aussenradius 66 / Strich 12 oder 48 / 9). Rückgabe: Radius, Strich,
+-- Raum oben und unten; nil = keine passt (der Platz zeigt den Wert dann als Zahl)
+local function ringGroesse(L, b, h)
+  local s = L.s
+  for _, r in ipairs({ { 66, 12, 32, 28 }, { 48, 9, 24, 22 } }) do
+    local ra = r[1] * s
+    if h - (r[3] + r[4]) * s >= ra * 1.71 and b >= 2 * ra + 12 * s then return ra, r[2] * s, r[3] * s, r[4] * s end
+  end
+  return nil
 end
 
 local function zusatzText(w, q, Z, dez, eh)
@@ -65,17 +85,17 @@ local function imTitel(titel, eh)
   return (" " .. titel .. " "):find("[%s%(%[]" .. e .. "[%s%)%]%%]") ~= nil
 end
 
--- 0.7.3: die reservierte Flüge-Taste im Vollbild 800 × 480 (x 8–240, y 432–472) überdeckt keinen Platz: Platz kürzen.
+-- 0.7.3: die reservierte Flüge-Taste im Vollbild 800 × 480 überdeckt keinen Platz: Platz kürzen. Linie: Zählertaste
+-- x 6–198, y 434–474 (früher x 8–240, y 432–472).
 -- 0.13.0: eigene Funktion, damit Vorbereiten (wakeup) und Zeichnen denselben Platz verwenden.
 local function kurz(L, q)
-  -- 0.7.3: die reservierte Flüge-Taste im Vollbild 800 × 480 (x 8–240, y 432–472) überdeckt keinen Platz: Platz kürzen
-  if L.W == 800 and L.H == 480 and q.x < 240 and q.y + q.h > 428 and q.x + q.b > 8 then
+  if L.W == 800 and L.H == 480 and q.x < 198 and q.y + q.h > 428 and q.x + q.b > 6 then
     local k = q.kurzQ
     if k == nil then
       k = {}
       for n, v in pairs(q) do k[n] = v end
       if q.y < 428 - 30 then k.h = 428 - q.y
-      elseif q.x + q.b > 284 then k.b, k.x = q.x + q.b - 248, 248 end
+      elseif q.x + q.b > 240 then k.b, k.x = q.x + q.b - 204, 204 end
       if k.roh then
         local r = {}
         for n, v in pairs(k.roh) do r[n] = v end
@@ -108,10 +128,12 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     return
   end
   local x, dez, st, fg, tf, fehlt, wert, zt, anteil = k.x, k.dez, k.st, k.fg, k.tf, k.fehlt, k.wert, k.zt, k.an
+  local d = q.darst
+  if d == "ring" and not k.ra then d = "zahl" end        -- Linie: passt keine der zwei Ringgrössen, als Zahl
   kachel(Z, L, q, st, C)
+  if d ~= "ring" and d ~= "balken_s" then balkenLinks(Z, L, q, st, C) end
   local titel, th, pad, tx, tb, tcx, lo, hi, gth = k.titel, k.th, k.pad, k.tx, k.tb, k.tcx, k.lo, k.hi, k.gth
   local eh = k.e2
-  local d = q.darst
 
   if d == "status" then
     Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gth, C.titel, LEFT, tb)
@@ -122,17 +144,26 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     Z.wert(L, x0 + b / 2, y0 + (h + th) / 2 + pad / 2, t, gr(L, min(h * 0.4, 34)), f, CENTERED, b - 2 * pad, true)
 
   elseif d == "ring" then
-    Z.text(L, tcx, y0 + pad + th / 2, titel, gth, st == 2 and C.titelAlarm or C.titel, CENTERED, tb)
-    local zh = zt and th or 0
-    local r = min(b * 0.42, (h - th - zh - 3 * pad) * 0.5)
-    local cx, cy = x0 + b / 2, y0 + pad + th + pad + r
-    local ri = max(2, r - max(4, r * 0.22))
-    Z.bogen(cx, cy, ri, r, 225, 495, C.spur)
-    if anteil and anteil > 0 then Z.bogen(cx, cy, ri, r, 225, 225 + anteil * 270, fg) end
+    -- Linie: feste Ringgrösse (berechne), Titel mittig oben, Zahl 42/34 (kleiner Ring 24/20), Einheit 9 darunter,
+    -- Zusatz mittig unten, Streifen oben nach Entscheid 2
+    local s = L.s
+    local ra, sw, ob, un = k.ra, k.sw, k.rob, k.run
+    local gross = ra > 60 * s
+    Z.rechteck(x0 + 10 * s, y0 + 3 * s, b - 20 * s, max(2, floor((gross and 4 or 3) * s + 0.5)), st and Z.stufenFarbe(st, C.gruen) or C.akzent)
+    Z.text(L, x0 + b / 2, y0 + (gross and 19 or 14) * s, titel, gross and 14 or 12, st == 2 and C.titelAlarm or C.titel, CENTERED, b - 16 * s)
+    local cx = x0 + b / 2
+    local cy = y0 + ob + ra + (h - ob - un - ra * 1.71) / 2
+    Z.bogen(cx, cy, ra - sw, ra, 225, 495, C.spur)
+    if anteil and anteil > 0 then Z.bogen(cx, cy, ra - sw, ra, 225, 225 + anteil * 270, fg) end
     local zahl = fehlt and "---" or (x ~= nil and (q.s == "flugzeit" and Z.zeit(x) or Z.zahl(x, dez)) or nil)
-    Z.wert(L, cx, cy - r * 0.08, zahl, gr(L, r * 0.62), st and st > 0 and tf or C.weiss, CENTERED, 2 * ri - 4, true)
-    if eh ~= "" and q.s ~= "flugzeit" then Z.text(L, cx, cy + r * 0.38, eh, gr(L, max(8, r * 0.2)), C.titel, CENTERED, 2 * ri - 4, true) end
-    if zt then Z.text(L, cx, y0 + h - pad - th / 2, zt, gth, C.gelb, CENTERED, b - 2 * pad, true) end
+    local lang = zahl and #zahl > 3
+    local zg = gross and (lang and 34 or 42) or (lang and 20 or 24)
+    local vy = cy - 4 * s
+    local _, hw = Z.wert(L, cx, vy, zahl, zg, st and st > 0 and tf or C.weiss, CENTERED, 2 * (ra - sw) - 6 * s, true)
+    if eh ~= "" and q.s ~= "flugzeit" then
+      Z.text(L, cx, vy + max(hw or 0, 16 * s) / 2 + (gross and 9 or 7) * s, eh, 9, C.titel, CENTERED, 2 * (ra - sw) - 10 * s)
+    end
+    if zt then Z.text(L, cx, y0 + h - (gross and 16 or 12) * s, zt, gross and 12 or 10, C.titel, CENTERED, b - 16 * s) end
 
   elseif d == "balken_w" then
     Z.text(L, x0 + tx, y0 + pad + th / 2, titel, gth, C.titel, LEFT, max(8, b * 0.5 - (tx - pad)))
@@ -196,7 +227,7 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
   end
 
   -- antippbar wie im eingebauten Standard
-  if q.w == "lua:fluege" then Z.ziel(w, "seite2", x0, y0, b, h)
+  if q.w == "lua:fluege" then Z.ziel(w, "fluege", x0, y0, b, h)
   elseif q.w == "lua:verbraucht" then Z.ziel(w, "auf0", x0, y0, b, h) end
 end
 
@@ -228,7 +259,7 @@ local function berechne(w, L, q, ST)
     ein, amWert = SY.platz(r)                         -- 0.8.0: ohne Symbole, nur noch «Einheit am Wert ja/nein»
     if not amWert or zeitOderStatus or (eh ~= "" and imTitel(titel, eh)) then eh = "" end
   end
-  local tx = max(pad, ein)                              -- Titel links: Abstand vom Rand des Platzes
+  local tx = max(floor((L.kompakt and 12 or 16) * L.s), ein)   -- Titel links: rechts vom Balken links (Linie)
   local tb = max(8, b - tx - pad)                       -- Titel links: verfügbare Breite (nie negativ)
   local tcx = x0 + (tx + b - pad) / 2                   -- Titel mittig: Mitte der freien Breite
   local lo = q.min or (q.art == "lua" and ST.WERTE[q.s][4]) or 0
@@ -236,6 +267,7 @@ local function berechne(w, L, q, ST)
   if hi <= lo then hi = lo + 1 end
 
   k.titel, k.th, k.pad, k.e2, k.tx, k.tb, k.tcx, k.lo, k.hi, k.gth = titel, th, pad, eh, tx, tb, tcx, lo, hi, gr(L, th)
+  if q.darst == "ring" then k.ra, k.sw, k.rob, k.run = ringGroesse(L, b, h) end
   q.kc = k
 end
 
@@ -302,13 +334,8 @@ function A.zeichne(w, L, Z, ans, ST)
       if k and k.h < q.h and k.x + k.b > r then r = k.x + k.b end
     end
     if r > 0 then Z.rechteck(0, 428, r + 2, 52, C.bg) end
-    local g, fh = 8, 40
-    local x, y, b = g, L.H - g - fh, 232
-    Z.kachel(L, x, y, b, fh)
     local n = w.dauer.fluege or 0
-    local t = n == 1 and T.flug1 or string.format(T.fluege, string.format("%.0f", n))
-    Z.text(L, x + b / 2, y + fh / 2, t, 16, C.weiss, CENTERED, b - 12, true)
-    Z.ziel(w, "seite2", x, y, b, fh)
+    Z.zaehler(w, L, 6, 434, 192, 40, n == 1 and T.flug1 or string.format(T.fluege, string.format("%.0f", n)), "fluege")
   end
   if SY and SY.nochZuZeichnen() and lcd.invalidate then lcd.invalidate() end   -- Schmuck-Texte für das nächste Bild
 end

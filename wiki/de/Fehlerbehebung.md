@@ -7,7 +7,7 @@
 | Was du siehst | Ursache | Was du tust |
 |---|---|---|
 | Überall Striche, Flugzeit 0:00 | Keine Telemetrie | Modell einschalten. Prüfen, ob der Empfänger verbunden ist. |
-| Ein Wert zeigt einen Strich, im Menü steht «---» | Sensor in Ethos gelöscht oder neu gesucht: Electric hat die Zeile geleert | Menü › Sensoren suchen › «Suchen». Die Suche füllt die leeren Zeilen wieder. |
+| Ein Wert zeigt einen Strich, im Menü steht «---» | Sensor in Ethos gelöscht oder neu gesucht: Electric hat die Zeile geleert | Menü › Sensoren automatisch suchen › «Suchen (nur leere)». Die Suche füllt die leeren Zeilen wieder. |
 | «Zellenzahl einstellen» bzw. «Zellenzahl?» | Kein Zellensensor und Zellenzahl auf 0 | Menü › Akku › Zellenzahl einstellen. |
 | Akku % stimmt nicht | Falsche Kapazität oder Akkuart, oder Akku unter Last angesteckt | Menü › Akku kontrollieren. Den Akku anstecken, bevor du Gas gibst. |
 | Kein «SCHARF / MOTOR AUS» oben, Flüge zählen nicht | Motorschalter nicht gefunden | Menü › Schalter › «Motor aus bei» die Stellung wählen, z. B. SF↑. |

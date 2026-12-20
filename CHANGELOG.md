@@ -3,8 +3,24 @@
 The version number is in `src/electric/main.lua` (`local VERSION`). It is the same in the manual, the Suite package and here.
 The top section appears in the FrSky Suite as version note. From 0.5.0 on in English; older entries in German.
 
-## Unreleased (Unveröffentlicht)
+## 0.15.0 (20 Dec 2026, stable release)
 
+- One line for all Lua scripts (new shared drawing module `linie.lua`): same grid, tiles, gauges, bars, buttons and
+  colours in full screen and compact view. Gauges have two fixed ring sizes (if there is no room: number only), tiles
+  have a bar on the left in the state colour, one space before units. The signal field shows the value large
+  («98 %») and the type (VFR, RSSI or LQ) small below it.
+- Three pages: 1 main display, 2 «Power» (new), 3 «Flights» (was page 2). Page 2 shows the flight pack (one bar per
+  cell with a cell sensor, otherwise battery %; Δ and MIN), pack 2 as own battery, BEC (receiver battery 2 small, MIN)
+  and the signal (total, 2.4 GHz and 900 MHz, RSSI small beside VFR); only lines with a sensor. Also in the compact view.
+- Flights page: values of the selected flight on the left, list on the right, the current flight with an accent
+  border; after a flight the finished flight is selected. Values without a sensor are left out.
+- Page counter «1/3» can be tapped (next page, full screen only). Rotary encoder 1 → 2 → 3, on page 3 it selects the
+  flight (before the first flight back to page 2). The flights button and the field FLIGHTS open page 3.
+- Menu: new group «Warnings» (announce alarms, announce warnings too, repeat alarm, tone, vibration; before in
+  «Announcements»), «Fields» is now «Fields and scales», line «Find sensors automatically» with the button «Search
+  (empty only)». Stored settings unchanged: update from 0.14.1 keeps all settings, sensors and flights.
+- Tests adapted to the three pages (`last-test`, `voll-test`, `empfang-test`, `korrektur-test`), new simulator runs
+  15, 28, 29 and 37 for the pictures of page 2. Docs: manual, wiki and README for the pages and the menu.
 - Live test fixes: a deleted telemetry sensor (name «---», value 0) counts as «no value» at once, no more false
   announcements, alarms or tones («Battery 0 %», «Signal 0 %») before the line is emptied; max/min values of an emptied
   line are reset. After an alarm ends, the message stays 3 s on the display but there is no tone, announcement or
@@ -16,9 +32,9 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
 - Tests: new `test/korrektur-test.lua`; test notes (Lua 5.4 or 5.5), simulator guide (RSSI sensor, decimals).
 - Deleted sensor: detected by name «---» and missing AppID (no category check; Ethos reports category 0 after deleting). VFR permission is checked per band (band 1 no longer falls back to the RSSI field of band 2).
 - Signal display, one rule everywhere: with VFR the display shows «VFR 97 %», without VFR «RSSI 80 dB» (dBm sensors:
-  «RSSI -85 dBm»), in the signal field, the compact bar and the top bar (field «VFR» falls back to RSSI in dB, field
-  «RSSI» now shows dB instead of a percent sign). The field title stays «Signal».
-- The signal field shows VFR large and RSSI small below it (two bands: both bands, as before).
+  «RSSI -85 dBm»), in the compact bar and the top bar (header field «VFR» falls back to RSSI in dB, header field
+  «RSSI» now shows dB instead of a percent sign); the signal field shows the same value and type. The field title
+  stays «Signal».
 - VFR source order: VFR 0xF010 (the better band) first, then RX VFR 0xF011; RSSI only without VFR. Alarm, warning and
   colour all use the displayed value with the same limits: a value drawn red is also announced. With only RX VFR the
   VFR warning limit applies to it as well; with VFR the RSSI limits are not used. Menu text «RX VFR alarm below» is now

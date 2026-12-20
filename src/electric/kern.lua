@@ -1362,7 +1362,10 @@ function K.wecke(w)
       else                                                       -- 6 schreiben, 9 vorher fehlgeschlagen
         local okS, erfolg = false, false
         if s == 6 and Fs and w.schreibT then okS, erfolg = pcall(Fs.schreibeText, w.schreibT) end
-        if okS and erfolg then w.formatAlt = nil end            -- Datei im neuen Aufbau steht: Widget-Speicher FORMAT 5
+        if okS and erfolg and w.formatAlt then                   -- Datei im neuen Aufbau steht: Widget-Speicher FORMAT 5,
+          w.formatAlt = nil                                      -- Ethos soll das Modell bald speichern (wie Glider)
+          if model and model.dirty then pcall(model.dirty) end
+        end
         w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
         if not (okS and erfolg) then
           if not w.dateiFehler then print(tostring(w.name) .. ": Fehler: Datei konnte nicht geschrieben werden") end

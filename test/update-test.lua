@@ -52,7 +52,8 @@ io.open = function(_, modus)
   local pos = 1
   return { read = function(_, n) local s = DATEI:sub(pos, pos + n - 1) pos = pos + n return s end, close = function() end }
 end
-model = { path = function() return "models/test.bin" end, name = function() return "TEST" end }
+local DIRTY = 0                                    -- Aufrufe von model.dirty (Ethos soll das Modell speichern)
+model = { path = function() return "models/test.bin" end, name = function() return "TEST" end, dirty = function() DIRTY = DIRTY + 1 end }
 
 local F = assert(loadfile(ordner .. "/felder.lua"))()
 local q = F.ALT                                    -- Reihenfolge der Quellen bis FORMAT 4
@@ -94,7 +95,8 @@ for fmt = 1, 4 do
   F.schreibe(w)
   pruef(SPEICHER[1] == fmt and #SPEICHER == vorher, "Format " .. fmt .. ": vor dem Dateischreiben nicht das bisherige Format (" .. tostring(SPEICHER[1]) .. ", " .. #SPEICHER .. " Werte)")
   SPERRE = true
-  pruef(not F.schreibeDatei(w) and w.formatAlt == fmt, "Format " .. fmt .. ": gesperrte Datei gilt als geschrieben")
+  DIRTY = 0
+  pruef(not F.schreibeDatei(w) and w.formatAlt == fmt and DIRTY == 0, "Format " .. fmt .. ": gesperrte Datei gilt als geschrieben (oder model.dirty)")
   SPERRE = false
   SPEICHER, LESE = {}, 0
   F.schreibe(w)
@@ -107,6 +109,8 @@ for fmt = 1, 4 do
   -- Datei gelingt: ab jetzt FORMAT 5 (nur Sensoren), Kanäle und Schalter in der Datei
   pruef(F.schreibeDatei(w), "Format " .. fmt .. ": Datei nicht geschrieben")
   pruef(w.formatAlt == nil, "Format " .. fmt .. ": nach geschriebener Datei noch altes Format")
+  F.schreibeDatei(w)                               -- zweites Schreiben: kein weiteres model.dirty
+  pruef(DIRTY == 1, "Format " .. fmt .. ": nach dem ersten Dateischreiben im neuen Aufbau model.dirty genau einmal (" .. DIRTY .. "×)")
   SPEICHER, LESE = {}, 0
   F.schreibe(w)
   pruef(#SPEICHER == 2 + #F.SENS, "Format " .. fmt .. " -> " .. F.FORMAT .. ": Widget-Speicher hat " .. #SPEICHER .. " Werte statt " .. (2 + #F.SENS))

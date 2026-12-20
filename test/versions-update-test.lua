@@ -3,17 +3,30 @@
 -- daten/<Modell>.txt nach Namen. Jede Einstellung bekommt einen Wert ungleich dem Werk, damit ein Verlust auffällt.
 -- Neue Einstellungen der aktuellen Fassung (z. B. Kopfleiste kp1..kf3) müssen mit dem Werk starten.
 -- Aufruf im Repo-Ordner (voller Git-Clone mit Tags, Befehl git und tar nötig):
---   lua test/versions-update-test.lua                 -> Vorversion = letzter veröffentlichter Tag, Neu = src/electric
---   lua test/versions-update-test.lua <Tag>           -> Vorversion = dieser Tag, z. B. v0.14.0
+--   lua test/versions-update-test.lua                 -> zwei Fälle: letzter Tag und Branch main, Neu = src/electric
+--   lua test/versions-update-test.lua <Tag>           -> Vorversion = dieser Tag oder Branch, z. B. v0.14.0 oder main
 --   lua test/versions-update-test.lua <alt/src/electric> <neu/src/electric>   -> zwei vorhandene Ordner
 local altOrdner, neuOrdner = arg[1], arg[2]
+-- Ohne Argument zwei feste Fälle: der letzte Tag (z. B. v0.14.1, FORMAT 3, 27 Werte) und der Branch main (zuletzt
+-- veröffentlichter Stand, FORMAT 4, 28 Werte). Jeder Fall läuft als eigener Aufruf dieses Tests.
+if altOrdner == nil then
+  local p = io.popen("git describe --tags --abbrev=0 2>/dev/null")
+  local tag = p and p:read("l")
+  if p then p:close() end
+  assert(tag and tag ~= "", "Kein Git-Tag gefunden: voller Clone mit Tags nötig (git fetch --tags) oder Ordner angeben")
+  local faelle = { tag }
+  if os.execute("git rev-parse --verify -q main >/dev/null 2>&1") then faelle[2] = "main"
+  else print("HINWEIS: Branch main fehlt im Clone, Fall main entfällt") end
+  local lua, n = arg[-1] or "lua", 0
+  for _, ref in ipairs(faelle) do
+    print("=== Fall " .. ref)
+    if not os.execute("'" .. lua .. "' '" .. arg[0] .. "' '" .. ref .. "'") then n = n + 1 end
+  end
+  print(n == 0 and "ERGEBNIS: kein Fehler (alle Fälle)" or ("ERGEBNIS: " .. n .. " Fall/Fälle mit Fehler"))
+  os.exit(n == 0 and 0 or 1)
+end
 if neuOrdner == nil then
   local tag = arg[1]
-  if tag == nil then
-    local p = io.popen("git describe --tags --abbrev=0 2>/dev/null")
-    tag = p and p:read("l")
-    if p then p:close() end
-  end
   assert(tag and tag ~= "", "Kein Git-Tag gefunden: voller Clone mit Tags nötig (git fetch --tags) oder Ordner angeben")
   local ziel = os.tmpname()
   os.remove(ziel)

@@ -675,7 +675,10 @@ end
 -- Schritte. Gibt true zurück, wenn geschrieben.
 function M.schreibeDatei(w)
   local ok = M.schreibeText(M.zeilen(w))
-  if ok then w.formatAlt = nil end                 -- Datei im neuen Aufbau steht: ab jetzt FORMAT 5 im Widget-Speicher
+  if ok and w.formatAlt then                       -- Datei im neuen Aufbau steht: ab jetzt FORMAT 5 im Widget-Speicher,
+    w.formatAlt = nil                              -- Ethos soll das Modell bald speichern (wie Glider)
+    if model and model.dirty then pcall(model.dirty) end
+  end
   return ok
 end
 

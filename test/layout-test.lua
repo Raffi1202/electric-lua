@@ -323,6 +323,26 @@ local w10 = reg.create()
 reg.read(w10)
 pruefe(w10.cfg.swMotor and w10.cfg.swMotor:member() == 2 and w10.lay == "SD:/scripts/studio/Wahl6.electric.lua" and w10.rssiAuto == 2
   and w10.cfg.kapaz == 3300, "F8: älterer Widget-Speicher (Schalter B) gilt vor der Datei (Schalter A), Zahlen aus der Datei")
+-- F9 wakeup-Schreibweg: Update vom Format 4, die Datei wird im wakeup geschrieben -> model.dirty genau einmal (Ethos
+-- speichert dann bald FORMAT 5), danach schreibt write FORMAT 5 (21 Werte)
+weg("daten/models_test.txt")
+local nDirty, dirty0 = 0, model.dirty
+model.dirty = function() nDirty = nDirty + 1 end
+SP, LESE = altSpeicher(qk("SF\u{2191}", 10, 15)), 0
+local w11 = reg.create()
+reg.read(w11)
+nDirty = 0
+lauf(w11, 30)                                           -- 6 s: Datei in Schritten geschrieben
+local ersteRunde = nDirty
+lauf(w11, 30)
+local fd9 = io_open(pfad("daten/models_test.txt"), "r")
+local txt9 = fd9 and fd9:read("a") or ""
+if fd9 then fd9:close() end
+SP = {}
+reg.write(w11)
+model.dirty = dirty0
+pruefe(txt9:find("\nq_swMotor=10,15,0\n", 1, true) and w11.formatAlt == nil and ersteRunde == 1 and nDirty == 1 and SP[1] == F.FORMAT and #SP == 21,
+  "F9: Datei im wakeup geschrieben, model.dirty genau einmal (" .. nDirty .. "×), danach FORMAT " .. tostring(SP[1]) .. " mit " .. #SP .. " Werten")
 system.getSource = getSource0
 weg("daten/models_test.txt")
 SP = {}

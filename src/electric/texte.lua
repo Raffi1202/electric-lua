@@ -28,8 +28,8 @@ local TEXT = {
   eAntrieb = { "ANTRIEB", "FLIGHT PACK" }, eAkku2 = { "AKKU 2", "PACK 2" }, e24 = { "2,4 GHz", "2.4 GHz" },
   e900 = { "900 MHz", "900 MHz" },
   -- Seite 3 Flüge
-  flug = { "FLUG %s", "FLIGHT %s" }, flugLaeuft = { "FLUG %s · LÄUFT", "FLIGHT %s · RUNNING" },
-  flugPause = { "FLUG %s · PAUSE", "FLIGHT %s · PAUSED" }, flugListe = { "FLÜGE", "FLIGHTS" }, fertig = { "%s fertig", "%s done" },
+  flug = { "FLUG %s", "FLIGHT %s" }, flugLaeuft = { "FLUG %s - LÄUFT", "FLIGHT %s - RUNNING" },
+  flugPause = { "FLUG %s - PAUSE", "FLIGHT %s - PAUSED" }, flugListe = { "FLÜGE", "FLIGHTS" }, fertig = { "%s fertig", "%s done" },
   laeuft = { "läuft", "running" }, pause = { "Pause", "paused" },
   nr = { "Nr", "No" }, dauer = { "Dauer", "Duration" }, kVerbrauch = { "mAh", "mAh" }, kHoehe = { "Max m", "Max m" },
   dVerbrauch = { "Verbrauch", "Used" }, dEnergie = { "Energie", "Energy" },

@@ -36,7 +36,7 @@ function S.zeichne(w, L, Z)
   local ty = y0 + (komp and 17 or 18) * s
   -- links: Werte des gewählten Flugs (Beschriftung 12 grau, Wert 22; Kompakt 10 und 17)
   if sel then
-    local ft = T.flug                                  -- laufend «FLUG n · LÄUFT», pausiert «FLUG n · PAUSE»
+    local ft = T.flug                                  -- laufend «FLUG n - LÄUFT», pausiert «FLUG n - PAUSE»
     if sel == w.akt then ft = w.akt.pause and T.flugPause or T.flugLaeuft end
     Z.text(L, g + 12 * s, ty, string.format(ft, string.format("%.0f", sel[1])), tg, C.weiss, LEFT, bl - 24 * s, true)
     local function f(x, dez, e2) return x and (Z.zahl(x, dez) .. e2) or nil end

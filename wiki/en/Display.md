@@ -4,11 +4,9 @@
 
 ## 7. The display
 
-![Display with numbers](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2012%20Englisch.png)
+![Display with numbers](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2014%20Englisch%20Normal.png)
 
 *The numbers of the table are drawn into this picture in the PDF manual.*
-
-This picture shows an alarm (red frames; the reason is in the red message line under the top bar).
 
 | No. | What you see | What it means |
 |---|---|---|
@@ -81,6 +79,8 @@ By default Electric detects a flight by the **motor switch**: «Motor off at» i
 - A paused flight ends by itself when you unplug the pack (telemetry gone for over 30 s, «Battery change ends flight»).
 
 A flight counts only after 30 seconds of motor time («Flight counts from»); shorter runs on the ground are dropped. Without a motor switch, or with «Detect flight by» = «Current or throttle», the flight starts as soon as the current is above 3 A or the throttle above 10 %, and the pause with the question comes after 20 seconds below.
+
+![Flight ended?](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2017%20Englisch%20Rueckfrage%20Flug%20beendet.png)
 
 ### Flights (page 3)
 

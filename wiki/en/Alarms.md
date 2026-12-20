@@ -22,7 +22,7 @@ Every monitored value has two limits: warning (orange, display only) and alarm (
 
 The cell limits are for LiPo and LiHV. If you choose another battery type while the cell limits are still at their defaults, Electric changes them: LiFe 3.00/2.80 V, Li-Ion 3.20/3.00 V, NiMH 1.10/1.00 V.
 
-![warning](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2005%20Warnung.png)
+![warning](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2016%20Englisch%20Warnung.png)
 *Warning: pill, message line and value orange, no tone*
 
 ![alarm](../../docs/bilder-simulator/Electric%20-%20Sim%20800x480%2012%20Englisch.png)

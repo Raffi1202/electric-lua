@@ -19,41 +19,27 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
 - Menu: new group «Warnings» (announce alarms, announce warnings too, repeat alarm, tone, vibration; before in
   «Announcements»), «Fields» is now «Fields and scales», line «Find sensors automatically» with the button «Search
   (empty only)». Stored settings unchanged: update from 0.14.1 keeps all settings, sensors and flights.
-- Tests adapted to the three pages (`last-test`, `voll-test`, `empfang-test`, `korrektur-test`), new simulator runs
-  15, 28, 29 and 37 for the pictures of page 2. Docs: manual, wiki and README for the pages and the menu.
-- Live test fixes: a deleted telemetry sensor (name «---», value 0) counts as «no value» at once, no more false
-  announcements, alarms or tones («Battery 0 %», «Signal 0 %») before the line is emptied; max/min values of an emptied
-  line are reset. After an alarm ends, the message stays 3 s on the display but there is no tone, announcement or
-  vibration any more, and the value is no longer cleared (no announcement without number). The same announcement with
-  the same number (VFR and LQ both «Signal 0 %») is spoken once per interval. VFR values outside 0-100 % count as «no value».
-- Sensor lines for measured values accept only telemetry sensors; any other source (e.g. «Special › 0») empties the line.
-- Compact view: a hint is shown once (bar), not twice; titles in very small areas no longer sit on the border;
-  SPEED shows its unit on 480 x 320. Menu: «Akku %» translated.
-- Tests: new `test/korrektur-test.lua`; test notes (Lua 5.4 or 5.5), simulator guide (RSSI sensor, decimals).
-- Deleted sensor: detected by name «---» and missing AppID (no category check; Ethos reports category 0 after deleting). VFR permission is checked per band (band 1 no longer falls back to the RSSI field of band 2).
-- Signal display, one rule everywhere: with VFR the display shows «VFR 97 %», without VFR «RSSI 80 dB» (dBm sensors:
-  «RSSI -85 dBm»), in the compact bar and the top bar (header field «VFR» falls back to RSSI in dB, header field
-  «RSSI» now shows dB instead of a percent sign); the signal field shows the same value and type. The field title
-  stays «Signal».
-- VFR source order: VFR 0xF010 (the better band) first, then RX VFR 0xF011; RSSI only without VFR. Alarm, warning and
-  colour all use the displayed value with the same limits: a value drawn red is also announced. With only RX VFR the
-  VFR warning limit applies to it as well; with VFR the RSSI limits are not used. Menu text «RX VFR alarm below» is now
-  «VFR alarm below» (stored value unchanged).
-- Sensor search and signal source: if the search enters RSSI, it remembers this (new stored value at the end of the
-  widget storage, storage FORMAT 4). During setup and on «Search» Electric takes VFR instead of an RSSI set by the
-  search; during operation the source never changes. The background search (automatic, also periodic) only fills
-  empty fields and never replaces an assigned source, no VFR next to an RSSI. A source chosen by hand stays, also on
-  «Search». Update from 0.14.1 keeps all assignments (older versions do not read FORMAT 4).
-- Deleted sensors: if a telemetry sensor is deleted in Ethos (its stored source reports the name «---»), Electric
-  empties that line (display dash, menu «---») and forgets the RSSI note; «Search» fills it again (also a deleted VFR next
-  to a remaining RSSI). Switches, sticks and
-  channels are not touched. Losing the signal in flight (sensor still exists) never empties a line.
-- Tests: new `test/empfang-test.lua` (reception rule, background search, deleted sensors, signal loss); `test/studio-test.lua` e) measures the three real wakeup calls of applying a
-  Studio file (674 / 1859 / 2574 commands, each below 5000) instead of their sum (5081); `format2-test.lua` and
-  `versions-update-test.lua` run without extra arguments (test files in `test/format2-testdateien`, previous version
-  from the git tag); simulator kit in `test/simulator`; all tests described in `test/LIESMICH.md`.
-- Docs: install from source (`src/electric` to `scripts/electric`), reception rule, alarm table with VFR limits, layout
-  «Full screen» explained, wiki chapters numbered in page order (1-11).
+- Signal, one rule everywhere: VFR 0xF010 (the better band) first, then RX VFR 0xF011, RSSI only without VFR. Compact
+  bar and top bar show «VFR 97 %», without VFR «RSSI 80 dB» (dBm sensors «RSSI -85 dBm»); header field «RSSI» shows
+  dB. Alarm, warning and colour use the displayed value with the same limits (a value drawn red is also announced);
+  with only RX VFR the VFR warning limit applies to it too. Menu text «RX VFR alarm below» is now «VFR alarm below».
+- Sensor search: if the search enters RSSI it remembers this (storage FORMAT 4). During setup and on «Search» Electric
+  takes VFR instead of that RSSI; during operation the source never changes. The background search only fills empty
+  lines. A source chosen by hand stays. Sensor lines for measured values accept only telemetry sensors (e.g.
+  «Special › 0» empties the line). Update from 0.14.1 keeps all assignments (older versions do not read FORMAT 4).
+- Deleted sensors (name «---», no AppID) count as «no value» at once: no false announcement, alarm or tone; Electric
+  empties the line (display dash, menu «---»), resets its max/min values, and «Search» fills it again. Switches, sticks
+  and channels are not touched; losing the signal in flight never empties a line.
+- Alarms: after an alarm ends the message stays 3 s without tone, announcement or vibration; the same announcement
+  with the same number is spoken once per interval; VFR outside 0-100 % counts as «no value».
+- Compact view: a hint is shown once; titles in very small areas no longer sit on the border; SPEED shows its unit on
+  480 x 320. Menu: «Akku %» translated.
+- Tests: new `empfang-test.lua` and `korrektur-test.lua`, tests adapted to the three pages; `studio-test.lua` e) measures
+  the three real wakeup calls of a Studio file (each below 5000); `format2-test` and `versions-update-test` run without
+  arguments; simulator kit in `test/simulator`, new simulator runs for page 2 and English pictures; all tests described
+  in `test/LIESMICH.md`.
+- Docs: manual DE/EN, wiki and README for the pages, menu and reception rule; install from source; wiki chapters
+  numbered 1-11.
 
 ## 0.14.1 (5 Dec 2026, stable release)
 

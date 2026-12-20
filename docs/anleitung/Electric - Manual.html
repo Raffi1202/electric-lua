@@ -50,12 +50,12 @@
 <h1>Electric</h1>
 <div class="unter">Display for electric planes · Manual · Version 0.15.0 · 20 Dec 2026</div>
 
-<div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Electric on the radio"></div>
+<div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 14 Englisch Normal.png" alt="Electric on the radio"></div>
 
 <p><b>Electric</b> is a display (a «widget») for FrSky radios running Ethos. On a full screen it shows the flight battery,
 cells, current, RPM, ESC temperature, power, altitude, speed and signal of your electric plane. It watches the values in two
-stages, announces alarms and the battery level and keeps a list of your flights. The pictures in this manual show the German
-display except where noted; the English display uses the same layout.</p>
+stages, announces alarms and the battery level and keeps a list of your flights. Most pictures in this manual show the English
+display; a few show the German one, which has the same layout.</p>
 
 <h2>1. What you need</h2>
 <ul class="haken">
@@ -121,7 +121,7 @@ field shows «Cell count?» in orange and the battery gauge «Set cell count».<
 
 <h2 class="neu">5. The display</h2>
 <div class="bild">
-  <img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="Display with numbers">
+  <img src="../bilder-simulator/Electric - Sim 800x480 14 Englisch Normal.png" alt="Display with numbers">
   <span class="nr" style="left:2%;top:12%">1</span>
   <span class="nr" style="left:8%;top:10.5%">2</span>
   <span class="nr" style="left:22%;top:10.5%">3</span>
@@ -136,7 +136,6 @@ field shows «Cell count?» in orange and the battery gauge «Set cell count».<
   <span class="nr" style="left:50.5%;top:79%">12</span>
   <span class="nr" style="left:75.5%;top:79%">13</span>
 </div>
-<p class="klein">This picture shows an alarm (red frames; the reason is in the red message line under the top bar).</p>
 <table>
   <tr><th style="width:9mm">No.</th><th>What you see</th><th>What it means</th></tr>
   <tr><td><span class="n">1</span></td><td>Top bar and message line</td><td>Status bar at the top as in all Lua scripts: up to 3 pills on the left (by default state and motor), up to 3 fields on the right (by default VFR and radio battery) and the page counter («1/3»; tap it for the next page). You choose what is shown in the menu under Display (Header pill 1–3, field 1–3). Below it an orange message line appears on a warning and a red one on an alarm, with the reason in plain text (e.g. «BATTERY LOW»), otherwise for hints.</td></tr>
@@ -167,8 +166,10 @@ right to go back. In full screen a tap on the page counter at the top right («1
 page 3 back to page 1. The rotary encoder turns pages 1 → 2 → 3 and selects the flights on page 3. «8 flights»
 (compact view: FLIGHTS) opens page 3 directly.</p>
 
+<div style="break-inside: avoid">
 <h3>Page 2: Power</h3>
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 29 Englisch Elektrik.png" alt="page 2 power"><div class="t">Page 2 with a cell sensor, cells unbalanced: the lowest cell is orange</div></div>
+</div>
 <p>At the top the batteries, one tile each. <b>FLIGHT PACK</b> is the flight battery with its cell count (e.g.
 «FLIGHT PACK 6S») and the pack voltage on the right. With a cell sensor there is one bar per cell with the cell
 voltage below it, «Δ» (difference between the cells) at the bottom left and «MIN» (lowest cell with this pack) at the
@@ -187,7 +188,7 @@ bar with flight time, ARMED / MOTOR OFF and signal (model name and radio battery
 four gauges and eight fields: the large field (THROTTLE by default, small bar at the bottom left), fields 1 to 6 and FLIGHTS. Tap FLIGHTS to open the
 flight list (page 3). The compact view has no page counter: turn pages by swiping or with the rotary encoder.
 Everything else works as in the full screen.</p>
-<div class="bild"><img src="../bilder-simulator/Electric - Sim 784x316 30 Kompakt Normal mit Gas.png" alt="compact view"></div>
+<div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 784x316 30 Kompakt Normal mit Gas.png" alt="compact view"></div>
 <p class="klein">Compact view on X20 and X18RS (784 × 316). On X14 and X18 / Twin X Lite it is smaller accordingly.</p>
 
 <h2>6. Warnings and alarms</h2>
@@ -210,7 +211,7 @@ Set both in the menu group <b>Limits</b>; 0 switches a limit off. Defaults:</p>
 <p class="klein">The cell limits are for LiPo and LiHV. If you choose another battery type while the cell limits are still at
 their defaults, Electric changes them: LiFe 3.00/2.80 V, Li-Ion 3.20/3.00 V, NiMH 1.10/1.00 V.</p>
 <div class="halb">
-  <div><img src="../bilder-simulator/Electric - Sim 800x480 05 Warnung.png" alt="warning"><div class="t">Warning: pill, message line and value orange, no tone</div></div>
+  <div><img src="../bilder-simulator/Electric - Sim 800x480 16 Englisch Warnung.png" alt="warning"><div class="t">Warning: pill, message line and value orange, no tone</div></div>
   <div><img src="../bilder-simulator/Electric - Sim 800x480 12 Englisch.png" alt="alarm"><div class="t">Alarm: pill and message line red, red frame, tone and voice</div></div>
 </div>
 <p>A warning appears when the value is beyond the limit for 1 second and disappears when it is good again for 3 seconds. An
@@ -223,7 +224,7 @@ then stays silent while the motor switch is set to «off»: no message, no tone,
 of the value still shows the limit. As soon as you arm the motor, the alarm comes back. Without a motor switch set, this
 setting never applies.</p>
 
-<h2 class="neu">7. Operation</h2>
+<h2>7. Operation</h2>
 <h3>Detecting flights</h3>
 <p>By default Electric detects a flight by the <b>motor switch</b>: «Motor off at» is <b>SF↑</b>. Arm the motor and the
 flight time starts; switch it off and the radio says «Motor off», the time stops and the question «Flight ended?» appears.</p>
@@ -235,12 +236,15 @@ flight time starts; switch it off and the radio says «Motor off», the time sto
 <p>A flight counts only after 30 seconds of motor time («Flight counts from»); shorter runs on the ground are dropped. Without a
 motor switch, or with «Detect flight by» = «Current or throttle», the flight starts as soon as the current is above 3 A or the
 throttle above 10 %, and the pause with the question comes after 20 seconds below.</p>
+<div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 17 Englisch Rueckfrage Flug beendet.png" alt="Flight ended?"></div>
 
+<div style="break-inside: avoid">
 <h3>Flights (page 3)</h3>
 <p>Tap «8 flights» or turn to page 3. The flights are on the right, newest first, the current one at the top with a frame
 in the accent colour and «running» or «paused». Tap a flight and its values appear on the left (values without a sensor
 are left out). After a flight ends, that flight is selected. The rotary encoder also selects flights.</p>
 <div class="bild schmal"><img src="../bilder-simulator/Electric - Sim 800x480 13 Englisch Flugliste.png" alt="flight list"></div>
+</div>
 <ol>
   <li>Delete one flight: tap it, <b>DELETE FLIGHT n</b>, then <b>YES, DELETE</b>. The later numbers move up.</li>
   <li>Delete all flights: <b>CLEAR LIST</b>, then <b>YES, DELETE</b>. The counter starts at 1 again.</li>
@@ -308,7 +312,7 @@ Power to the flight list (page 3) and selects flights there; turning back before
 
 <h3>Light or dark theme (from 0.11.0)</h3>
 <p>If the radio is set to <b>Light</b> (System › General), Electric draws with a light background and dark text, within about 1 s also while running. From 0.12.0 the colours match Ethos 26.2: dark page 16,16,16 and tiles 24,32,41, light page 238,238,246 and tiles 213,214,213. The colours keep their meaning: green good, orange warning, red alarm, accent colour (dark yellow-orange, light orange) for hints and gauge arcs, grey no value. Display › Theme can also be set to «Light» or «Dark» permanently. The widget menu itself is drawn by Ethos and always follows the radio. In the light theme, colours from a Studio file are adapted: almost white or grey becomes dark text, light colours are darkened (from 0.11.1). A place with its own background keeps its text colours; if that background is dark, title and small text stay light too (from 0.11.2).</p>
-<div class="halb"><div><img src="../bilder-simulator/Electric - Sim 800x480 50 Hell.png" alt="Electric light"><div class="t">Radio set to Light: same layout, light colours</div></div></div>
+<div class="halb"><div><img src="../bilder-simulator/Electric - Sim 800x480 51 Hell Englisch.png" alt="Electric light"><div class="t">Radio set to Light: same layout, light colours</div></div></div>
 
 <h3>Flight mode, two receiver bands, second battery (from 0.10.0)</h3>
 <ul>
@@ -379,6 +383,10 @@ extra line (MIN, MAX or Ø over the flight). Settings and limits per model come 
   <tr><td>480 × 320, touch</td><td>X18, X18S, X18SE, Twin X Lite, Twin X Lite S</td></tr>
   <tr><td>480 × 272, no touch</td><td>X10, X10S, X10 Express, X12S with Ethos</td></tr>
 </table>
+<div class="halb" style="width:84%;margin-left:auto;margin-right:auto">
+  <div><img src="../bilder-simulator/Electric - Sim 480x320 18 Englisch Alarm.png" alt="480x320"><div class="t">480 × 320 (X18): shortened titles</div></div>
+  <div><img src="../bilder-simulator/Electric - Sim 800x480 04 Normal.png" alt="German"><div class="t">German: language in the menu or like the radio</div></div>
+</div>
 <p class="klein">Electric version 0.15.0 · 20 Dec 2026</p>
 
 </body>

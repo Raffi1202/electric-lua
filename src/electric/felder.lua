@@ -201,7 +201,7 @@ function M.eigen(v)
   return v
 end
 
--- Reihenfolge im Speicher. Ethos speichert Quellen nach Reihenfolge, nicht nach Namen:
+-- Reihenfolge der Zeilen in der Datei (bis FORMAT 4 auch der Quellen im Widget-Speicher, siehe ALT unten):
 -- neue Einstellungen kommen immer ANS ENDE dieser Liste, nie dazwischen. Jede Einstellung aus M.gruppen steht hier.
 M.folge = {
   "uGes", "zellen", "strom", "mah", "proz", "rpm", "temp", "bec", "hoehe", "vario", "speed", "rssi", "lq",
@@ -233,8 +233,23 @@ M.folge = {
 -- 0.10.0: FORMAT 3 = 24 Quellen (dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2 am Ende), danach die Wahl «Studio-Layout» wie FORMAT 2.
 -- 10.12.2026: FORMAT 4 = FORMAT 3 und danach am Ende der Merker «RSSI von der Suche eingetragen» (Zahl, Bit 1 = RSSI,
 -- Bit 2 = RSSI 2. Band): bei «Suchen» im Menü nimmt das Lua dann VFR statt dieses RSSI; die Hintergrundsuche ersetzt nie eine belegte Quelle.
-M.FORMAT = 4
-M.FORMATE = { [1] = 18, [2] = 18, [3] = 24, [4] = 24 }   -- FORMAT 3: dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2
+-- 20.12.2026 (Speicher-Aufbau Linie, alle Luas gleich): FORMAT 5 = fmt, nur die 19 Sensorfelder (SENS) und «ende», also
+-- 21 von rund 51 Werten. Gaskanal und Schalter (KANAL), die Wahl «Studio-Layout» (lay) und der Merker (auto) stehen in
+-- der Datei daten/<Modell>.txt: Quelle als q_<feld>=<category>,<member>,<options> (leer = nicht gewählt), ein
+-- Telemetriesensor ausnahmsweise als q_<feld>=n:<Name>. Ältere Formate werden weiter gelesen (Reihenfolge ALT).
+M.FORMAT = 5
+M.FORMATE = { [1] = 18, [2] = 18, [3] = 24, [4] = 24, [5] = 19 }   -- FORMAT 3: dazu rssi2, vfr, vfr2, rxvfr, zellen2, bec2
+
+-- Felder für Kanal oder Schalter (keine Telemetrie): ab FORMAT 5 in der Datei, nicht im Widget-Speicher
+local KANAL = { swMotor = true, swAnsage = true, sw1 = true, sw2 = true, gas = true }
+M.KANAL = KANAL
+-- Reihenfolge der Quellen im Widget-Speicher bis FORMAT 4 (Formate 1 und 2 nur die ersten 18). Fest, nie ändern.
+local ALT = { "uGes", "zellen", "strom", "mah", "proz", "rpm", "temp", "bec", "hoehe", "vario", "speed", "rssi", "lq",
+  "swMotor", "swAnsage", "sw1", "sw2", "gas", "rssi2", "vfr", "vfr2", "rxvfr", "zellen2", "bec2" }
+-- Reihenfolge ab FORMAT 5: nur Sensoren, wie ALT ohne KANAL. Ein neuer Sensor kommt ans Ende (FORMAT erhöhen).
+local SENS = { "uGes", "zellen", "strom", "mah", "proz", "rpm", "temp", "bec", "hoehe", "vario", "speed", "rssi", "lq",
+  "rssi2", "vfr", "vfr2", "rxvfr", "zellen2", "bec2" }
+M.ALT, M.SENS = ALT, SENS
 
 -- Feld zu einem Namen (Verzeichnis einmal aufbauen: Ethos begrenzt die Befehle je Aufruf).
 local INDEX = nil
@@ -291,9 +306,8 @@ M.istQuelle = istQuelle
 -- B6: Zeilen für Messwerte (alle ausser Schalter und Gaskanal) nehmen nur Telemetriesensoren. Eine andere Quelle
 -- (z. B. «Special › 0») macht die Zeile leer; das ist auch der Weg, eine Zeile zu leeren (der Ethos-Auswahldialog
 -- hat keinen Eintrag «leer»).
-local KEINE_TELEMETRIE = { swMotor = true, swAnsage = true, sw1 = true, sw2 = true, gas = true }
 function M.istTelemetrie(feld, v)
-  if KEINE_TELEMETRIE[feld] then return true end
+  if KANAL[feld] then return true end
   if not istQuelle(v) then return false end
   if CATEGORY_TELEMETRY_SENSOR == nil then return true end
   local ok, k = pcall(v.category, v)
@@ -323,18 +337,48 @@ local function pruefe(f, v)
 end
 M.pruefe = pruefe
 
-local QUELLEN   -- einmal gebaut (M.folge ändert sich nie), spart je Lesen/Schreiben rund 1'000 Befehle (0.12.3)
-local function quellen()
-  if QUELLEN then return QUELLEN end
-  local r = {}
-  for _, name in ipairs(M.folge) do
-    local f = M.feld(name)
-    if f and f[2] == "q" then r[#r + 1] = name end
-  end
-  QUELLEN = r
-  return r
+-- Kanal- oder Schalterquelle als Text für die Datei (FORMAT 5): "<category>,<member>,<options>", ein Telemetriesensor
+-- als "n:<Name>", sonst "" (nicht gewählt). Jede Abfrage in pcall, nur ganze Zahlen (kein Absturz bei Unsinn).
+local function ganz(x)
+  if type(x) == "number" and x == x and x > -1e9 and x < 1e9 and x == math.floor(x) then return math.floor(x) end
+  return nil
 end
-M.quellen = quellen
+function M.quelleText(v)
+  if not istQuelle(v) then return "" end
+  local okc, k = pcall(v.category, v)
+  k = okc and ganz(k) or nil
+  if k == nil then return "" end
+  if CATEGORY_TELEMETRY_SENSOR and k == CATEGORY_TELEMETRY_SENSOR then
+    local okn, n = pcall(v.name, v)
+    if okn and type(n) == "string" and n ~= "" and n ~= "---" and not n:find("[\r\n]") then return "n:" .. n end
+    return ""
+  end
+  local okm, m = pcall(v.member, v)
+  m = okm and ganz(m) or nil
+  if m == nil then return "" end
+  local oko, o = pcall(v.options, v)
+  o = oko and ganz(o) or 0
+  return k .. "," .. m .. "," .. o
+end
+
+-- Quelle aus dem Text der Datei suchen. Ethos liefert bei einem Fehlgriff nie nil, sondern eine Quelle mit Name «---»
+-- (Sensoren, Schalter) oder leerem Namen (Kanäle): dann nil (Feld leer), nie ein Fehler.
+function M.quelleAus(s)
+  if type(s) ~= "string" or s == "" or not (system and system.getSource) then return nil end
+  local ok, q = false, nil
+  local name = s:match("^n:(.+)$")
+  if name then
+    ok, q = pcall(system.getSource, name)
+  else
+    local k, m, o = s:match("^(%-?%d+),(%-?%d+),(%-?%d+)$")
+    if not k then return nil end
+    ok, q = pcall(system.getSource, { category = tonumber(k), member = tonumber(m), options = tonumber(o) })
+  end
+  if not (ok and istQuelle(q)) then return nil end
+  local okn, n = pcall(q.name, q)
+  if not okn or type(n) ~= "string" or n == "" or n == "---" then return nil end
+  return q
+end
 
 -- Dateiname zum aktuellen Modell (Ordner und Name, nur Buchstaben, Ziffern, _ und -).
 function M.datei()
@@ -401,6 +445,7 @@ function M.lies(w)
   w.lay = ""                                       -- Studio-Layout: automatisch
   w.rssiAuto = 0                                   -- Merker «RSSI von der Suche eingetragen» (FORMAT 4)
   local gefunden = false
+  w.formatAlt = nil
   -- Quellen aus dem Widget-Speicher, in jedem bekannten Format
   if storage and storage.read then
     local function hol(name)
@@ -408,21 +453,23 @@ function M.lies(w)
       if ok then return v end
       return nil
     end
-    local q = quellen()
     local fmt = hol("fmt")
     local anz = type(fmt) == "number" and M.FORMATE[fmt] or nil
     if anz then
+      local q = fmt >= 5 and SENS or ALT
       local werte = {}
       for i = 1, anz do werte[i] = hol("q" .. i) end
-      local lay = fmt >= 2 and hol("lay") or nil     -- Ethos liest nach Reihenfolge: vor «ende»
-      local auto = fmt >= 4 and hol("auto") or nil   -- FORMAT 4: Merker RSSI von der Suche (nach «lay», vor «ende»)
+      -- Ethos liest nach Reihenfolge: «lay» (FORMAT 2 bis 4) und «auto» (FORMAT 4) nur dort, wo sie standen, vor «ende»
+      local lay = (fmt >= 2 and fmt <= 4) and hol("lay") or nil
+      local auto = fmt == 4 and hol("auto") or nil
       if hol("ende") == fmt then
         gefunden = true
-        for i, name in ipairs(q) do
-          if i <= anz then c[name] = istQuelle(werte[i]) and werte[i] or nil end
+        for i = 1, anz do
+          c[q[i]] = istQuelle(werte[i]) and werte[i] or nil
         end
-        if fmt >= 2 then w.lay = type(lay) == "string" and lay or "" end
+        if fmt >= 2 and fmt <= 4 then w.lay = type(lay) == "string" and lay or "" end
         if type(auto) == "number" and auto >= 0 and auto <= 3 then w.rssiAuto = math.floor(auto) end
+        if fmt <= 4 then w.formatAlt = true end      -- älteres Format: Kanäle, Schalter, Wahl gleich in die Datei
       else
         print(tostring(w.name) .. ": gespeicherte Sensoren unlesbar, bitte neu zuweisen")
       end
@@ -468,6 +515,14 @@ function M.lies(w)
           if k == "fGross" then neuGross = true end
         elseif k == "f" then
           if #roh < MAX_FLUEGE then roh[#roh + 1] = v end
+        elseif k:sub(1, 2) == "q_" then            -- FORMAT 5: Kanal oder Schalter (steht die Zeile da, gilt sie)
+          local n = k:sub(3)
+          if KANAL[n] then c[n] = M.quelleAus(v) end
+        elseif k == "lay" then                     -- FORMAT 5: Wahl «Studio-Layout»
+          w.lay = v
+        elseif k == "auto" then                    -- FORMAT 5: Merker «RSSI von der Suche eingetragen»
+          local x = tonumber(v)
+          if x and x >= 0 and x <= 3 then w.rssiAuto = floor(x) end
         elseif k == "a" then
           w.offen = flug(v)
         elseif k:sub(1, 2) == "d_" then
@@ -496,18 +551,15 @@ function M.akku2Werk(c)
   end
 end
 
--- Quellen in den Widget-Speicher (Ethos ruft das beim Speichern des Modells auf).
+-- Sensoren in den Widget-Speicher (Ethos ruft das beim Speichern des Modells auf).
 function M.schreibe(w)
   if not (storage and storage.write) then return end
   local c = w.cfg
-  local q = quellen()
   pcall(storage.write, "fmt", M.FORMAT)
-  for i, name in ipairs(q) do
-    local v = c[name]
+  for i = 1, #SENS do                              -- FORMAT 5: nur Sensoren; Kanäle, Schalter, Wahl in der Datei
+    local v = c[SENS[i]]
     pcall(storage.write, "q" .. i, istQuelle(v) and v or 0)
   end
-  pcall(storage.write, "lay", type(w.lay) == "string" and w.lay or "")
-  pcall(storage.write, "auto", w.rssiAuto or 0)
   pcall(storage.write, "ende", M.FORMAT)
 end
 
@@ -529,7 +581,9 @@ function M.zeilen(w, teil, z)
     local f = IX[name]
     if f then
       local art = f[2]
-      if art ~= "q" then
+      if art == "q" then
+        if KANAL[name] then k = k + 1; z[k] = "q_" .. name .. "=" .. M.quelleText(c[name]) end   -- FORMAT 5
+      else
         local v = c[name]
         if art == "b" then
           k = k + 1; z[k] = name .. (v and "=1" or "=0")
@@ -547,6 +601,12 @@ function M.zeilen(w, teil, z)
 end
 
 function M.zeilen2(w, z)
+  local lay = w.lay
+  if type(lay) ~= "string" or lay:find("[\r\n]") then lay = "" end
+  local a = w.rssiAuto
+  if not (type(a) == "number" and a >= 0 and a <= 3) then a = 0 end
+  z[#z + 1] = "lay=" .. lay                        -- FORMAT 5: Wahl «Studio-Layout» und Merker in der Datei
+  z[#z + 1] = "auto=" .. string.format("%d", math.floor(a))
   local namen = {}
   for k, x in pairs(w.dauer or {}) do
     if type(k) == "string" and type(x) == "number" and x == x then namen[#namen + 1] = k end

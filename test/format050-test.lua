@@ -29,7 +29,7 @@ os.mkdir = function() return true end
 local F = assert(loadfile(quelle .. "felder.lua"))()
 
 pruefe(F.FORMATE[1] == 18, "FORMAT 1 mit 18 Quellen wie 0.5.0 wird weiter gelesen")
-local q = F.quellen()
+local q = F.ALT                                    -- Reihenfolge der Quellen bis FORMAT 4
 local gleich = #q >= #FOLGE_050                    -- 0.10.0: neue Quellen kommen nur am Ende dazu
 for i, n in ipairs(FOLGE_050) do if q[i] ~= n then gleich = false end end
 pruefe(gleich, "Reihenfolge der Quellen gleich wie 0.5.0 (" .. table.concat(q, ",") .. ")")
@@ -57,12 +57,19 @@ local c = w.cfg
 pruefe(c.kapaz == 3300 and c.zellenzahl == 6 and c.akkuW == 35 and c.tempMot == false and c.lqMot == true
   and c.ansage == false and c.sw1Name == "STABI", "Zahlen und Ja/Nein aus der Datei von 0.5.0 gelesen")
 pruefe(w.dauer.fluege == 12 and #w.liste == 1 and w.liste[1][3] == 3110, "Zähler und Flugliste aus der Datei von 0.5.0 gelesen")
--- Zurückschreiben: gleiches Format
+-- Zurückschreiben im aktuellen Format (ab FORMAT 5 nur die Sensoren im Widget-Speicher, Schalter und Wahl in der Datei)
 SP = {}
 F.schreibe(w)
 pruefe(w.lay == "", "Speicher von 0.5.0: Wahl Studio-Layout steht auf automatisch")
-pruefe(SP.fmt == F.FORMAT and SP.ende == F.FORMAT and SP.q1 and SP.q1.n == "Q-uGes" and SP.q3 == 0 and SP.q18 == 0
-  and SP.q19 == 0 and SP.lay == "", "Schreiben: Quellen q1..q18 wie 0.5.0, neue Quellen danach (leer), am Ende die Wahl")
+pruefe(w.formatAlt == true, "Speicher von 0.5.0 gilt als älteres Format (Datei wird gleich geschrieben)")
+local stimmt = SP.fmt == F.FORMAT and SP.ende == F.FORMAT and SP.lay == nil and SP.auto == nil and SP["q" .. (#F.SENS + 1)] == nil
+for i, n in ipairs(F.SENS) do
+  local k = 0
+  for j, m in ipairs(FOLGE_050) do if m == n then k = j end end
+  if k == 0 or k % 3 == 0 then stimmt = stimmt and SP["q" .. i] == 0
+  else stimmt = stimmt and type(SP["q" .. i]) == "table" and SP["q" .. i].n == "Q-" .. n end
+end
+pruefe(stimmt, "Schreiben: nur die Sensoren aus 0.5.0 (leere bleiben leer, neue leer), keine Schalter, keine Wahl")
 
 -- 0.6.1: keine Datei im neuen Ordner, aber im alten scripts/elektro/daten: wird gelesen, nie gelöscht
 assert(os.execute("mkdir -p '" .. tmp .. "/SCRIPTS:/elektro/daten' && mv '" .. tmp .. "/" .. F.datei() .. "' '" .. tmp .. "/SCRIPTS:/elektro/" .. F.datei() .. "'"))

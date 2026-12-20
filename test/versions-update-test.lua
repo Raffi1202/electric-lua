@@ -32,9 +32,33 @@ storage = {
   read = function(_) pos = pos + 1; return band[pos] end,
 }
 model = { name = function() return "Upd" end, path = function() return "Upd.bin" end }
-system = { getSource = function() return nil end, getSources = function() return {} end, getVersion = function() return {} end }
+-- Quellen wie Ethos: name, category, member, options. Gaskanal und Schalter als Kanal bzw. Schalterstellung (swMotor =
+-- SF oben, member 15), sonst Telemetriesensor. getSource findet sie über { category, member, options } oder den Namen;
+-- ein Fehlgriff liefert wie Ethos 26.2.0 eine Quelle «---» bzw. (Kanal) mit leerem Namen, über den Namen nil.
+CATEGORY_NONE, CATEGORY_TELEMETRY_SENSOR, CATEGORY_SWITCH_POSITION, CATEGORY_CHANNEL = 0, 22, 10, 16
+local KAN = { gas = { CATEGORY_CHANNEL, 2 }, swMotor = { CATEGORY_SWITCH_POSITION, 15 }, swAnsage = { CATEGORY_SWITCH_POSITION, 20 },
+  sw1 = { CATEGORY_SWITCH_POSITION, 1 }, sw2 = { CATEGORY_SWITCH_POSITION, 11 } }
+local ALLE, nQ = {}, 0
+local function quelle(name)
+  nQ = nQ + 1
+  local k = KAN[name] or { CATEGORY_TELEMETRY_SENSOR, 200 + nQ }
+  local q = { value = function() return 1 end, name = function() return name end, category = function() return k[1] end,
+    member = function() return k[2] end, options = function() return 0 end }
+  ALLE[#ALLE + 1] = q
+  return q
+end
+system = { getSources = function() return {} end, getVersion = function() return {} end,
+  getSource = function(a)
+    if type(a) == "string" then
+      for _, q in ipairs(ALLE) do if q:name() == a then return q end end
+      return nil
+    end
+    for _, q in ipairs(ALLE) do if q:category() == a.category and q:member() == a.member then return q end end
+    local leer = a.category == CATEGORY_CHANNEL and "" or "---"
+    return { value = function() return 0 end, name = function() return leer end, category = function() return a.category end }
+  end }
 os.mkdir = function() return true end
-local function quelle(name) return { value = function() return 1 end, name = name } end
+local function istQ(x, n) return type(x) == "table" and type(x.name) == "function" and x:name() == n end
 
 local function lade(ordner)
   local M = assert(loadfile(ordner .. "/felder.lua"))()
@@ -44,7 +68,8 @@ end
 
 -- 1 Vorversion: alle Einstellungen abweichend vom Werk, alle Quellen belegt, 20 Flüge, laufender Flug
 local A = lade(altOrdner)
-local w = { name = "Upd", cfg = A.standard(), dauer = { fluege = 21, mnr = 7 }, liste = {}, lay = "SD:/scripts/studio/x.electric.lua" }
+local w = { name = "Upd", cfg = A.standard(), dauer = { fluege = 21, mnr = 7 }, liste = {}, lay = "SD:/scripts/studio/x.electric.lua",
+  rssiAuto = 2 }
 local soll = {}
 for _, g in ipairs(A.gruppen) do
   for _, f in ipairs(g[2]) do
@@ -64,6 +89,7 @@ for i = 1, 20 do w.liste[i] = { i, 600 + i, 1500, 3.71, 3.52, 412, 55, 88, 40 } 
 w.akt = { 21, 100, 200 }
 A.schreibe(w)
 assert(A.schreibeText(A.zeilen(w)), "Vorversion: Datei nicht geschrieben")
+local nAltBand = #band
 
 -- 2 aktuelle Fassung liest
 local N = lade(neuOrdner)
@@ -78,12 +104,13 @@ for n, v in pairs(soll) do
   nAlt = nAlt + 1
   local x = r.cfg[n]
   if type(v) == "table" then
-    if not (type(x) == "table" and x.name == n) then melde("Quelle verloren: " .. n) end
+    if not istQ(x, n) then melde("Quelle verloren: " .. n) end
   elseif x ~= v then
     melde(string.format("Einstellung verloren: %s alt %s neu %s", n, tostring(v), tostring(x)))
   end
 end
 if r.lay ~= w.lay then melde("Wahl Studio-Layout verloren") end
+if A.FORMAT and A.FORMAT >= 4 and r.rssiAuto ~= w.rssiAuto then melde("Merker «RSSI von der Suche» verloren") end
 if r.dauer.fluege ~= 21 or r.dauer.mnr ~= 7 then melde("Zähler verloren") end
 local std = N.standard()
 local nNeu = 0
@@ -102,28 +129,62 @@ if not (r.offen and r.offen[1] == 21 and r.offen[2] == 100) then melde("laufende
 print(string.format("Update %s -> %s: %d Einstellungen alt, %d neu, Speicherformat gelesen %s, aktuell %s",
   altOrdner, neuOrdner, nAlt, nNeu, tostring(r.fmtGelesen), tostring(N.FORMAT)))
 
--- 3 Rundlauf der aktuellen Fassung, dann Rückweg: die Vorversion liest, was die aktuelle schrieb (Sensoren bleiben)
+-- 3 Rundlauf der aktuellen Fassung (Widget-Speicher und Datei), alles gleich, auch Quellen und Wahl
 band = {}
 N.schreibe(r)
 assert(N.schreibeText(N.zeilen(r)), "aktuell: Datei nicht geschrieben")
+print(string.format("Widget-Speicher: Vorversion %d Werte, aktuell %d Werte", nAltBand, #band))
 pos = 0
 local r2 = { name = "Upd", cfg = N.standard() }
 N.lies(r2)
 for n, v in pairs(r.cfg) do
-  if type(v) ~= "table" and r2.cfg[n] ~= v then melde("Rundlauf: " .. n) end
+  if type(v) == "table" then
+    if not istQ(r2.cfg[n], n) then melde("Rundlauf: Quelle " .. n) end
+  elseif r2.cfg[n] ~= v then melde("Rundlauf: " .. n) end
 end
+if r2.lay ~= w.lay or r2.rssiAuto ~= r.rssiAuto then melde("Rundlauf: Wahl oder Merker") end
+local bandNeu = {}
+for i, x in ipairs(band) do bandNeu[i] = x end
+local dateiNeu = assert(io.open(TMP .. "/daten/Upd.txt", "r")):read("a")
+
+-- 4 Rückweg: die Vorversion liest, was die aktuelle schrieb. Kennt sie das Format nicht, verwirft sie den Widget-Speicher
+-- (Sensoren, Gaskanal, Schalter, Wahl leer), Zahlen und Flüge aus der Datei bleiben. Darf nie abstürzen.
 pos = 0
--- Rückweg nur, wenn die Vorversion das aktuelle Speicherformat kennt. Ein höheres Format (neues Feld am Ende, z. B.
--- FORMAT 4 seit 10.12.2026) liest eine ältere Fassung nicht; das ist gewollt, die Wege nach oben bleiben geprüft.
-if A.FORMATE and A.FORMATE[N.FORMAT] then
-  local r3 = { name = "Upd", cfg = A.standard() }
-  A.lies(r3)
-  for n, v in pairs(soll) do
-    if type(v) == "table" and not (type(r3.cfg[n]) == "table" and r3.cfg[n].name == n) then melde("Rückweg: Quelle verloren " .. n) end
-  end
-else
-  print("Rückweg entfällt: Vorversion kennt Speicherformat " .. tostring(N.FORMAT) .. " nicht (gewollt)")
+local r3 = { name = "Upd", cfg = A.standard() }
+local okR, gefR = pcall(A.lies, r3)
+if not okR then melde("Rückweg: Vorversion stürzt ab: " .. tostring(gefR)) end
+local qBleibt, qWeg, zBleibt, zWeg = 0, 0, 0, 0
+for n, v in pairs(soll) do
+  if type(v) == "table" then
+    if istQ(r3.cfg[n], n) then qBleibt = qBleibt + 1 else qWeg = qWeg + 1 end
+  elseif r3.cfg[n] == v then zBleibt = zBleibt + 1 else zWeg = zWeg + 1 end
 end
+if zWeg > 0 then melde("Rückweg: " .. zWeg .. " Einstellungen aus der Datei verloren") end
+print(string.format("Rückweg (Vorversion liest FORMAT %d): kein Absturz, Quellen %d behalten / %d leer, Einstellungen %d behalten / %d verloren, Wahl «%s»",
+  N.FORMAT, qBleibt, qWeg, zBleibt, zWeg, tostring(r3.lay)))
+-- 4a Vorversion speichert (Widget-Speicher und Datei), dann wieder Update: es bleibt, was die Vorversion hatte
+band = {}
+A.schreibe(r3)
+assert(A.schreibeText(A.zeilen(r3)), "Rückweg: Vorversion schreibt die Datei nicht")
+pos = 0
+local r4 = { name = "Upd", cfg = N.standard() }
+if not pcall(N.lies, r4) then melde("wieder Update nach Rückweg: Absturz") end
+for n, v in pairs(soll) do
+  if type(v) ~= "table" and r4.cfg[n] ~= v then melde("wieder Update nach Rückweg: Einstellung verloren " .. n) end
+end
+-- 4b Vorversion speichert nur das Modell (Widget-Speicher), die Datei bleibt: Gaskanal, Schalter und Wahl kommen
+-- beim nächsten Update aus der Datei zurück, die Sensoren nicht (die Vorversion schrieb sie leer)
+local f4 = assert(io.open(TMP .. "/daten/Upd.txt", "w")) f4:write(dateiNeu) f4:close()
+band = {}
+A.schreibe(r3)
+pos = 0
+local r5 = { name = "Upd", cfg = N.standard() }
+if not pcall(N.lies, r5) then melde("wieder Update (nur Modell gespeichert): Absturz") end
+local kZurueck = 0
+for n in pairs(KAN) do if soll[n] and istQ(r5.cfg[n], n) then kZurueck = kZurueck + 1 end end
+print(string.format("Wieder Update nach Rückweg: Einstellungen bleiben; ohne Dateischreiben der Vorversion kommen %d von 5 Kanal-/Schalterfeldern und die Wahl «%s» zurück",
+  kZurueck, tostring(r5.lay)))
+if kZurueck ~= 5 or r5.lay ~= w.lay then melde("wieder Update: Kanal/Schalter oder Wahl aus der Datei nicht zurück") end
 
 os.execute('rm -rf "' .. TMP .. '"')
 if ARCHIV then os.execute('rm -rf "' .. ARCHIV .. '"') end

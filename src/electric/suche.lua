@@ -305,6 +305,6 @@ return function(w)
     if J.regel <= 2 * #REGELN then return nil end
   end
   w.suchJob = nil
-  if J.auto then w.rssiAuto = (w.rssiAuto or 0) | J.auto end
+  if J.auto then w.rssiAuto, w.dateiOffen = (w.rssiAuto or 0) | J.auto, true end   -- Merker in der Datei (FORMAT 5)
   return J.n
 end

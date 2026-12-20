@@ -39,7 +39,7 @@ Electric version 0.15.0 · 20 Dec 2026
 ## Upgrading from the German version (Elektro)
 
 Electric was called **Elektro** up to version 0.5.0. From 0.6.0 everything has English names: widget **Electric**, folder `scripts/electric`, Studio file `<model>.electric.lua`. This is a breaking change:
-- Install `Electric-0.15.0.zip`, then **add the widget again** in every model (Model › Screens › tap the field › widget **Electric**). Sensors and switches are in the widget memory and are only kept if the model is converted to the new widget key; settings, counters and the flight list from `scripts/elektro/daten/` are taken over automatically on the first start (the old folder is never deleted by Electric).
+- Install `Electric-0.15.0.zip`, then **add the widget again** in every model (Model › Screens › tap the field › widget **Electric**). Sensors and switches of Elektro are in the widget memory and are only kept if the model is converted to the new widget key; settings, counters and the flight list from `scripts/elektro/daten/` are taken over automatically on the first start (the old folder is never deleted by Electric).
 - Studio files: re-transfer them from Lua-Studio (they are then named `….electric.lua`). Until then Electric still reads an old `….elektro.lua` and writes «old studio file found, please re-transfer» to the log.
 - The old folder `scripts/elektro` can be deleted after the change.
 

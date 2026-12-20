@@ -45,7 +45,7 @@ Electric Version 0.15.0 · 20.12.2026
 ## Umstieg von der deutschen Version (Elektro)
 
 Electric hiess bis Version 0.5.0 **Elektro**. Ab 0.6.0 hat alles englische Namen: Widget **Electric**, Ordner `scripts/electric`, Studio-Datei `<Modell>.electric.lua`. Das ist ein Bruch:
-- `Electric-0.15.0.zip` installieren, dann das Widget **in jedem Modell neu wählen** (Modell › Bildschirme › Feld antippen › Widget **Electric**). Sensoren und Schalter stehen im Widget-Speicher und bleiben nur, wenn das Modell auf den neuen Widget-Schlüssel umgestellt wird; Einstellungen, Zähler und Flugliste aus `scripts/elektro/daten/` übernimmt Electric beim ersten Start selbst (den alten Ordner löscht Electric nie).
+- `Electric-0.15.0.zip` installieren, dann das Widget **in jedem Modell neu wählen** (Modell › Bildschirme › Feld antippen › Widget **Electric**). Sensoren und Schalter von Elektro stehen im Widget-Speicher und bleiben nur, wenn das Modell auf den neuen Widget-Schlüssel umgestellt wird; Einstellungen, Zähler und Flugliste aus `scripts/elektro/daten/` übernimmt Electric beim ersten Start selbst (den alten Ordner löscht Electric nie).
 - Studio-Dateien: aus Lua-Studio neu übertragen (sie heissen dann `….electric.lua`). Bis dahin liest Electric noch eine alte `….elektro.lua` und schreibt ins Log «old studio file found, please re-transfer».
 - Den alten Ordner `scripts/elektro` kannst du nach dem Umstieg löschen.
 

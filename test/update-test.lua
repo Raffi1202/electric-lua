@@ -1,6 +1,7 @@
 -- Electric: Update-Test auf dem Mac (ohne Simulator). Prüft, dass eine neue Fassung die Zuweisungen und Einstellungen
 -- einer älteren behält:
---  1. Widget-Speicher (Quellen nach Reihenfolge) in jedem Format aus felder.lua M.FORMATE wird gelesen.
+--  1. Widget-Speicher (Quellen nach Reihenfolge) in jedem Format aus felder.lua M.FORMATE wird gelesen; ab FORMAT 5 stehen
+--     nur Sensoren im Widget-Speicher, Gaskanal, Schalter, Wahl «Studio-Layout» und Merker als Zeilen in der Datei.
 --  2. Eine Datei daten/<Modell>.txt einer älteren Fassung (weniger Zeilen, unbekannte Zeilen) wird gelesen,
 --     fehlende Werte bekommen den Werkwert, Flüge und Zähler bleiben.
 -- Aufruf: lua test/update-test.lua src/electric
@@ -11,9 +12,30 @@ local function pruef(bed, text)
   if not bed then fehler = fehler + 1 print("FEHLER: " .. text) end
 end
 
--- Ethos-Ersatz
-local function quelle(name) return { value = function() return 1 end, name = function() return name end, category = function() return 1 end } end
-CATEGORY_NONE = 0
+-- Ethos-Ersatz. Quellen wie Ethos: name, category, member, options. system.getSource findet sie über
+-- { category, member, options } oder über den Namen; ein Fehlgriff liefert wie Ethos 26.2.0 kein nil, sondern eine
+-- Quelle «---» (Schalter, Sensoren) bzw. mit leerem Namen (Kanäle); über den Namen ohne Treffer nil.
+CATEGORY_NONE, CATEGORY_TELEMETRY_SENSOR, CATEGORY_SWITCH_POSITION, CATEGORY_CHANNEL = 0, 22, 10, 16
+local ALLE = {}
+local function quelle(name, kat, nr)
+  local q = { value = function() return 1 end, name = function() return name end,
+    category = function() return kat or CATEGORY_TELEMETRY_SENSOR end, member = function() return nr or 0 end,
+    options = function() return 0 end }
+  ALLE[#ALLE + 1] = q
+  return q
+end
+system = { getSource = function(a)
+  if type(a) == "string" then
+    for _, q in ipairs(ALLE) do if q:name() == a then return q end end
+    return nil
+  end
+  for _, q in ipairs(ALLE) do
+    if q:category() == a.category and q:member() == a.member and q:options() == (a.options or 0) then return q end
+  end
+  local leer = a.category == CATEGORY_CHANNEL and "" or "---"
+  return { value = function() return 0 end, name = function() return leer end, category = function() return a.category end,
+    member = function() return a.member end, options = function() return 0 end }
+end }
 local SPEICHER, LESE = {}, 0
 storage = {
   read = function() LESE = LESE + 1 return SPEICHER[LESE] end,         -- nach Reihenfolge, der Schlüssel zählt nicht
@@ -31,12 +53,24 @@ end
 model = { path = function() return "models/test.bin" end, name = function() return "TEST" end }
 
 local F = assert(loadfile(ordner .. "/felder.lua"))()
-local q = F.quellen()
+local q = F.ALT                                    -- Reihenfolge der Quellen bis FORMAT 4
 
--- 1. jedes bekannte Format lesen
-for fmt, anz in pairs(F.FORMATE) do
+-- Quelle zu einem Feld: Schalter als Schalterstellung (swMotor = SF oben, member 15), Gas als Kanal 3, sonst Sensor
+local KANAL_Q = { swMotor = { "SF\u{2191}", CATEGORY_SWITCH_POSITION, 15 }, swAnsage = { "SG\u{2193}", CATEGORY_SWITCH_POSITION, 20 },
+  sw1 = { "SA-", CATEGORY_SWITCH_POSITION, 1 }, sw2 = { "SD\u{2193}", CATEGORY_SWITCH_POSITION, 11 }, gas = { "K3 (Gas)", CATEGORY_CHANNEL, 2 } }
+local function quelleFuer(name, i)
+  local k = KANAL_Q[name]
+  if k then return quelle(k[1], k[2], k[3]) end
+  return quelle("Q" .. i, CATEGORY_TELEMETRY_SENSOR, i)
+end
+
+-- 1. jedes ältere Format lesen (1 bis 4), dann im aktuellen Format schreiben (Widget-Speicher + Datei) und wieder lesen
+for fmt = 1, 4 do
+  local anz = F.FORMATE[fmt]
+  for k in pairs(ALLE) do ALLE[k] = nil end         -- je Format eigene Quellen (getSource liefert die erste passende)
   SPEICHER, LESE = { fmt }, 0
-  for i = 1, anz do SPEICHER[#SPEICHER + 1] = quelle("Q" .. i) end
+  local soll = {}
+  for i = 1, anz do soll[i] = quelleFuer(q[i], i) SPEICHER[#SPEICHER + 1] = soll[i] end
   if fmt >= 2 then SPEICHER[#SPEICHER + 1] = "SD:/scripts/studio/X.electric.lua" end   -- 0.7.0: Wahl Studio-Layout
   if fmt >= 4 then SPEICHER[#SPEICHER + 1] = 2 end                                  -- FORMAT 4: Merker «RSSI von der Suche» (Bit 2)
   SPEICHER[#SPEICHER + 1] = fmt
@@ -46,21 +80,78 @@ for fmt, anz in pairs(F.FORMATE) do
   if fmt >= 4 then pruef(w.rssiAuto == 2, "Format " .. fmt .. ": Merker RSSI von der Suche gelesen (" .. tostring(w.rssiAuto) .. ")")
   else pruef(w.rssiAuto == 0, "Format " .. fmt .. ": ohne Merker = 0 (" .. tostring(w.rssiAuto) .. ")") end
   pruef(gefunden, "Format " .. fmt .. ": nichts gefunden")
+  pruef(w.formatAlt == true, "Format " .. fmt .. ": nicht als älteres Format erkannt (Datei wird sonst nicht gleich geschrieben)")
   for i = 1, anz do
-    local v = w.cfg[q[i]]
-    pruef(v and v:name() == "Q" .. i, "Format " .. fmt .. ": Quelle " .. q[i] .. " verloren")
+    pruef(w.cfg[q[i]] == soll[i], "Format " .. fmt .. ": Quelle " .. q[i] .. " verloren")
   end
   pruef(w.lay == (fmt >= 2 and "SD:/scripts/studio/X.electric.lua" or ""), "Format " .. fmt .. ": Wahl Studio-Layout falsch (" .. tostring(w.lay) .. ")")
-  -- zurückschreiben und wieder lesen (Ethos liest nach Reihenfolge): alles bleibt
+  -- im aktuellen Format zurückschreiben (Widget-Speicher und Datei) und wieder lesen: alles bleibt
   SPEICHER, LESE = {}, 0
   F.schreibe(w)
+  pruef(#SPEICHER == 2 + #F.SENS, "Format " .. fmt .. " -> " .. F.FORMAT .. ": Widget-Speicher hat " .. #SPEICHER .. " Werte statt " .. (2 + #F.SENS))
+  pruef(F.schreibeDatei(w), "Format " .. fmt .. ": Datei nicht geschrieben")
+  pruef(DATEI:find("\nq_swMotor=10,15,0\n", 1, true) and DATEI:find("\nq_gas=16,2,0\n", 1, true),
+    "Format " .. fmt .. ": Schalter SF oben (member 15) und Gaskanal als q_-Zeile in der Datei")
+  LESE = 0
   local w2 = { name = "Electric" }
   F.lies(w2)
+  pruef(w2.formatAlt == nil, "Format " .. F.FORMAT .. ": gilt nicht als älteres Format")
   local gleich = w2.lay == w.lay and w2.rssiAuto == w.rssiAuto
-  for i = 1, anz do gleich = gleich and w2.cfg[q[i]] == w.cfg[q[i]] end
+  for i = 1, #q do gleich = gleich and w2.cfg[q[i]] == w.cfg[q[i]] end
   pruef(gleich, "Format " .. fmt .. " -> " .. F.FORMAT .. ": Schreiben und Lesen verliert etwas")
 end
-pruef(F.FORMATE[F.FORMAT] == #q, "FORMATE[FORMAT] muss der Zahl der Quellen entsprechen (" .. #q .. ")")
+pruef(F.FORMATE[F.FORMAT] == #F.SENS, "FORMATE[FORMAT] muss der Zahl der Sensoren entsprechen (" .. #F.SENS .. ")")
+-- Sensoren + Kanal/Schalter = alle Quellen, nichts doppelt, nichts vergessen
+local zahl, alleQ = 0, {}
+for _, n in ipairs(F.SENS) do alleQ[n] = (alleQ[n] or 0) + 1 zahl = zahl + 1 end
+for n in pairs(F.KANAL) do alleQ[n] = (alleQ[n] or 0) + 1 zahl = zahl + 1 end
+local stimmt = zahl == #q
+for _, n in ipairs(q) do stimmt = stimmt and alleQ[n] == 1 end
+for _, g in ipairs(F.gruppen) do for _, f in ipairs(g[2]) do if f[2] == "q" then stimmt = stimmt and alleQ[f[1]] == 1 end end end
+pruef(stimmt, "SENS und KANAL zusammen = alle Quellen genau einmal")
+
+-- FORMAT 5: Telemetriesensor in einem Schalterfeld (n:<Name>), Fehlgriffe werden leer, Datei gewinnt vor altem Speicher
+do
+  local sensor = quelle("Strom", CATEGORY_TELEMETRY_SENSOR, 7)
+  local w = { name = "Electric", cfg = F.standard() }
+  w.cfg.sw1 = sensor
+  w.cfg.swMotor = quelleFuer("swMotor")
+  pruef(F.quelleText(sensor) == "n:Strom", "Sensor im Schalterfeld als n:<Name> (" .. F.quelleText(sensor) .. ")")
+  pruef(F.quelleText(nil) == "" and F.quelleText(0) == "", "nicht gewählt = leer")
+  DATEI = nil
+  SPEICHER, LESE = {}, 0
+  F.schreibe(w)
+  F.schreibeDatei(w)
+  pruef(DATEI:find("\nq_sw1=n:Strom\n", 1, true) and DATEI:find("\nq_sw2=\n", 1, true), "Datei: q_sw1=n:Strom und q_sw2= (leer)")
+  local w2 = { name = "Electric" }
+  F.lies(w2)
+  pruef(w2.cfg.sw1 == sensor and w2.cfg.swMotor and w2.cfg.swMotor:member() == 15 and w2.cfg.sw2 == nil,
+    "Sensor im Schalterfeld über den Namen wieder gefunden, SF oben über member 15")
+  -- Fehlgriffe: Schalter «---», Kanal mit leerem Namen, Name unbekannt, Unsinn: Feld leer, kein Fehler
+  DATEI = "q_swMotor=10,999,0\nq_gas=16,99,0\nq_sw1=n:GibtsNicht\nq_sw2=abc\nq_swAnsage=1e9,x\nkapaz=2200\n"
+  SPEICHER, LESE = {}, 0
+  local w3 = { name = "Electric" }
+  local ok = pcall(F.lies, w3)
+  pruef(ok and w3.cfg.swMotor == nil and w3.cfg.gas == nil and w3.cfg.sw1 == nil and w3.cfg.sw2 == nil
+    and w3.cfg.swAnsage == nil and w3.cfg.kapaz == 2200, "Fehlgriffe und Unsinn in q_-Zeilen: Feld leer, kein Fehler")
+  -- Datei mit q_-Zeile gewinnt vor einem älteren Widget-Speicher (Rückweg und wieder Update)
+  SPEICHER, LESE = { 4 }, 0
+  for i = 1, 24 do SPEICHER[#SPEICHER + 1] = 0 end
+  SPEICHER[#SPEICHER + 1] = ""
+  SPEICHER[#SPEICHER + 1] = 0
+  SPEICHER[#SPEICHER + 1] = 4
+  DATEI = "q_swMotor=10,15,0\nlay=SD:/scripts/studio/Y.electric.lua\nauto=1\n"
+  local w4 = { name = "Electric" }
+  F.lies(w4)
+  pruef(w4.cfg.swMotor and w4.cfg.swMotor:member() == 15 and w4.lay == "SD:/scripts/studio/Y.electric.lua" and w4.rssiAuto == 1,
+    "Zeilen der Datei gewinnen vor einem älteren Widget-Speicher")
+  -- FORMAT 5 ohne Datei: Sensoren da, Kanäle und Schalter leer, Wahl automatisch
+  SPEICHER, LESE = {}, 0
+  F.schreibe(w)
+  LESE, DATEI = 0, nil
+  local w5 = { name = "Electric" }
+  pruef(F.lies(w5) == true and w5.cfg.swMotor == nil and w5.lay == "" and w5.rssiAuto == 0, "FORMAT 5 ohne Datei: kein Absturz, Schalter leer")
+end
 
 -- unbekanntes Format: nichts übernehmen, kein Absturz
 SPEICHER, LESE = { 99, quelle("X"), 99 }, 0

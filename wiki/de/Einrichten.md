@@ -41,7 +41,7 @@ Das Menü des Widgets erreichst du später jederzeit über Modell › Bildschirm
 
 ## 6. Alle Einstellungen
 
-Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget antippen. Jede Änderung gilt sofort und bleibt gespeichert.
+Menü öffnen: Modell › Bildschirme › den Bildschirm wählen › Widget antippen. Jede Änderung gilt sofort und bleibt gespeichert. Wird ein Modell in Ethos kopiert, kommen die Sensoren mit, Zahlen, Kanäle und Schalter nicht (die Modelldatei gehört zum Original).
 
 | Gruppe | Einstellung | Ab Werk | Was sie bewirkt |
 |---|---|---|---|

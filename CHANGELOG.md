@@ -18,15 +18,25 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
   flight (before the first flight back to page 2). The flights button and the field FLIGHTS open page 3.
 - Menu: new group «Warnings» (announce alarms, announce warnings too, repeat alarm, tone, vibration; before in
   «Announcements»), «Fields» is now «Fields and scales», line «Find sensors automatically» with the button «Search
-  (empty only)». Stored settings unchanged: update from 0.14.1 keeps all settings, sensors and flights.
+  (empty only)».
 - Signal, one rule everywhere: VFR 0xF010 (the better band) first, then RX VFR 0xF011, RSSI only without VFR. Compact
   bar and top bar show «VFR 97 %», without VFR «RSSI 80 dB» (dBm sensors «RSSI -85 dBm»); header field «RSSI» shows
   dB. Alarm, warning and colour use the displayed value with the same limits (a value drawn red is also announced);
   with only RX VFR the VFR warning limit applies to it too. Menu text «RX VFR alarm below» is now «VFR alarm below».
-- Sensor search: if the search enters RSSI it remembers this (storage FORMAT 4). During setup and on «Search» Electric
+- Sensor search: if the search enters RSSI it remembers this (in the model file). During setup and on «Search» Electric
   takes VFR instead of that RSSI; during operation the source never changes. The background search only fills empty
   lines. A source chosen by hand stays. Sensor lines for measured values accept only telemetry sensors (e.g.
-  «Special › 0» empties the line). Update from 0.14.1 keeps all assignments (older versions do not read FORMAT 4).
+  «Special › 0» empties the line).
+- Storage (same in all Lua scripts, storage FORMAT 5): the widget storage now holds only the telemetry sensors (21 of
+  about 51 values, 27 in 0.14.1), so it stays well below the Ethos limit. Throttle channel, switches (motor off, announce,
+  switch 1, switch 2), the choice «Studio layout» and the search marker are stored in the model file
+  `daten/<model>.txt`, a channel or switch as category, member and options (e.g. SF up = member 15). Update from
+  0.14.1 keeps all settings, sensors, channels, switches and flights: the first save writes them in the new layout.
+  If a model is copied in Ethos, the sensors come along, numbers, channels and switches do not (the model file
+  belongs to the original). Going back to 0.14.1 does not crash, numbers, counters and flights stay, but once the model
+  was saved with 0.15.0, sensors, throttle channel, switches and the Studio layout choice are empty there (the old
+  version does not read FORMAT 5); assign them again or install 0.15.0 again (channels, switches and the choice come
+  back from the model file as long as the old version has not rewritten it).
 - Deleted sensors (name «---», no AppID) count as «no value» at once: no false announcement, alarm or tone; Electric
   empties the line (display dash, menu «---»), resets its max/min values, and «Search» fills it again. Switches, sticks
   and channels are not touched; losing the signal in flight never empties a line.

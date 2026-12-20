@@ -588,6 +588,7 @@ local function empfangMerker(w)
   if a & 2 ~= 0 and c.vfr2 ~= nil then a = a & ~2 end
   if a ~= (w.rssiAuto or 0) then
     w.rssiAuto = a
+    w.dateiOffen = true                            -- der Merker steht in der Datei (FORMAT 5)
     if model and model.dirty then pcall(model.dirty) end
   end
   return a ~= 0
@@ -617,6 +618,7 @@ local function geloeschtPruefen(w)
     elseif (f == "vfr" or f == "rxvfr") and c.rssi ~= nil and c.vfr == nil and c.rxvfr == nil then
       w.rssiAuto = (w.rssiAuto or 0) | 1
     elseif f == "vfr2" and c.rssi2 ~= nil then w.rssiAuto = (w.rssiAuto or 0) | 2 end
+    w.dateiOffen = true                            -- Merker in der Datei (FORMAT 5)
     if model and model.dirty then pcall(model.dirty) end
   end
 end
@@ -1612,11 +1614,13 @@ local function aktion(w, id, arg, now)
       w.autoOffen, w.autoWarte = false, nil          -- die Wahl von Hand bleibt: keine automatische Suche mehr
       if (w.rssiAuto or 0) & bit ~= 0 then
         w.rssiAuto = w.rssiAuto & ~bit
+        w.dateiOffen = true                        -- Merker in der Datei (FORMAT 5)
         if model and model.dirty then pcall(model.dirty) end
       end
     end
   elseif id == "lay" then                          -- 0.7.0: Wahl «Studio-Layout» im Menü, gleich neu laden
     w.lay = type(arg) == "string" and arg or ""
+    w.dateiOffen = true                            -- die Wahl steht in der Datei (FORMAT 5)
     if model and model.dirty then pcall(model.dirty) end
     w.studio, w.studioFertig, w.studioJob, w.funkeOffen, w.studioWarte = nil, false, nil, false, nil
     symFrei(w)
@@ -1762,6 +1766,7 @@ function K.lies(w)
   w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil   -- laufendes Schreiben gehört zum alten Stand
   w.gelesen = F.lies(w)
   if w.datenAlt then w.dateiOffen = true end      -- aus scripts/elektro übernommen: gleich in den neuen Ordner schreiben
+  if w.formatAlt then w.dateiOffen = true end     -- Widget-Speicher vor FORMAT 5: Gaskanal, Schalter und Wahl gleich in die Datei
   -- Die Studio-Datei gilt über den gelesenen Einstellungen: nach jedem Lesen neu anwenden
   w.studio, w.studioFertig, w.studioJob, w.studioWarte = nil, false, nil, nil
   w.phaseMehr = nil                                -- Flugphase: neues Modell, neu beobachten

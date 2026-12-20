@@ -23,7 +23,10 @@ lcd = setmetatable({
 CENTERED, LEFT, RIGHT = 1, 0, 2
 CATEGORY_NONE = 0
 model = { name = function() return "Last" end, path = function() return TMP .. "/Last.bin" end }
-system = { getSource = function() return nil end, getSources = function() return {} end, getVersion = function() return {} end }
+-- getSource liefert für die Kanal-/Schalterzeilen der Datei (FORMAT 5) eine Quelle: schlimmster Fall beim Lesen
+system = { getSource = function() return { value = function() return 1 end, name = function() return "SF" end,
+  category = function() return 10 end, member = function() return 15 end, options = function() return 0 end } end,
+  getSources = function() return {} end, getVersion = function() return {} end }
 os.mkdir = function() return true end
 -- Ethos-Menü (configure): jedes Feld nimmt alles an
 local function feld() return setmetatable({}, { __index = function() return nichts end }) end
@@ -52,10 +55,11 @@ local function zaehle(name, grenze, f, ...)
 end
 
 -- Quelle wie Ethos (für den Widget-Speicher)
-local function quelle(i) return { value = function() return i end, name = function() return "Q" .. i end, category = function() return 1 end } end
+local function quelle(i) return { value = function() return i end, name = function() return "Q" .. i end, category = function() return 1 end,
+  member = function() return i end, options = function() return 0 end } end
 -- Ausgangsdatei: alle Einstellungen (Quellen gesetzt, Texte eigen), Zähler, volle Flugliste, offener Flug
 local w = { name = "Last", cfg = F.standard(), dauer = {}, liste = {}, lay = "SD:/scripts/studio/Last.electric.lua" }
-for i, name in ipairs(F.quellen()) do w.cfg[name] = quelle(i) end
+for i, name in ipairs(F.ALT) do w.cfg[name] = quelle(i) end   -- alle Quellen (Sensoren, Kanal, Schalter)
 for _, name in ipairs(F.folge) do
   local f = F.feld(name)
   if f and f[2] == "t" then w.cfg[name] = "Eigener Text " .. name end
@@ -76,7 +80,7 @@ local r = { name = "Last", cfg = F.standard() }
 LESE = 0
 zaehle("read (F.lies)", GRENZE, F.lies, r)
 assert(#(r.listeRoh or {}) == N, "Rohliste nicht " .. N)
-assert(r.cfg[F.quellen()[1]] ~= nil and r.offen and r.offen[1] == 100 + N + 1, "Einstellungen oder offener Flug fehlen")
+assert(r.cfg[F.ALT[1]] ~= nil and r.cfg.swMotor ~= nil and r.offen and r.offen[1] == 100 + N + 1, "Einstellungen oder offener Flug fehlen")
 -- 2 configure (kann sofort nach read kommen, Liste noch als Rohtext)
 r.T = assert(loadfile("texte.lua"))()(1)
 r.studioListe = function() return {} end

@@ -156,7 +156,7 @@ schreib("SCRIPTS:/studio/TEST.electric.lua", NUR800)
 FELDER = {} reg.configure(w1) FELDER[LAYOUT].set(2) lauf(w1)
 pruefe(w1.studioQuelle == "SCRIPTS:/studio/Falsch.electric.lua", "F1: passende Datei und Wahl: die Wahl gewinnt (R2.3)")
 weg("SCRIPTS:/studio/TEST.electric.lua") weg("SCRIPTS:/studio/Falsch.electric.lua") weg("SCRIPTS:/studio/Falsch.electric.funke.lua")
-SP = {}
+SP = {} weg("daten/models_test.txt")                    -- FORMAT 5: die Wahl steht in der Datei
 
 -- F2 Ort: Datei nur in SD:/scripts/studio bzw. RADIO:/scripts/studio
 schreib("SD:/scripts/studio/TEST.electric.lua", NUR800)
@@ -223,7 +223,7 @@ SP[#SP + 1] = 1
 local w5 = neu() lauf(w5)
 local F = assert(loadfile("felder.lua"))()
 local alle = true
-for i, n in ipairs(F.quellen()) do
+for i, n in ipairs(F.ALT) do
   if i > 18 then break end                              -- 0.10.0: Quellen ab 19 gab es in der Vorversion nicht
   local v = w5.cfg[n]
   if i % 4 == 0 then alle = alle and v == nil else alle = alle and v and v:name() == "Q" .. i end
@@ -231,6 +231,57 @@ end
 pruefe(alle and w5.lay == "", "F5: Speicher der Vorversion gelesen, alle Quellen da, Wahl steht auf automatisch")
 FELDER = {} reg.configure(w5)
 pruefe(FELDER[LAYOUT].get() == 1, "F5: Menü zeigt «automatisch»")
+
+-- F6 Speicher-Aufbau FORMAT 5 (20.12.2026): Speicher der Vorversion (FORMAT 4) lesen und sofort speichern, ohne wakeup
+-- dazwischen (Ethos speichert das Modell gleich): Widget-Speicher nur fmt + Sensoren + ende (21 Werte), Gaskanal,
+-- Schalter (SF oben = member 15), Wahl und Merker als Zeilen in der Datei; danach wieder gelesen, alles gleich.
+local QS = {}
+local function qk(n, k, m)
+  local x = { value = function() return 1 end, name = function() return n end, category = function() return k end,
+    member = function() return m end, options = function() return 0 end }
+  QS[#QS + 1] = x
+  return x
+end
+local getSource0 = system.getSource
+system.getSource = function(a)
+  if type(a) ~= "table" then return nil end
+  for _, x in ipairs(QS) do if x:category() == a.category and x:member() == a.member then return x end end
+  return { value = function() return 0 end, name = function() return "---" end, category = function() return a.category end }
+end
+weg("daten/models_test.txt")
+SP = { 4 }
+for i, n in ipairs(F.ALT) do
+  local v = (n == "swMotor" and qk("SF\u{2191}", 10, 15)) or (n == "gas" and qk("K3 (Gas)", CATEGORY_CHANNEL, 2))
+    or (n == "sw1" and qk("SA-", 10, 1)) or ((F.KANAL[n] or n == "vfr2") and 0) or qk("S" .. i, CATEGORY_TELEMETRY_SENSOR, 100 + i)
+  SP[#SP + 1] = v
+end
+SP[#SP + 1] = "SD:/scripts/studio/Wahl6.electric.lua"
+SP[#SP + 1] = 2
+SP[#SP + 1] = 4
+LESE = 0
+local w6 = reg.create()
+reg.read(w6)
+SP = {}
+reg.write(w6)
+local fd = io_open(pfad("daten/models_test.txt"), "r")
+local txt = fd and fd:read("a") or ""
+if fd then fd:close() end
+pruefe(#SP == 2 + #F.SENS and SP[1] == F.FORMAT and SP[#SP] == F.FORMAT and #F.SENS == 19,
+  "F6: Widget-Speicher nach dem Update " .. #SP .. " Werte (fmt + " .. #F.SENS .. " Sensoren + ende)")
+pruefe(txt:find("\nq_swMotor=10,15,0\n", 1, true) and txt:find("\nq_gas=" .. CATEGORY_CHANNEL .. ",2,0\n", 1, true)
+  and txt:find("\nq_sw1=10,1,0\n", 1, true) and txt:find("\nq_sw2=\n", 1, true) and txt:find("\nq_swAnsage=\n", 1, true)
+  and txt:find("\nlay=SD:/scripts/studio/Wahl6.electric.lua\n", 1, true) and txt:find("\nauto=2\n", 1, true),
+  "F6: gleich beim ersten Speichern Gaskanal, Schalter, Wahl und Merker in der Datei")
+LESE = 0
+local w7 = reg.create()
+reg.read(w7)
+pruefe(w7.cfg.swMotor and w7.cfg.swMotor:member() == 15 and w7.cfg.gas and w7.cfg.gas:name() == "K3 (Gas)"
+  and w7.cfg.sw1 and w7.cfg.sw1:name() == "SA-" and w7.cfg.sw2 == nil and w7.cfg.uGes and w7.cfg.uGes:name() == "S1"
+  and w7.cfg.bec2 and w7.cfg.bec2:name() == "S24" and w7.lay == "SD:/scripts/studio/Wahl6.electric.lua" and w7.rssiAuto == 2,
+  "F6: nach dem Neustart alle Sensoren, Gaskanal, Schalter, Wahl und Merker wie vor dem Update")
+system.getSource = getSource0
+weg("daten/models_test.txt")
+SP = {}
 
 -- 0.9.0 Standard-Layout für alle Modelle
 local function istDa(p) local f = io_open(pfad(p), "r") if f then f:close() return true end return false end
@@ -260,7 +311,7 @@ pruefe(fe3.werte[1][1] == "automatic (default)" and std3, "Menü: «automatisch 
 fe3.set(nr3) lauf(ws3)
 pruefe(ws3.studioWahl == "menue" and ws3.studioQuelle == "RADIO:/scripts/studio/Wahl.electric.lua", "S3: Standard + Wahl im Menü: Wahl gewinnt")
 weg("RADIO:/scripts/studio/Wahl.electric.lua")
-SP = {}
+SP = {} weg("daten/models_test.txt")
 local ws4 = neu() lauf(ws4)
 ws4.cfg.kapaz = 4321
 ws4.funkeOffen = true

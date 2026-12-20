@@ -54,7 +54,7 @@ Display, menu and voice are in German and English.
 4. Model › Screens › **+** › layout **Full screen** (or with bars) › tap the field › widget **Electric**.
 5. Switch the model on: Electric finds the sensors itself. Then set battery type, cell count and capacity in the widget menu under **Battery**.
 
-Without the Suite it also works via USB storage or SD card (manual chapter 2). Settings, flights and counters stay when you update.
+Without the Suite it also works via USB storage or SD card (manual chapter 2). Settings, flights and counters stay when you update. If a model is copied in Ethos, the sensors come along, numbers, channels and switches do not (the model file belongs to the original).
 
 **Install from the source code:** copy the folder `src/electric` from this repository to the SD card as `scripts/electric`, restart the radio, then choose the widget **Electric** (step 4 above).
 

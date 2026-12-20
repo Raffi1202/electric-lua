@@ -42,7 +42,7 @@ You reach the widget menu any time through Model › Screens › select the scre
 
 ## 6. All settings
 
-Open the menu: Model › Screens › select the screen › tap the widget. Every change applies at once and is saved.
+Open the menu: Model › Screens › select the screen › tap the widget. Every change applies at once and is saved. If a model is copied in Ethos, the sensors come along, numbers, channels and switches do not (the model file belongs to the original).
 
 | Group | Setting | Default | Effect |
 |---|---|---|---|

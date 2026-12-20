@@ -60,7 +60,7 @@ mit Sprachansagen sowie eine Flugliste. Anzeige, Menü und Ansagen gibt es auf D
 5. Modell einschalten: Electric sucht die Sensoren selbst. Danach im Widget-Menü unter **Akku** Akkuart, Zellenzahl und Kapazität einstellen.
 
 Ohne Suite geht es auch per USB-Speicher bzw. SD-Karte (Anleitung Kapitel 2). Beim Aktualisieren bleiben
-Einstellungen, Flüge und Zähler erhalten.
+Einstellungen, Flüge und Zähler erhalten. Wird ein Modell in Ethos kopiert, kommen die Sensoren mit, Zahlen, Kanäle und Schalter nicht (die Modelldatei gehört zum Original).
 
 **Installation aus dem Quellcode:** Den Ordner `src/electric` dieses Repositorys auf die SD-Karte nach `scripts/electric` kopieren, den Sender neu starten und das Widget **Electric** wählen (Schritt 4 oben).
 

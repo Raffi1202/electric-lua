@@ -1,6 +1,6 @@
 -- Electric: Empfang (Entscheide des Besitzers 10.12.2026): VFR in % hat Vorrang, ohne VFR RSSI in dB, überall gleich
 -- beschriftet (Kachel, Kompaktleiste, Kopfleiste), Alarm und Ansage mit derselben Grenze wie die rote Farbe,
--- Hintergrundsuche ersetzt nie eine belegte Quelle (nur Einrichten und «Suchen» nehmen VFR statt RSSI; Merker, Speicher FORMAT 4),
+-- Hintergrundsuche ersetzt nie eine belegte Quelle (nur Einrichten und «Suchen» nehmen VFR statt RSSI; Merker, ab FORMAT 5 in der Datei),
 -- gelöschter Telemetriesensor leert das Feld, Telemetrieverlust nie.
 -- Aufruf aus dem Repo-Ordner:  lua test/empfang-test.lua   (Lua 5.4)
 -- Läuft in einer Kopie von src/electric in einem temporären Ordner, schreibt nichts ins Repo.
@@ -253,16 +253,17 @@ w.suche, w.suchJob = "menue", nil
 lauf(40)
 pruefe(w.cfg.rssi ~= nil and w.cfg.vfr == nil, "f2) von Hand gewähltes RSSI bleibt bei «Suchen», VFR wird nicht daneben gesetzt")
 
--- g) Speichern und Laden: Merker überlebt (FORMAT 4)
+-- g) Speichern und Laden: Merker überlebt (ab FORMAT 5 in der Datei; Ethos speichert das Modell, K.schreibe)
 start()
 w.rssiAuto = 1
+w.dateiOffen = true                             -- so setzen es Suche und Kern, wenn sich der Merker ändert
 SP, LESE = {}, 0
 local F = assert(loadfile("felder.lua"))()
-F.schreibe(w)
+K.schreibe(w)
 LESE = 0
 local w2 = K.neu()
 K.lies(w2)
-pruefe(w2.rssiAuto == 1 and F.FORMAT == 4, "g) Merker wird gespeichert und gelesen (FORMAT " .. tostring(F.FORMAT) .. ", Merker " .. tostring(w2.rssiAuto) .. ")")
+pruefe(w2.rssiAuto == 1 and F.FORMAT == 5, "g) Merker wird gespeichert und gelesen (FORMAT " .. tostring(F.FORMAT) .. ", Merker " .. tostring(w2.rssiAuto) .. ")")
 pruefe(w2.autoOffen == false, "g) nach dem Laden keine Hintergrundsuche nach VFR")
 
 

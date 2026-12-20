@@ -7,6 +7,32 @@
 -- Aufruf: lua test/update-test.lua src/electric
 -- Kommt eine Quelle dazu (FORMAT 2), hier einen Fall für Format 1 -> 2 ergänzen: alte 18 Quellen müssen bleiben.
 local ordner = arg[1] or "src/electric"
+local ECHT_OPEN = io.open                           -- vor dem Ethos-Ersatz, für die Gegenprobe
+
+-- Eingebaute Gegenprobe: dieselben Fälle mit absichtlich entfernter Absicherung (Text in einer Kopie ersetzt) müssen
+-- fehlschlagen, sonst prüft der Test nichts. Läuft nur im äusseren Aufruf (GEGENPROBE nicht gesetzt).
+local function gegenprobe(quellordner, faelle, melde, oeffne)
+  local lua = arg[-1] or "lua"
+  for _, g in ipairs(faelle) do
+    local d = os.tmpname()
+    os.remove(d)
+    os.execute("mkdir -p '" .. d .. "' && cp '" .. quellordner .. "'/*.lua '" .. d .. "/'")
+    local f = oeffne(d .. "/" .. g[1], "r")
+    local t = f and f:read("a") or ""
+    if f then f:close() end
+    local a, e = t:find(g[2], 1, true)
+    local ok = false
+    if a then
+      f = oeffne(d .. "/" .. g[1], "w")
+      f:write(t:sub(1, a - 1) .. g[3] .. t:sub(e + 1))
+      f:close()
+      local r1, _, code = os.execute("GEGENPROBE=1 '" .. lua .. "' '" .. arg[0] .. "' '" .. d .. "' >/dev/null 2>&1")
+      ok = not (r1 == true or r1 == 0) and code ~= 0
+    end
+    os.execute("rm -rf '" .. d .. "'")
+    melde(ok, "Gegenprobe " .. g[4] .. (a and " schlägt an" or ": Textstelle nicht gefunden"))
+  end
+end
 local fehler = 0
 local function pruef(bed, text)
   if not bed then fehler = fehler + 1 print("FEHLER: " .. text) end
@@ -254,6 +280,14 @@ local w2 = { name = "Electric" }
 F.lies(w2)
 F.flugHappen(w2, 99) -- Flüge zerlegen (Häppchen-Lesen 0.12.3)
 pruef(w2.cfg.kapaz == 2200 and #w2.liste == 2 and w2.offen and w2.offen[2] == 120, "Schreiben/Lesen nicht gleich")
+
+if not os.getenv("GEGENPROBE") then
+  gegenprobe(ordner, {
+    { "felder.lua", "    if model and model.dirty then pcall(model.dirty) end\n", "", "ohne model.dirty" },
+    { "felder.lua", "  local alt = w.formatAlt\n", "  local alt = nil\n", "ohne Update-Absicherung" },
+    { "felder.lua", "if KANAL[n] and not w.formatAlt then", "if KANAL[n] then", "ohne Vorrang des alten Widget-Speichers" },
+  }, function(ok, text) pruef(ok, text) if ok then print("ok      " .. text) end end, ECHT_OPEN)
+end
 
 print(fehler == 0 and "ERGEBNIS: kein Fehler" or ("ERGEBNIS: " .. fehler .. " Fehler"))
 os.exit(fehler == 0 and 0 or 1)

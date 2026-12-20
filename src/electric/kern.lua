@@ -1798,7 +1798,8 @@ function K.schreibe(w)
   if w.dateiOffen or w.schreibS then
     w.schreibS, w.schreibF, w.schreibT, w.schreibZ = nil, nil, nil, nil
     w.dateiOffen, w.dateiJetzt = false, false
-    pcall(F.schreibeDatei, w)
+    local ok, gut = pcall(F.schreibeDatei, w)
+    if not (ok and gut) then w.dateiOffen = true end   -- im wakeup nochmals versuchen (wie DLG)
   end
   F.schreibe(w)
 end

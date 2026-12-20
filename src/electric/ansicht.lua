@@ -171,8 +171,7 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     local by = y0 + h - pad - bh - (zt and th or 0)
     local vh = by - (y0 + pad + th) - pad
     Z.wert(L, x0 + b - pad, y0 + pad + th / 2 + max(0, vh - th) / 2, wert, gr(L, max(th, min(vh + th, 44))), tf, RIGHT, b * 0.55, true)
-    Z.rund(x0 + pad, by, b - 2 * pad, bh, 3, C.spur)
-    if anteil and anteil > 0 then Z.rund(x0 + pad, by, max(2, (b - 2 * pad) * anteil), bh, 3, fg) end
+    Z.balken(L, x0 + pad, by, b - 2 * pad, bh, anteil, fg)      -- wie die Preset-Balken: Spur als Rahmen, Füllung 2 px innen
     if zt then Z.text(L, x0 + b - pad, y0 + h - pad - th / 2, zt, gth, C.gelb, RIGHT, b - 2 * pad) end
 
   elseif d == "balken_s" then
@@ -184,8 +183,8 @@ local function zeichnePlatz(w, L, Z, q, ST, i)
     local bb = min(b * 0.4, 40)
     local bx = x0 + (b - bb) / 2
     if bhoch > 4 then
-      Z.rund(bx, bt, bb, bhoch, 3, C.spur)
-      if anteil and anteil > 0 then local f = max(2, bhoch * anteil) Z.rund(bx, bt + bhoch - f, bb, f, 3, fg) end
+      Z.rund(bx, bt, bb, bhoch, 3, C.spur)                     -- Spur als Rahmen, Füllung 2 px innen
+      if anteil and anteil > 0 then local f = max(2, (bhoch - 4) * anteil) Z.rund(bx + 2, bt + bhoch - 2 - f, bb - 4, f, 2, fg) end
     end
     Z.wert(L, x0 + b / 2, y0 + h - pad - zh - vh / 2, wert, gr(L, vh), tf, CENTERED, b - 2 * pad, true)
     if zt then Z.text(L, x0 + b / 2, y0 + h - pad - th / 2, zt, gth, C.gelb, CENTERED, b - 2 * pad) end

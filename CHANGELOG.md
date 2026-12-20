@@ -52,6 +52,10 @@ The top section appears in the FrSky Suite as version note. From 0.5.0 on in Eng
 - Docs: manual DE/EN, wiki and README for the pages, menu and reception rule; install from source; wiki chapters
   numbered 1-11.
 - Widget menu «Studio layout»: the first entry is now just «automatic» (or «automatic (default)» when `Standard.<lua>.lua` applies), without «(model name)». In Lua-Studio a layout gets any name and is chosen here once per model.
+- Free Studio places with a bar view (bar wide / bar small) now have the frame like the preset bars: the grey track is the frame, the fill sits 2 px inside (before, the fill was as big as the track, so there was no frame).
+- Deutsch: Frei gesetzte Studio-Felder mit Balken (Balken breit / klein) haben jetzt den Rahmen wie die Preset-Balken: die graue Spur ist der Rahmen, die Füllung sitzt 2 px innen (vorher war die Füllung so gross wie die Spur, also ohne Rahmen).
+- Saving: if writing the model file fails when Ethos saves, the Lua tries again in wakeup (like DLG).
+- Deutsch: Speichern: schlägt das Schreiben der Modelldatei beim Speichern durch Ethos fehl, versucht das Lua es im wakeup nochmals (wie DLG).
 
 ## 0.14.1 (5 Dec 2026, stable release)
 
